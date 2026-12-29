@@ -1,13 +1,10 @@
-"""Offline contracts for the paper's workspace, controller and ablations."""
+"""Offline contracts for the paper's workspace and controller."""
 from __future__ import annotations
 
 import ast
 from importlib.util import resolve_name
-import json
 from pathlib import Path
 import sys
-from types import SimpleNamespace
-from unittest.mock import Mock
 
 import pandas as pd
 import pytest
@@ -17,10 +14,8 @@ import run_ate
 import run_holter_reader
 import run_leaf_resolution
 import run_report
-from holter_reader.aggregation import aggregator, evidence_tools
 from holter_reader.config import resolve_api_key
 from holter_reader.exploration import ate_agent as ate
-from holter_reader.reporting.pipeline import root_statistics_directory
 from holter_reader.tools.regional_tools import RegionalTools
 from holter_reader.workspace import DataRepository, HETNode, format_ts
 from holter_reader.workspace.data import load_beats_csv
@@ -80,8 +75,8 @@ def test_controller_and_cli_defaults(tmp_path, monkeypatch):
         if entry in (run_leaf_resolution, run_holter_reader):
             assert parser.get_default("leaf_max_rounds") == 50
     args = run_holter_reader.build_parser().parse_args(
-        ["--out", "out", "--no-ate", "--no-tcp", "--no-bea", "--no-consolidate-leaves"])
-    assert args.no_ate and args.no_tcp and args.no_bea and not args.consolidate_leaves
+        ["--out", "out", "--no-consolidate-leaves"])
+    assert not args.consolidate_leaves
     for key in ("HOLTER_AGENT_LLM_API_KEY", "OPENAI_API_KEY", "HOLTER_READER_API_KEY", "CUSTOM"):
         monkeypatch.setenv(key, key.lower() + "_fixture")
     for key in ("CUSTOM", "HOLTER_READER_API_KEY", "OPENAI_API_KEY", "HOLTER_AGENT_LLM_API_KEY"):
@@ -142,90 +137,3 @@ def test_het_state_round_trip_and_legacy_input():
     assert memory["regional_summary"]["text"] == "summary" and memory["observations"] == [1]
     assert memory["unresolved_questions"] == ["why"] and memory["context_log"] == [2]
     assert not set(raw["memory"]).intersection(memory)
-
-
-@pytest.fixture
-def recording(tmp_path, monkeypatch):
-    path = tmp_path / "recording.csv"
-    pd.DataFrame({"r_timestamp": pd.date_range(START, periods=961, freq="s"),
-                  "valid": True, "rr_prev_ms": 1000}).to_csv(path, index=False)
-    monkeypatch.setattr(ate, "plot_rr_trend", lambda *a, **kw: a[3])
-    monkeypatch.setattr(ate, "plot_het_tree_rr_trend", lambda *a, **kw: a[3])
-    return path
-
-
-def test_no_ate_fixed_bisection(recording, tmp_path, monkeypatch):
-    provider = Mock()
-    monkeypatch.setattr(ate, "_build_provider", lambda *_: pytest.fail("built a controller"))
-    config = ate.ATEConfig(recording, tmp_path / "fixed", no_ate=True, max_depth=1)
-    tree = ate.run_ate(config, provider)
-    assert tree["schema"] == "holter_reader_het_v1"
-    assert not provider.method_calls
-    leaves = tree["leaf_nodes"]
-    assert [(n["start_ms"], n["end_ms"]) for n in leaves] == [
-        (i * 240000, (i + 1) * 240000) for i in range(4)]
-    assert all(n["decision"] == "CONFIRM_LEAF" and n["mode"] == "leaf_resolution" for n in leaves)
-    assert leaves[1]["prev_sibling_id"] == leaves[0]["node_id"]
-    assert (config.out_dir / "het_leaves.json").is_file()
-
-
-@pytest.mark.parametrize("workers", [1, 2])
-def test_no_tcp_prompt_and_node_state(recording, tmp_path, workers):
-    calls = []
-
-    def respond(*, image_path, prompt, tool_handler):
-        node = tool_handler.__self__.node
-        calls.append(node.node_id)
-        assert all(key not in prompt for key in ("parent_summary", "preceding_summary", "parent_context",
-                   "prev_context", "planned_siblings", "node_creation_context", "parent-only"))
-        assert not node.memory.context_log
-        if node.parent_id:
-            return response(node, "CONFIRM_LEAF")
-        mid = START + pd.Timedelta(minutes=8)
-        return {**response(node, "SPLIT"), "children": [
-            {"start": str(a), "end": str(b), "split_reason": "parent-only",
-             "regional_rhythm_label": ate.REGIONAL_RHYTHM_LABELS[i]}
-            for i, (a, b) in enumerate(((START, mid), (mid, node.end_time)))]}
-
-    config = ate.ATEConfig(recording, tmp_path / "independent", no_tcp=True,
-                           ate_workers=workers, consolidate_leaves=False)
-    tree = ate.run_ate(config, SimpleNamespace(run_ate_node=respond))
-    assert len(calls) == 3 and len(tree["leaf_nodes"]) == 2
-    assert all(not n["memory"]["context_log"] for n in tree["nodes"])
-
-
-def test_no_bea_root_stats_are_reportable(recording, tmp_path, monkeypatch):
-    source = tmp_path / "fixed"
-    tree = ate.run_ate(ate.ATEConfig(recording, source, no_ate=True, edf_path=recording))
-    tree_path = source / "het_tree.json"
-    leaf_dir = tmp_path / "leaves"
-    manifest = {"het_tree": str(tree_path), "nodes": {}}
-    frames = []
-    for i, node in enumerate(tree["leaf_nodes"]):
-        nid = node["node_id"]
-        folder = leaf_dir / nid
-        folder.mkdir(parents=True)
-        frame = pd.DataFrame({"beat_order": range(i * 60, i * 60 + 60), "node_id": nid,
-                              "timestamp": pd.date_range(node["start_time"], periods=60, freq="4s"),
-                              "final_symbol": "N"})
-        beats_path = folder / "leaf_beats.csv"
-        frame.to_csv(beats_path, index=False)
-        frames.append(frame)
-        trial = {"updated_node": node, "decision": {"summary": {"termination": "resolved"},
-                                                      "outputs": {"leaf_beats_csv": str(beats_path)}}}
-        (folder / "trial_result.json").write_text(json.dumps(trial))
-        manifest["nodes"][nid] = {"status": "complete"}
-    (leaf_dir / "manifest.json").write_text(json.dumps(manifest))
-    combined = leaf_dir / "combined_leaf_beats.csv"
-    pd.concat(frames).to_csv(combined, index=False)
-    monkeypatch.setattr(evidence_tools, "read_edf_start_time", lambda _: START)
-    monkeypatch.setattr(evidence_tools, "read_edf_duration_seconds", lambda _: 960)
-    monkeypatch.setattr(evidence_tools, "read_edf_ecg_channel_count", lambda _: 3)
-    monkeypatch.setattr(aggregator, "run_aggregation_node", lambda *_: pytest.fail("hierarchical call"))
-    result = aggregator.run_aggregation(tree_path, leaf_dir, tmp_path / "flat", no_bea=True)
-    output = json.loads(result.read_text())
-    assert output["aggregation_mode"] == "flat_no_bea" and list(output["decisions"]) == ["root"]
-    assert output["event_evidence"]["root"]["beat_count"] == 240
-    assert output["event_evidence"]["root"]["leaf_ids"] == list(manifest["nodes"])
-    assert output["nodes"][0]["memory"]["regional_summary"] == tree["nodes"][0]["memory"]["regional_summary"]
-    assert (root_statistics_directory(result, combined, tree_path, recording) / "summary.json").is_file()

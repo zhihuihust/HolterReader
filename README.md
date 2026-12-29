@@ -10,7 +10,7 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=flat-square&logo=python&logoColor=white)](#installation--controller-setup)
 [![Signals](https://img.shields.io/badge/ECG%20Input-1%2F2%2F3--Lead%20EDF%20%26%20WFDB-0D9488?style=flat-square)](#one-click-quickstart)
 [![Showcase](https://img.shields.io/badge/Showcase%20Cases-18%20Ready--to--Run-2563EB?style=flat-square)](#showcase-benchmarks-18-cases)
-[![Tests](https://img.shields.io/badge/Offline%20Tests-220%20Passing-16A34A?style=flat-square)](#offline-evaluation--tests)
+[![Tests](https://img.shields.io/badge/Offline%20Tests-216%20Passing-16A34A?style=flat-square)](#offline-evaluation--tests)
 [![Output](https://img.shields.io/badge/Reports%20%26%20Plots-EN%20%7C%20ZH-D97706?style=flat-square)](#bilingual-plots--reports)
 
 <p>
@@ -20,7 +20,6 @@
   <a href="#-installation--controller-setup">Installation</a> •
   <a href="#-one-click-quickstart">Quickstart</a> •
   <a href="#-showcase-benchmarks-18-cases">Benchmarks</a> •
-  <a href="#-ablation-studies-table-4">Ablations</a> •
   <a href="#-citation">Citation</a>
 </p>
 
@@ -274,24 +273,6 @@ All **18 showcase recordings** across all three datasets are packaged under [`ex
 
 ---
 
-## 🧪 Ablation Studies (Table 4)
-
-Reproduce the three architectural ablations from Table 4 with single flags:
-
-| Flag | Ablation Variant | Behavior |
-| --- | --- | --- |
-| `--no-ate` | w/o Adaptive Temporal Exploration | Fixed recursive bisection (≤ 5 min leaves), bypassing adaptive exploration and consolidation |
-| `--no-tcp` | w/o Temporal Context Propagation | Removes parent hypotheses, preceding summaries, and planned sibling context during ATE |
-| `--no-bea` | w/o Bottom-Up Evidence Aggregation | Direct root-level flat statistics (`aggregation_mode = "flat_no_bea"`), skipping hierarchical LLM reconciliation |
-
-```bash
-python run_holter_reader.py --recording recording.edf --out out/no_ate --no-ate
-python run_holter_reader.py --recording recording.edf --out out/no_tcp --no-tcp
-python run_holter_reader.py --recording recording.edf --out out/no_bea --no-bea
-```
-
----
-
 ## ✅ Offline Evaluation & Tests
 
 Live inference requires **no reference labels**. For offline benchmarking, supply a CSV containing `Beat Symbol` and `Time` or `Time Offset(ms)`:
@@ -300,7 +281,7 @@ Live inference requires **no reference labels**. For offline benchmarking, suppl
 # Evaluate beat-level predictions against reference annotations (80 ms matching)
 python -m holter_reader.evaluation.evaluate_case out/case_01/leaf_resolution examples/Case_01/annotations.csv
 
-# Run the complete offline unit test suite (220 tests, no API key required)
+# Run the complete offline unit test suite (216 tests, no API key required)
 python -m pytest tests -q
 ```
 
@@ -325,7 +306,7 @@ HolterReader/
 │   ├── Case_01..03/              # 3-lead 24h clinical Holter EDFs + EN/ZH reports
 │   ├── icentia11k/               # 10 single-lead Icentia11k WFDB records
 │   └── ltafdb/                   # 5 two-lead 24h LTAFDB WFDB records
-└── tests/                        # 220 offline unit tests
+└── tests/                        # 216 offline unit tests
 ```
 
 ---

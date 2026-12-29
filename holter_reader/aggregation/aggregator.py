@@ -6,7 +6,6 @@ import argparse
 from holter_reader.config import add_controller_options, resolve_api_key, resolve_base_url, resolve_model
 import hashlib
 import json
-from dataclasses import replace
 from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -57,7 +56,7 @@ _node = HETNode.from_dict
 
 
 def run_aggregation(het_tree: Path, leaf_dir: Path, out: Path, *, provider=None, max_workers: int = 4,
-                    no_bea: bool = False, controller: argparse.Namespace | None = None) -> Path:
+                    controller: argparse.Namespace | None = None) -> Path:
     """Finalize leaf evidence, then reconstruct and summarize parent events."""
     if max_workers < 1:
         raise ValueError("max_workers must be at least 1")
@@ -76,11 +75,11 @@ def run_aggregation(het_tree: Path, leaf_dir: Path, out: Path, *, provider=None,
     if not leaves or any(manifest.get("nodes", {}).get(node.node_id, {}).get("status") != "complete"
                          for node in leaves):
         raise ValueError("HolterReader Leaf manifest does not mark every ATE leaf complete")
-    aggregation_mode = "flat_no_bea" if no_bea else "hierarchical"
+    aggregation_mode = "hierarchical"
     signature = {"aggregation_mode": aggregation_mode, "het_tree_sha256": _fingerprint(het_tree),
                  "leaf_manifest_sha256": _leaf_fingerprint(leaf_dir, manifest),
                  "combined_leaf_beats_sha256": _fingerprint(combined_path),
-                 "model": getattr(provider, "model", None) if controller is None or no_bea else controller.model}
+                 "model": getattr(provider, "model", None) if controller is None else controller.model}
     manifest_path = out / "aggregation_manifest.json"
     if manifest_path.is_file():
         previous = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -123,10 +122,6 @@ def run_aggregation(het_tree: Path, leaf_dir: Path, out: Path, *, provider=None,
                 "end_time": trial["updated_node"]["end_time"], "reason": "leaf resolution stopped early with unclassified beats remaining",
                 "unknown_beat_count": leaf_summary["symbol_counts"]["U"]})
         updated.memory.regional_summary["leaf_status"] = "done"
-        if no_bea:
-            evidence[updated.node_id] = {"status": "finalized", "leaf_ids": [updated.node_id],
-                                         "limitations": [], "trial": str(leaf_dir / updated.node_id / "trial_result.json")}
-            continue
         leaf_beats = beats.loc[beats["node_id"].astype(str) == node.node_id].drop(columns="node_id")
         target = store.root / "nodes" / node.node_id / "leaf_resolution" / "leaf_beats.csv"
         target.parent.mkdir(parents=True, exist_ok=True)
@@ -144,7 +139,7 @@ def run_aggregation(het_tree: Path, leaf_dir: Path, out: Path, *, provider=None,
             raise ValueError(f"Invalid child depth for {node.node_id}")
         levels[node.depth].append(node)
 
-    if levels and not no_bea and provider is None and controller is not None:
+    if levels and provider is None and controller is not None:
         provider = OpenAICompatibleAggregationProvider(
             model=resolve_model(controller.model), base_url=resolve_base_url(controller.base_url),
             api_key=resolve_api_key(controller.api_key_env))
@@ -156,20 +151,6 @@ def run_aggregation(het_tree: Path, leaf_dir: Path, out: Path, *, provider=None,
         return node.node_id, decision, tools.evidence.get(node.node_id)
 
     decisions = {}
-    if no_bea:
-        # Give the statistics tool a flat view. Preserve the original HET edges and h_i.
-        root = nodes[roots[0].node_id]
-        terminal = sorted((n for n in nodes.values() if not n.children), key=lambda n: n.start_time)
-        flat = replace(root, children=[n.node_id for n in terminal if n is not root])
-        tools = EvidenceTools(flat, nodes, store, evidence, combined_path)
-        tools.run_event_stats(beats.sort_values("beat_order"))
-        levels.clear()
-        decisions[root.node_id] = {
-            "decision": "AGGREGATION_DONE", "aggregation_mode": aggregation_mode,
-            "rhythm_description": root.memory.regional_summary.get("rhythm_description", ""),
-            "supporting_evidence": root.memory.supporting_evidence,
-            "outputs": {"event_summary_json": evidence[root.node_id]["summary_json"]},
-        }
 
     for depth in sorted(levels, reverse=True):
         level_nodes = sorted(levels[depth], key=lambda node: node.node_id)
@@ -227,7 +208,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--leaf-dir", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     add_controller_options(parser)
-    parser.add_argument("--no-bea", action="store_true", help="Compute event evidence directly at the root")
     parser.add_argument("--max-workers", type=int, default=4)
     return parser
 
@@ -239,7 +219,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error("--max-workers must be at least 1")
     try:
         path = run_aggregation(args.het_tree, args.leaf_dir, args.out, controller=args,
-                               max_workers=args.max_workers, no_bea=args.no_bea)
+                               max_workers=args.max_workers)
     except ValueError as exc:
         parser.error(str(exc))
     print(f"HolterReader Aggregation tree ready: {path}", flush=True)

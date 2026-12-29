@@ -50,8 +50,6 @@ class ATEConfig:
     evidence_config: EvidenceConfig = field(default_factory=EvidenceConfig)
     ate_mode: str = "single_session"
     ate_workers: int = 1
-    no_ate: bool = False
-    no_tcp: bool = False
     consolidate_leaves: bool = True
     resume: bool = False
     plot_language: str = "en"
@@ -59,8 +57,8 @@ class ATEConfig:
     def __post_init__(self) -> None:
         if self.max_interaction_rounds < 1 or self.leaf_max_rounds < 1 or self.max_depth < 0:
             raise ValueError("Rounds must be positive and depth must be nonnegative")
-        if self.min_node_minutes < 0 or (self.no_ate and self.min_node_minutes < 1 / 60000):
-            raise ValueError("Fixed bisection requires a positive interval of at least 1 ms")
+        if self.min_node_minutes < 0:
+            raise ValueError("min_node_minutes must be nonnegative")
         if self.ate_mode not in {"single_session", "two_stage"}:
             raise ValueError("ate_mode must be single_session or two_stage")
         if self.plot_language not in {"en", "zh"}:
@@ -75,17 +73,14 @@ def run_ate(
 ) -> dict:
     config.out_dir.mkdir(parents=True, exist_ok=True)
     df = load_beats_csv(config.beats_csv)
-    dataset_summary = summarize_dataset(df, full_interval=config.no_ate)
+    dataset_summary = summarize_dataset(df)
     store = DataRepository(
         root=config.out_dir / "data_repository",
         beats_csv=config.beats_csv,
         edf_path=config.edf_path,
     )
-    if not config.no_ate and dataset_summary.valid_rr_count:
-        if not isinstance(provider, ContextualATEProvider):
-            provider = ContextualATEProvider(provider, use_context=not config.no_tcp, resume=config.resume, config=config)
-        elif config.no_tcp:
-            provider = ContextualATEProvider(provider.provider, use_context=False, resume=config.resume, config=config)
+    if dataset_summary.valid_rr_count and not isinstance(provider, ContextualATEProvider):
+        provider = ContextualATEProvider(provider, resume=config.resume, config=config)
 
     nodes: dict[str, HETNode] = {}
     root = _new_node(
@@ -97,9 +92,8 @@ def run_ate(
         dataset_start=dataset_summary.start_time,
         node_type="root",
     )
-    parallel = config.ate_workers > 1 and not config.no_ate
+    parallel = config.ate_workers > 1
     summary = dataset_summary.to_dict()
-    use_context = not config.no_tcp and not config.no_ate and getattr(provider, "use_context", True)
 
     def register_node(node: HETNode) -> None:
         # Only the coordinator registers nodes, in each parent's split order.
@@ -107,33 +101,13 @@ def run_ate(
         if node.parent_id is not None:
             nodes[node.parent_id].children.append(node.node_id)
 
-    def bisect(node: HETNode) -> list[dict]:
-        # Fixed windows have no inherited rhythm hypothesis and no adaptive depth cap.
-        width = node.end_time - node.start_time
-        if width > pd.Timedelta(minutes=config.min_node_minutes):
-            # Convert to integer microseconds before halving, even for second-resolution input.
-            midpoint = node.start_time + pd.Timedelta(microseconds=width.value // 2000)
-            _apply_decision(node, {"decision": "SPLIT", "decision_reason": "Fixed bisection"})
-            return [{"start": format_ts(a), "end": format_ts(b)}
-                    for a, b in ((node.start_time, midpoint), (midpoint, node.end_time))]
-        observation = discover_evidence(df, node.start_time, node.end_time, config.evidence_config)
-        node.memory.observations.append(observation)
-        if not observation["rr_summary"]["rr_count"]:
-            _apply_decision(node, {"decision": "TERMINATE", "decision_reason": "quality_limited: no usable RR",
-                                   "unresolved_questions": ["No usable RR intervals"]})
-        else:
-            _apply_decision(node, {"decision": "CONFIRM_LEAF", "decision_reason": "Fixed analysis interval"})
-        return []
-
     def analyze(item):
         node, parent_context = item
-        if not dataset_summary.valid_rr_count and not config.no_ate:
+        if not dataset_summary.valid_rr_count:
             node.memory.observations.append(discover_evidence(df, node.start_time, node.end_time, config.evidence_config))
             _apply_decision(node, {"decision": "TERMINATE", "decision_reason": "quality_limited: no usable RR",
                                    "unresolved_questions": ["No usable RR intervals"]})
             return []
-        if config.no_ate:
-            return bisect(node)
         return _analyze_node(node, df, summary, store, provider, config, parent_context)
 
     def children(item, specs):
@@ -141,9 +115,7 @@ def run_ate(
         for index, spec in enumerate(specs, 1):
             child, context = _make_child(parent, index, spec, root.start_time)
             child.prev_sibling_id = parent.children[-1] if parent.children else None
-            if not use_context:
-                child.memory.context_log.clear()
-            elif parallel:
+            if parallel:
                 child.memory.context_log[-1]["planned_siblings"] = {
                     "preceding": specs[index - 2] if index > 1 else None,
                     "following": specs[index] if index < len(specs) else None,
@@ -161,7 +133,7 @@ def run_ate(
                         "rhythm_description": previous.memory.regional_summary.get("rhythm_description"),
                     }
             register_node(child)
-            yield child, [*parent_context, context] if use_context else []
+            yield child, [*parent_context, context]
 
     def visit(item):
         for child in children(item, analyze(item)):
@@ -187,7 +159,7 @@ def run_ate(
         visit((root, []))
 
     merges = []
-    if config.consolidate_leaves and not config.no_ate:
+    if config.consolidate_leaves:
         merges = consolidate_adjacent_same_label_leaves(nodes, dataset_summary.start_time)
     for parent in nodes.values():
         previous_id = None
@@ -215,9 +187,8 @@ def run_ate(
             "resume": config.resume,
             "max_depth": config.max_depth,
             "min_node_minutes": config.min_node_minutes,
-            "no_ate": config.no_ate, "no_tcp": config.no_tcp,
             "max_interaction_rounds": config.max_interaction_rounds,
-            "consolidate_leaves": config.consolidate_leaves and not config.no_ate,
+            "consolidate_leaves": config.consolidate_leaves,
             "leaf_max_rounds": config.leaf_max_rounds,
             "evidence_config": config.evidence_config.to_dict(),
         },
@@ -376,7 +347,7 @@ def _analyze_node(
                 "stop ATE recursion and hand off to Leaf at the depth limit."
             )
             description = "Maximum ATE depth reached. Proceed to beat-level verification in leaf resolution."
-        label = "" if config.no_tcp or not node.parent_id else _node_fallback_label(node)
+        label = "" if not node.parent_id else _node_fallback_label(node)
         _apply_decision(node, {
             "decision": "CONFIRM_LEAF",
             "confidence": "medium",
@@ -499,8 +470,6 @@ def _restore_checkpoint(tools: RegionalTools, config: ATEConfig) -> tuple[dict, 
     if not decision_path.is_file():
         return None
     cached = _dict(_read_checkpoint_json(decision_path))
-    if cached.get("no_tcp", False) != config.no_tcp:
-        return None
     try:
         decision = validate_node_decision(cached, node, config)
     except (ValueError, TypeError, OverflowError):
@@ -511,7 +480,7 @@ def _restore_checkpoint(tools: RegionalTools, config: ATEConfig) -> tuple[dict, 
     if prompt_path.is_file():
         store.register("prompt", prompt_path, node_id=node.node_id)
     context_path = store.node_path(node.node_id, "ate_context.json")
-    if context_path.is_file() and not config.no_tcp:
+    if context_path.is_file():
         store.register("ate_context", context_path, node_id=node.node_id)
         node.memory.regional_summary["ate_context"] = str(context_path)
 
@@ -595,7 +564,7 @@ def _request_decision(
             store.write_json("llm_trace", raw_response["_llm_execution_trace"], Path("nodes") / node.node_id / "llm_trace.json", node_id=node.node_id)
         elif config.resume:
             store.node_path(node.node_id, "llm_trace.json").unlink(missing_ok=True)
-        store.write_json("llm_normalized_decision", {**decision, "no_tcp": config.no_tcp}, Path("nodes") / node.node_id / "node_decision.json", node_id=node.node_id)
+        store.write_json("llm_normalized_decision", decision, Path("nodes") / node.node_id / "node_decision.json", node_id=node.node_id)
         error_path = store.node_path(node.node_id, "node_error.json")
         if error_path.exists():
             error_path.unlink()
@@ -774,7 +743,7 @@ def _apply_decision(node: HETNode, decision: dict) -> None:
 
 
 def _truncate_split_at_max_depth(node: HETNode, decision: dict, config: ATEConfig) -> None:
-    fallback_label = node.memory.regional_summary.get("regional_rhythm_label") or ("" if config.no_tcp else _node_fallback_label(node))
+    fallback_label = node.memory.regional_summary.get("regional_rhythm_label") or _node_fallback_label(node)
     node.node_type = "leaf"
     node.mode = "leaf_resolution"
     node.state = "open"
@@ -867,14 +836,12 @@ def _build_prompt(node: HETNode, dataset_summary: dict, parent_context: list[dic
             },
         ],
     }
-    context_guidance = ""
-    if not config.no_tcp:
-        metadata["parent_summary"] = parent_context[-1] if parent_context else None
-        metadata["parent_context"] = parent_context
-        metadata["node_creation_context"] = node.memory.context_log
-        metadata["preceding_summary"] = next(
-            (item["prev_context"] for item in reversed(node.memory.context_log) if "prev_context" in item), None)
-        context_guidance = """- Parent child labels and split_reason in parent_context and node_creation_context are coarse first-pass hypotheses only—never treat a parent label as proof of internal homogeneity, especially for multi-hour children (> 4 hours).
+    metadata["parent_summary"] = parent_context[-1] if parent_context else None
+    metadata["parent_context"] = parent_context
+    metadata["node_creation_context"] = node.memory.context_log
+    metadata["preceding_summary"] = next(
+        (item["prev_context"] for item in reversed(node.memory.context_log) if "prev_context" in item), None)
+    context_guidance = """- Parent child labels and split_reason in parent_context and node_creation_context are coarse first-pass hypotheses only—never treat a parent label as proof of internal homogeneity, especially for multi-hour children (> 4 hours).
 - Reassess independently from this node's full RR trend and zoomed subintervals. Even if the parent proposed 'Sinus + ectopy', actively check for internal transitions between clean Stable sinus, sparse Sinus + ectopy, and clustered Frequent ectopy.
 - If the image contradicts the provisional label, correct it explicitly in decision_reason. State that the parent proposed X for this child, the current trend shows Y, and the revised label is Z. Never substitute the SPLIT parent's overall rhythm_hypothesis for its provisional child label.
 """
@@ -1042,11 +1009,10 @@ def _write_json(path: Path, value: Any) -> None:
 
 
 class ContextualATEProvider:
-    def __init__(self, provider, *, use_context: bool = True, resume: bool = False, config: ATEConfig | None = None):
+    def __init__(self, provider, *, resume: bool = False, config: ATEConfig | None = None):
         self.config = config
         self._provider_lock = Lock()
         self.provider = provider
-        self.use_context = use_context
         self.resume = resume
 
     def run_ate_node(self, *, image_path: Path, prompt: str, tool_handler) -> dict:
@@ -1056,7 +1022,7 @@ class ContextualATEProvider:
                         if "planned_siblings" in row), None)
         # DFS can read completed decisions. Wave workers must never read a sibling's live file.
         prev_context = None
-        if self.use_context and planned is None and node.node_id != "root":
+        if planned is None and node.node_id != "root":
             paths = (Path(row["path"]) for row in tools.store.to_dict()["artifacts"]
                      if row["kind"] == "llm_normalized_decision")
             prev_context = normalize_het_fields(self._preceding_region(node, paths))
@@ -1075,11 +1041,10 @@ class ContextualATEProvider:
                     "description": "Preprocessing identified no usable beats. Review signal quality in this interval."}
             if flag not in node.memory.unresolved_questions:
                 node.memory.unresolved_questions.append(flag)
-        if self.use_context:
-            path = tools.store.node_path(node.node_id, "ate_context.json")
-            path.write_text(json.dumps(review, ensure_ascii=False, indent=2), encoding="utf-8")
-            tools.store.register("ate_context", path, node_id=node.node_id)
-            node.memory.regional_summary["ate_context"] = str(path)
+        path = tools.store.node_path(node.node_id, "ate_context.json")
+        path.write_text(json.dumps(review, ensure_ascii=False, indent=2), encoding="utf-8")
+        tools.store.register("ate_context", path, node_id=node.node_id)
+        node.memory.regional_summary["ate_context"] = str(path)
         if observation.get("rr_summary", {}).get("rr_count") == 0:
             return {"schema": "holter_reader_ate_decision_v1", "node_id": node.node_id,
                     "review_start": format_ts(node.start_time), "review_end": format_ts(node.end_time),
@@ -1091,7 +1056,7 @@ class ContextualATEProvider:
                  + json.dumps({k: v for k, v in review.items() if k != "planned_siblings"},
                               ensure_ascii=False, indent=2)
                  + ("\nPlanned adjacent intervals are provisional parent hypotheses only. Use them to check rhythm continuity across boundaries."
-                    if planned is not None else "\nUse the preceding interval to assess rhythm continuity.")) if self.use_context else ""
+                    if planned is not None else "\nUse the preceding interval to assess rhythm continuity."))
         # Fully cached or quality-limited runs never need a live client.
         if self.provider is None:
             with self._provider_lock:

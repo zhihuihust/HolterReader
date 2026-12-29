@@ -16,8 +16,6 @@ def add_ate_options(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--max-depth", "--ate-max-depth", type=int, default=5)
     parser.add_argument("--ate-workers", type=int, default=1, help="1 uses temporal DFS, larger values use planned sibling context")
     parser.add_argument("--ate-mode", choices=("single_session", "two_stage"), default="single_session")
-    parser.add_argument("--no-ate", action="store_true", help="Bisect down to fixed-scale leaves without controller calls")
-    parser.add_argument("--no-tcp", action="store_true", help="Omit parent and preceding-region summaries")
     parser.add_argument("--consolidate-leaves", action=argparse.BooleanOptionalAction, default=True)
     parser.add_argument("--resume", action="store_true", help="Reuse validated exploration checkpoints")
     parser.add_argument("--temperature", type=float)

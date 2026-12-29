@@ -155,7 +155,7 @@ def attach_aggregation_evidence(packets: dict, aggregated_het_path: Path) -> boo
             continue
         evidence.append({
             "group": "aggregation_root",
-            "type": "flat_no_bea" if tree.get("aggregation_mode") == "flat_no_bea" else "hierarchical_aggregation",
+            "type": "hierarchical_aggregation",
             "description": "Root rhythm synthesis and recording-wide event statistics. Use the same root statistics for report values.",
             "root_node_id": root_id,
             "rhythm_description": decision.get("rhythm_description", ""),

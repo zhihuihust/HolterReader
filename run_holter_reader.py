@@ -21,7 +21,6 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--out", required=True, type=Path)
     add_controller_options(parser)
     add_ate_options(parser)
-    parser.add_argument("--no-bea", action="store_true")
     parser.add_argument("--leaf-max-rounds", type=int, default=50)
     parser.add_argument("--max-workers", type=int, default=8, help="Concurrent leaves and aggregation nodes per depth")
     parser.add_argument("--max-leaf-tokens", type=int, default=500000)
@@ -39,8 +38,6 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if not args.het_tree and not args.edf:
         parser.error("Provide --recording or --het-tree")
-    if args.het_tree and (args.no_ate or args.no_tcp):
-        parser.error("Exploration ablations require building a new HET")
     for path in (args.edf, args.beats_csv, args.het_tree, args.patient_info):
         if path and not path.is_file():
             parser.error(f"Input not found: {path}")
@@ -61,7 +58,7 @@ def main(argv: list[str] | None = None) -> int:
               if key not in {"plot_language", "report_language", "resume", "retry_unresolved", "skip_report", "max_workers",
                              "api_key_env", "max_case_tokens", "max_leaf_tokens", "report_llm_timeout"}}
     if manifest.exists() and json.loads(manifest.read_text(encoding="utf-8"))["inputs"] != inputs:
-        parser.error("Output contains a different run. Choose a separate --out for each ablation.")
+        parser.error("Output contains a different run. Choose a separate --out for each run.")
 
     def save(status):
         manifest.write_text(json.dumps({"schema": "holter_reader_run_v1", "inputs": inputs,
@@ -79,8 +76,7 @@ def main(argv: list[str] | None = None) -> int:
         if not args.beats_csv:
             if code := stage("preprocess", "--recording", args.edf.resolve(), "--out", beats.parent):
                 return code
-        flags = [flag for flag, enabled in (("--no-ate", args.no_ate), ("--no-tcp", args.no_tcp),
-                                           ("--resume", args.resume)) if enabled]
+        flags = ["--resume"] if args.resume else []
         flags.append("--consolidate-leaves" if args.consolidate_leaves else "--no-consolidate-leaves")
         temperature = args.temperature if args.temperature is not None else (1.0 if args.thinking == "enabled" else 0.6)
         if code := stage("ate", "--recording", args.edf.resolve(), "--beats-csv", beats, "--out", tree.parent,
@@ -106,7 +102,7 @@ def main(argv: list[str] | None = None) -> int:
                      *(["--retry-unresolved"] if args.retry_unresolved else []), *controller):
         return code
     if code := stage("aggregation", "--het-tree", tree, "--leaf-dir", leaves, "--out", aggregation,
-                     "--max-workers", args.max_workers, *(["--no-bea"] if args.no_bea else []), *controller):
+                     "--max-workers", args.max_workers, *controller):
         return code
     if not args.skip_report:
         info = ["--patient-info", args.patient_info] if args.patient_info else []
