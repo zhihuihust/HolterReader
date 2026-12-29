@@ -1,0 +1,2438 @@
+{
+  "schema": "holter_reader_aggregation_v1",
+  "case_id": "Case_02",
+  "root_id": "root",
+  "aggregation_mode": "hierarchical_bea",
+  "decisions": {
+    "root_02_03_01": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_02_03_01",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-17 23:00:00",
+      "review_end": "2025-05-18 01:30:00",
+      "rhythm_description": "窦性心律主导。全程2小时30分钟，总心搏8340次，N波群占绝对主导（8314次，99.7%），未见明确房性、室性异位搏动分类。散在U波群26次（0.3%），分布于两个子时段，考虑为未分类波形或信号质量相关离群点，未构成可诊断的异位节律。基础心率偏慢，平均55.6 bpm，窦性心律平均55.5 bpm。",
+      "rhythm_composition": [
+        {
+          "rhythm_type": "窦性心律",
+          "time_coverage": "2025-05-17 23:00:00 - 2025-05-18 01:30:00",
+          "beat_count": 8314,
+          "beat_percentage": 99.69,
+          "source_children": [
+            "root_02_03_01_01",
+            "root_02_03_01_02"
+          ],
+          "evidence_type": "direct_aggregation"
+        },
+        {
+          "rhythm_type": "未分类波形(U)",
+          "time_coverage": "2025-05-17 23:00:00 - 2025-05-18 01:30:00",
+          "beat_count": 26,
+          "beat_percentage": 0.31,
+          "source_children": [
+            "root_02_03_01_01",
+            "root_02_03_01_02"
+          ],
+          "evidence_type": "direct_aggregation",
+          "note": "child_01中3次U，child_02中23次U，均为散在分布，未形成连发或节律"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_category": "心动过缓",
+          "event_count": 52,
+          "total_duration_seconds": 2847.36,
+          "longest_single_duration_seconds": 602.6,
+          "longest_start_time": "2025-05-18T00:43:31.555000",
+          "longest_end_time": "2025-05-18T00:53:34.155000",
+          "source": "event_summary",
+          "clinical_note": "最长一次持续约10分钟，位于00:43-00:53，需关注是否为睡眠相关窦性心动过缓"
+        },
+        {
+          "event_category": "长间歇/暂停",
+          "event_count": 1,
+          "rr_seconds": 3.1,
+          "start_time": "2025-05-17T23:11:23.790000",
+          "end_time": "2025-05-17T23:11:26.890000",
+          "source": "event_summary",
+          "clinical_note": "RR间期3.1秒，发生于23:11，需结合临床判断是否需报告为显著窦性停搏或房室传导阻滞"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_micro_verification",
+          "source_node": "root_02_03_01_01",
+          "duration_minutes": 85,
+          "beats": 4659,
+          "dominant": "N",
+          "state": "verified"
+        },
+        {
+          "type": "child_micro_verification",
+          "source_node": "root_02_03_01_02",
+          "duration_minutes": 65,
+          "beats": 3681,
+          "dominant": "N",
+          "state": "verified"
+        },
+        {
+          "type": "event_summary_aggregation",
+          "source": "event_summary",
+          "af_afl_count": 0,
+          "ventricular_ectopic_count": 0,
+          "atrial_ectopic_count": 0,
+          "tachycardia_count": 0
+        }
+      ],
+      "unresolved_questions": [
+        "U波群26次的具体性质未明：是否为伪差、未分类的室上性早搏、或房性/交界性搏动因信号质量无法归类？建议人工复核child_02中23次U波群的时段（00:25后）以排除隐匿房性早搏。",
+        "23:11的3.1秒长间歇与child_01中记录的窦性最慢心率38 bpm时间接近（23:11:24），需确认是否为同一事件的延续或窦房结功能不全表现。"
+      ],
+      "confidence": "中",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_04_01_02": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_04_01_02",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-18 05:30:00",
+      "review_end": "2025-05-18 06:45:00",
+      "rhythm_description": "窦性心律主导，频发室性早搏（单发），伴室性三联律及窦性心动过缓。全程4515次心搏，N波3948次（87.4%），V波567次（12.6%），未见房性心律失常及心房颤动/扑动。平均心率60.2 bpm，最慢49.7 bpm，最快81.9 bpm。",
+      "rhythm_composition": [
+        {
+          "rhythm_type": "sinus_rhythm",
+          "description": "窦性心律主导",
+          "proportion_percent": 87.4,
+          "supporting_evidence": "direct_children: N=2472+1476=3948, total=4515"
+        },
+        {
+          "rhythm_type": "ventricular_ectopy",
+          "description": "频发室性早搏，均为单发，伴室性三联律",
+          "proportion_percent": 12.6,
+          "supporting_evidence": "event_summary: V=567, single_count=567, trigeminy=4; 无成对、无短阵室速"
+        },
+        {
+          "rhythm_type": "bradycardia",
+          "description": "窦性心动过缓",
+          "proportion_percent": null,
+          "supporting_evidence": "event_summary: bradycardia 9次，累计274.8秒，最长75.7秒；sinus HR slowest 45 bpm"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "bradycardia",
+          "count": 9,
+          "total_duration_seconds": 274.765,
+          "longest_duration_seconds": 75.69,
+          "severity": "moderate",
+          "notes": "最长事件发生于06:36:41-06:37:57，72次心搏"
+        },
+        {
+          "event_type": "ventricular_trigeminy",
+          "count": 4,
+          "total_duration_seconds": null,
+          "severity": "mild",
+          "notes": "均发生于前半段（05:30-06:19），后半段无三联律"
+        },
+        {
+          "event_type": "ventricular_ectopy",
+          "count": 567,
+          "total_duration_seconds": null,
+          "severity": "mild",
+          "notes": "均为单发室早，无成对、无室速"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_micro_synthesis",
+          "source_node": "root_04_01_02_01",
+          "time_range": "2025-05-18 05:30:00 to 2025-05-18 06:19:00",
+          "key_findings": "N=2472, V=449, ventricular_trigeminy=4, bradycardia=1"
+        },
+        {
+          "type": "child_micro_synthesis",
+          "source_node": "root_04_01_02_02_02",
+          "time_range": "2025-05-18 06:19:00 to 2025-05-18 06:45:00",
+          "key_findings": "N=1476, V=118, bradycardia=8, 无trigeminy"
+        },
+        {
+          "type": "event_summary_aggregate",
+          "source": "event_summary",
+          "key_findings": "total_beat=4515, V=567(12.56%), bradycardia=9 events/274.8s, no AF, no SVE, no VT"
+        }
+      ],
+      "unresolved_questions": [],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_01_01": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_01_01",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-17 08:31:46.7",
+      "review_end": "2025-05-17 18:30:00",
+      "rhythm_description": "全程窦性心律主导（N=35250/36461，96.7%），伴频发室性早搏（V=1096，3.0%），未见房性心律失常及心房颤动/扑动。全天平均心率61 bpm，窦性心律平均心率60 bpm。",
+      "rhythm_composition": [
+        {
+          "component": "窦性心律",
+          "symbol": "N",
+          "beat_count": 35250,
+          "percentage": 96.678,
+          "time_coverage": "全程",
+          "source_children": [
+            "root_01_01_01",
+            "root_01_01_02"
+          ]
+        },
+        {
+          "component": "室性早搏",
+          "symbol": "V",
+          "beat_count": 1096,
+          "percentage": 3.006,
+          "time_coverage": "散在分布于全程，09:30后显著增多",
+          "source_children": [
+            "root_01_01_01",
+            "root_01_01_02"
+          ]
+        },
+        {
+          "component": "未分类搏动",
+          "symbol": "U",
+          "beat_count": 115,
+          "percentage": 0.315,
+          "time_coverage": "散在",
+          "source_children": [
+            "root_01_01_01",
+            "root_01_01_02"
+          ]
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "室性早搏",
+          "count": 1096,
+          "percentage": 3.006,
+          "details": "单发1096次，无成对，无短阵室速；室性二联律2阵，三联律7阵"
+        },
+        {
+          "event_type": "心动过速",
+          "count": 2,
+          "details": "共2次，总时长3.9秒；最长1次5搏/3.06秒（12:10:44-12:10:47），心率峰值136 bpm"
+        },
+        {
+          "event_type": "心动过缓",
+          "count": 332,
+          "details": "共332次，总时长13452秒（3.7小时）；最长1次253搏/267.5秒（15:51:12-15:55:40），窦性心率最慢48 bpm"
+        },
+        {
+          "event_type": "心房颤动/扑动",
+          "count": 0,
+          "details": "未检出"
+        },
+        {
+          "event_type": "房性心律失常",
+          "count": 0,
+          "details": "房性早搏、房速、房扑/房颤均未检出"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source": "root_01_01_01",
+          "description": "08:31:46.7-09:30:00，窦性心律主导（N=3940/3969，99.3%），散在室早18次、U波11次，室性三联律1阵，心动过缓17次"
+        },
+        {
+          "type": "child_synthesis",
+          "source": "root_01_01_02",
+          "description": "09:30:00-18:30:00，窦性心律主导（N=31310/32492，96.4%），频发室早1078次（3.3%）、U波104次，室性二联律2阵、三联律6阵，心动过速2次、心动过缓315次"
+        },
+        {
+          "type": "event_summary_aggregate",
+          "source": "event_stats/summary.json",
+          "description": "全局心率平均61 bpm，最快136 bpm（12:10:45），最慢49 bpm（11:58:09）；窦性心率平均60 bpm，最快94 bpm，最慢48 bpm"
+        }
+      ],
+      "unresolved_questions": [
+        "室早负荷在09:30前后存在明显差异（0.5% vs 3.3%），是否与活动状态、体位变化或交感神经张力变化相关，需结合患者日志进一步分析",
+        "332次心动过缓事件总时长3.7小时，需确认是否为窦性心动过缓、睡眠相关或药物影响"
+      ],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_02_01": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_02_01",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-17 20:12:00",
+      "review_end": "2025-05-17 22:00:00",
+      "rhythm_description": "窦性心律主导（N=6488/6553, 99.0%），伴散在房性早搏27次（0.41%）、室性早搏29次（0.44%）及未分类心搏9次（0.14%）。全程平均心率60.7 bpm，心率范围52.6-88.9 bpm。",
+      "rhythm_composition": [
+        {
+          "rhythm_type": "sinus_rhythm",
+          "description": "窦性心律绝对主导",
+          "beat_count": 6488,
+          "percentage": 99.01,
+          "time_coverage": "2025-05-17 20:12:00 - 2025-05-17 22:00:00",
+          "supporting_children": [
+            "root_02_01_02",
+            "root_02_01_03"
+          ],
+          "evidence": "child_02_01_02: N=723/780 (92.7%); child_02_01_03: N=5765/5773 (99.9%); combined N=6488/6553"
+        },
+        {
+          "rhythm_type": "premature_atrial_contraction",
+          "description": "散在房性早搏，均为单发，无连发、短阵房速或房性二/三联律",
+          "beat_count": 27,
+          "percentage": 0.41,
+          "time_coverage": "2025-05-17 20:12:00 - 2025-05-17 20:25:00",
+          "supporting_children": [
+            "root_02_01_02"
+          ],
+          "evidence": "child_02_01_02: S=27; event_summary: single_count=27, pair_count=0, run_count=0, bigeminy=0, trigeminy=0"
+        },
+        {
+          "rhythm_type": "premature_ventricular_contraction",
+          "description": "散在室性早搏，均为单发，无连发、短阵室速或室性二/三联律",
+          "beat_count": 29,
+          "percentage": 0.44,
+          "time_coverage": "2025-05-17 20:12:00 - 2025-05-17 20:25:00",
+          "supporting_children": [
+            "root_02_01_02"
+          ],
+          "evidence": "child_02_01_02: V=29; event_summary: single_count=29, pair_count=0, run_count=0, bigeminy=0, trigeminy=0"
+        },
+        {
+          "rhythm_type": "unclassified_beat",
+          "description": "未分类心搏，分布于两个子节点",
+          "beat_count": 9,
+          "percentage": 0.14,
+          "time_coverage": "2025-05-17 20:12:00 - 2025-05-17 22:00:00",
+          "supporting_children": [
+            "root_02_01_02",
+            "root_02_01_03"
+          ],
+          "evidence": "child_02_01_02: U=1; child_02_01_03: U=8"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "bradycardia",
+          "count": 116,
+          "total_duration_seconds": 4547.88,
+          "longest_duration_seconds": 186.325,
+          "longest_start_time": "2025-05-17T21:33:38.140000",
+          "longest_end_time": "2025-05-17T21:36:44.465000",
+          "severity": "mild_to_moderate",
+          "clinical_significance": "窦性心动过缓，最慢心率37 bpm（sinus测量）/52.6 bpm（global测量），最长持续约3分6秒",
+          "source": "event_summary"
+        },
+        {
+          "event_type": "pause",
+          "count": 1,
+          "longest_rr_seconds": 3.21,
+          "start_time": "2025-05-17T21:15:46.165000",
+          "end_time": "2025-05-17T21:15:49.375000",
+          "severity": "moderate",
+          "clinical_significance": "RR间期延长3.21秒，需关注是否为窦性停搏或房室传导阻滞",
+          "source": "event_summary"
+        },
+        {
+          "event_type": "premature_atrial_contraction",
+          "count": 27,
+          "all_single": true,
+          "severity": "minimal",
+          "clinical_significance": "偶发房性早搏，无连发或房速，临床意义有限",
+          "source": "event_summary"
+        },
+        {
+          "event_type": "premature_ventricular_contraction",
+          "count": 29,
+          "all_single": true,
+          "severity": "minimal",
+          "clinical_significance": "偶发室性早搏，无连发或室速，临床意义有限",
+          "source": "event_summary"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source_node": "root_02_01_02",
+          "description": "Micro分析完成，780心搏，窦性主导伴频发早搏样表现，VE=29, SVE=27"
+        },
+        {
+          "type": "child_synthesis",
+          "source_node": "root_02_01_03",
+          "description": "Micro分析完成，5773心搏，窦性心律绝对主导（N=5765/5773），仅8例未分类"
+        },
+        {
+          "type": "event_summary",
+          "source": "synthesis_event_summary_00248",
+          "description": "全局事件统计：6553心搏，平均HR 60.7 bpm，无房颤/房扑，无心动过速，116次窦缓，1次长间歇3.21s"
+        }
+      ],
+      "unresolved_questions": [
+        "未分类心搏（U=9）的具体性质未进一步明确，建议结合原始波形复核",
+        "最长窦缓事件期间最慢sinus心率37 bpm与global测量52.6 bpm存在差异，可能源于测量方法不同或存在未分类/伪差心搏"
+      ],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_02_03": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_02_03",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-17 23:00:00",
+      "review_end": "2025-05-18 02:30:00",
+      "rhythm_description": "2025-05-17 23:00至2025-05-18 02:30（共3.5小时），全程窦性心律主导。总心搏11581次，N波群11456次（98.9%），V波群96次（0.83%），U波群29次（0.25%）。\n\n时段特征：\n- 23:00-01:30（子节点root_02_03_01）：窦性心律主导，基础心率偏慢，平均55.6 bpm。前段（23:00-00:25）为紧密窦性主带伴极少量孤立离群点；后段（00:25-01:30）早搏样活动密度升高，可见成簇短RR点，但Micro层面未确认明确室性/房性分类，最终归类为U波群26次。\n- 01:30-02:30（子节点root_02_03_02_02）：窦性心律持续主导（N=3142/3241，96.9%），Micro确认V波群96次（3.0%），U波群3次（0.1%）。可见频发室性早搏，伴室性三联律19阵，无成对室早、无室速发作。\n\n全程未见房颤/房扑样主带瓦解，无房性异位搏动及房性心律失常事件。",
+      "rhythm_composition": [
+        {
+          "component": "窦性心律",
+          "beat_count": 11456,
+          "percentage": 98.9,
+          "time_coverage": "2025-05-17 23:00:00 - 2025-05-18 02:30:00",
+          "evidence_source": "event_summary + micro_classification"
+        },
+        {
+          "component": "室性早搏",
+          "beat_count": 96,
+          "percentage": 0.83,
+          "time_coverage": "2025-05-18 01:30:00 - 2025-05-18 02:30:00",
+          "evidence_source": "micro_agent_root_02_03_02_02"
+        },
+        {
+          "component": "未分类波形/离群点",
+          "beat_count": 29,
+          "percentage": 0.25,
+          "time_coverage": "散在分布于全程",
+          "evidence_source": "synthesis_root_02_03_01 + micro_root_02_03_02_02"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_category": "心动过缓",
+          "event_count": 55,
+          "total_duration_seconds": 2928.95,
+          "longest_single_duration_seconds": 602.6,
+          "longest_start_time": "2025-05-18T00:43:31.555000",
+          "longest_end_time": "2025-05-18T00:53:34.155000",
+          "source": "event_summary",
+          "clinical_note": "共55次心动过缓事件，累计约48.8分钟。最长一次持续约10分钟（00:43-00:53），平均心率最低38 bpm，考虑睡眠相关窦性心动过缓，需结合临床"
+        },
+        {
+          "event_category": "长间歇/暂停",
+          "event_count": 1,
+          "rr_seconds": 3.1,
+          "start_time": "2025-05-17T23:11:23.790000",
+          "end_time": "2025-05-17T23:11:26.890000",
+          "source": "event_summary",
+          "clinical_note": "RR间期3.1秒，发生于23:11，紧邻最慢窦性心率时刻（38 bpm），需鉴别显著窦性停搏与房室传导阻滞，建议结合临床及睡眠状态评估"
+        },
+        {
+          "event_category": "室性三联律",
+          "event_count": 19,
+          "total_duration_seconds": null,
+          "source": "event_summary + micro_agent",
+          "clinical_note": "19阵室性三联律，集中于01:30-02:30时段，每阵含2次窦性搏动+1次室早，无成对室早及室速，负荷较低"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source_node": "root_02_03_01",
+          "contribution": "窦性心律主导，8314次N波群，26次U波群，52次心动过缓事件，1次3.1秒长间歇"
+        },
+        {
+          "type": "micro_classification",
+          "source_node": "root_02_03_02_02",
+          "contribution": "3142次N波群，96次V波群，3次U波群，确认室性早搏及19阵室性三联律"
+        },
+        {
+          "type": "event_summary",
+          "source": "event_summary",
+          "contribution": "全局统计验证：总心搏11581次，心动过缓55次，暂停1次，室性早搏96次，室性三联律19阵，无房颤/房扑/房性心律失常"
+        }
+      ],
+      "unresolved_questions": [
+        "root_02_03_01中00:25-01:30时段的'成簇短RR点'在Macro层面描述为'频发早搏样表现'，但Micro层面未确认具体分类（归为U波群），该时段是否存在未被Micro识别的室性/房性早搏需人工复核",
+        "3.1秒长间歇（23:11:23）与最慢窦性心率（38 bpm，23:11:24）时间紧邻，是否为同一生理事件（如窦性停搏伴逸搏）需结合原始波形判断"
+      ],
+      "confidence": "中",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_04_01": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_04_01",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-18 05:05:00",
+      "review_end": "2025-05-18 06:45:00",
+      "rhythm_description": "全程窦性心律主导，伴频发室性早搏及室性三联律，合并窦性心动过缓。05:05-05:30时段：窦性心律为主（N=1421/1461，97.3%），散在室性早搏36次（2.5%），未知分类4次，窦性心动过缓8次。05:30-06:45时段：窦性心律仍占主导（N=3948/4515，87.4%），室性早搏显著增多至567次（12.6%），可见室性三联律4阵，均集中于前半段（05:30-06:19），后半段三联律消失；窦性心动过缓9次，最长事件134.76秒（05:05:21-05:07:36，121次心搏）。全程未见房性心律失常、心房颤动/扑动、室性心动过速、成对室早或长间歇。平均心率59.8 bpm，最慢48.8 bpm，最快87.1 bpm。",
+      "rhythm_composition": [
+        {
+          "component": "窦性心律",
+          "time_range": "05:05:00-06:45:00",
+          "description": "全程主导节律，N波共5369次（89.8%），主带清晰可追踪"
+        },
+        {
+          "component": "室性早搏（单发）",
+          "time_range": "05:05:00-06:45:00",
+          "description": "全程603次（10.1%），05:30后密度显著增加，均为单发，无成对、无室速"
+        },
+        {
+          "component": "室性三联律",
+          "time_range": "05:30:00-06:19:00",
+          "description": "4阵，均集中于05:30-06:19时段，06:19后消失"
+        },
+        {
+          "component": "窦性心动过缓",
+          "time_range": "05:05:00-06:45:00",
+          "description": "共17次，累计753.3秒，最长134.76秒（05:05:21-05:07:36）"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "bradycardia",
+          "count": 17,
+          "total_duration_seconds": 753.265,
+          "longest_duration_seconds": 134.76,
+          "severity": "moderate",
+          "notes": "全程17次窦性心动过缓，累计约12.6分钟。最长事件发生于05:05:21-05:07:36，持续134.76秒，121次心搏；次长事件75.69秒（06:36:41-06:37:57，72次心搏）。"
+        },
+        {
+          "event_type": "ventricular_trigeminy",
+          "count": 4,
+          "total_duration_seconds": null,
+          "severity": "mild",
+          "notes": "4阵室性三联律，均发生于05:30-06:19时段，后半段（06:19后）未再出现。"
+        },
+        {
+          "event_type": "ventricular_ectopy",
+          "count": 603,
+          "total_duration_seconds": null,
+          "severity": "mild",
+          "notes": "全程603次室性早搏，均为单发，无成对、无短阵室速。05:30后密度显著增加，与05:05-05:30时段散在分布形成对比。"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source_node": "root_04_01_01_02_02",
+          "description": "Micro分析：1461次心搏，N=1421（97.3%），V=36（2.5%），U=4（0.3%），窦性主导明确，窦性心动过缓8次"
+        },
+        {
+          "type": "child_synthesis",
+          "source_node": "root_04_01_02",
+          "description": "Synthesis综合：4515次心搏，N=3948（87.4%），V=567（12.6%），室性三联律4阵，窦性心动过缓9次，平均心率60.2 bpm"
+        },
+        {
+          "type": "event_summary",
+          "source": "event_stats",
+          "description": "全局统计：5976次心搏，平均心率59.8 bpm，窦性平均55.2 bpm，室性早搏603次（10.1%），无房颤/房扑、无上性心律失常"
+        }
+      ],
+      "unresolved_questions": [],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_04_02": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_04_02",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-18 06:45:00",
+      "review_end": "2025-05-18 08:07:02.92",
+      "rhythm_description": "窦性心律主导，伴散在室性早搏（124次，占比2.36%），偶见房性早搏（2次）。全程未见心动过速、房颤/房扑、成对或连发室性/房性搏动、二联律或三联律。全程记录平均心率64.1 bpm，窦性平均心率63.3 bpm；最慢心率51.3 bpm（06:57:07），最快心率97.0 bpm（07:27:54）。",
+      "rhythm_composition": [
+        {
+          "component": "窦性心律",
+          "evidence": "dominant_micro_symbol=N across both children; N=5126/5261 (97.43%)",
+          "time_coverage": "2025-05-18 06:45:00 to 2025-05-18 08:07:02.92"
+        },
+        {
+          "component": "室性早搏（散在）",
+          "evidence": "V=119 in child root_04_02_01, V=5 in child root_04_02_02; total V=124, all single, no runs/pairs/bigeminy/trigeminy",
+          "time_coverage": "2025-05-18 06:45:00 to 2025-05-18 08:07:02.92"
+        },
+        {
+          "component": "房性早搏（偶发）",
+          "evidence": "S=2 in child root_04_02_02; total S=2, all single, no runs/pairs/bigeminy/trigeminy",
+          "time_coverage": "2025-05-18 07:22:00 to 2025-05-18 08:07:02.92"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "bradycardia",
+          "count": 43,
+          "total_duration_seconds": 973.655,
+          "longest_event": {
+            "beat_count": 83,
+            "duration_seconds": 90.29,
+            "start_time": "2025-05-18T06:52:20.870000",
+            "end_time": "2025-05-18T06:53:51.160000"
+          },
+          "source": "event_summary"
+        },
+        {
+          "event_type": "ventricular_ectopy",
+          "count": 124,
+          "classification": "single PVCs",
+          "percentage_of_total_beats": 2.3569663562060446,
+          "runs": 0,
+          "pairs": 0,
+          "bigeminy": 0,
+          "trigeminy": 0,
+          "source": "event_summary"
+        },
+        {
+          "event_type": "atrial_ectopy",
+          "count": 2,
+          "classification": "single PACs",
+          "percentage_of_total_beats": 0.038015586390420075,
+          "runs": 0,
+          "pairs": 0,
+          "bigeminy": 0,
+          "trigeminy": 0,
+          "source": "event_summary"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source_node": "root_04_02_01",
+          "description": "Micro analysis: 2231 beats, N=2109 (94.53%), V=119 (5.33%), U=3; bradycardia events=16; no other arrhythmias"
+        },
+        {
+          "type": "child_synthesis",
+          "source_node": "root_04_02_02",
+          "description": "Micro analysis: 3030 beats, N=3017 (99.57%), S=2, V=5, U=6; bradycardia events=27; no other arrhythmias"
+        },
+        {
+          "type": "event_summary",
+          "source": "synthesis_event_summary_00292",
+          "description": "Global stats: 5261 beats, avg HR 64.1 bpm; 43 bradycardia episodes (973.7s total); 0 tachycardia, 0 pauses, 0 AF/AFL"
+        }
+      ],
+      "unresolved_questions": [],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_01": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_01",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-17 08:31:46.7",
+      "review_end": "2025-05-17 20:12:00",
+      "rhythm_description": "全程窦性心律主导（N=41982/43295，97.0%），伴频发室性早搏（V=1096，2.5%）及散在房性早搏（S=29，0.07%），未见房性心律失常及心房颤动/扑动。全天平均心率62 bpm，窦性心律平均心率61 bpm。Lorenz散点图呈双带分离结构（SD1/SD2=0.734），证实频发早搏伴代偿间歇，非房颤样绝对不齐。",
+      "rhythm_composition": [
+        {
+          "rhythm": "窦性心律",
+          "beat_count": 41982,
+          "percentage": 96.97,
+          "evidence": "direct_children synthesis + micro dominant N",
+          "time_coverage": "2025-05-17 08:31:46.7 - 2025-05-17 20:12:00"
+        },
+        {
+          "rhythm": "室性早搏",
+          "beat_count": 1096,
+          "percentage": 2.53,
+          "evidence": "root_01_01 synthesis_reportable_events + event_summary ventricular",
+          "time_coverage": "2025-05-17 08:31:46.7 - 2025-05-17 18:30:00"
+        },
+        {
+          "rhythm": "房性早搏",
+          "beat_count": 29,
+          "percentage": 0.07,
+          "evidence": "root_01_02 micro S=29 + root_01_01 synthesis atrial=0",
+          "time_coverage": "2025-05-17 18:30:00 - 2025-05-17 20:12:00"
+        },
+        {
+          "rhythm": "未分类搏动",
+          "beat_count": 54,
+          "percentage": 0.12,
+          "evidence": "root_01_02 micro U=54",
+          "time_coverage": "2025-05-17 18:30:00 - 2025-05-17 20:12:00"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "室性早搏",
+          "count": 1096,
+          "percentage": 2.531,
+          "details": "单发1096次，无成对，无短阵室速；室性二联律2阵，三联律7阵",
+          "source": "root_01_01 synthesis_reportable_events"
+        },
+        {
+          "event_type": "房性早搏",
+          "count": 29,
+          "percentage": 0.067,
+          "details": "单发29次，无成对，无短阵房速；集中于18:30-20:12时段",
+          "source": "root_01_02 micro_agent + event_summary atrial"
+        },
+        {
+          "event_type": "心动过速",
+          "count": 5,
+          "details": "共5次，总时长12.3秒；最长1次7搏/4.73秒（19:56:47-19:56:54），心率峰值136 bpm",
+          "source": "event_summary heart_rate_abnormality tachycardia"
+        },
+        {
+          "event_type": "心动过缓",
+          "count": 391,
+          "details": "共391次，总时长15088秒（4.2小时）；最长1次253搏/267.5秒（15:51:12-15:55:40），窦性心率最慢48 bpm",
+          "source": "event_summary heart_rate_abnormality bradycardia"
+        },
+        {
+          "event_type": "心房颤动/扑动",
+          "count": 0,
+          "details": "未检出",
+          "source": "event_summary af_afl + root_01_01 synthesis"
+        },
+        {
+          "event_type": "房性心律失常",
+          "count": 0,
+          "details": "房速、房扑/房颤均未检出；仅见散在房性早搏29次",
+          "source": "event_summary atrial_runs + root_01_01 synthesis"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "node_id": "root_01_01",
+          "contribution": "主要节律与事件基础（96.7%窦性，1096次室早，332次心动过缓，2次心动过速）"
+        },
+        {
+          "type": "child_micro",
+          "node_id": "root_01_02",
+          "contribution": "傍晚时段补充（N=6751/6834，S=29房早，U=54未分类；3次心动过速，60次心动过缓）"
+        },
+        {
+          "type": "event_summary",
+          "source": "event_stats/summary.json",
+          "contribution": "全局统计验证：总搏动43295，全局平均HR 62 bpm，窦性平均HR 61 bpm；心动过速5次/12.3秒，心动过缓391次/15088秒"
+        },
+        {
+          "type": "lorenz_evidence",
+          "source": "root_01_01 rhythm_description",
+          "contribution": "SD1/SD2=0.734双带分离结构，排除房颤，支持频发早搏诊断"
+        }
+      ],
+      "unresolved_questions": [
+        "root_01_02时段U=54（0.79%）未分类搏动性质待明确，建议人工复核是否含伪差或融合波",
+        "root_01_02时段3次心动过速与root_01_01时段2次心动过速的节律起源（窦性加速vs房性/室上性）未进一步区分"
+      ],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root_02": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_02",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-17 20:12:00",
+      "review_end": "2025-05-18 02:30:00",
+      "rhythm_description": "2025-05-17 20:12至2025-05-18 02:30（共6小时18分钟）全程窦性心律主导。总心搏21651次，窦性N波群约21197次（97.9%），房性早搏27次（0.12%），室性早搏396次（1.83%），未分类心搏约31次（0.14%）。\n\n时段演变特征：\n- 20:12-22:00：窦性心律主导（N=6488/6553, 99.0%），平均心率60.7 bpm，心率范围52.6-88.9 bpm。20:12-20:25可见双带频发早搏样结构，此后恢复窦性主导伴偶发离群点。\n- 22:00-23:00：频发室性早搏时段（V=271/3517, 7.7%），室性三联律45阵，为全程室早负荷最高时段。\n- 23:00-01:30：窦性心律主导恢复，基础心率偏慢（平均55.6 bpm），前段极少量孤立离群点，后段（00:25后）早搏样活动密度升高但未明确分类。\n- 01:30-02:30：窦性心律持续主导（N=3142/3241, 96.9%），Micro确认室性早搏96次（3.0%），伴室性三联律19阵。\n\n全程Lorenz图主对角线窦性簇清晰，左下可见分离短RR簇提示固定耦联早搏机制，无房颤/房扑样弥散主带瓦解。未见房性心动过速、室性心动过速或成对室早。",
+      "rhythm_composition": [
+        {
+          "symbol": "N",
+          "count": 21197,
+          "percentage": 97.9,
+          "source": "derived_from_children_and_event_summary",
+          "note": "窦性主导，含root_02_01的6488次、root_02_02的3245次、root_02_03的11456次，与event_summary总搏21651次及房早27次、室早396次推算一致"
+        },
+        {
+          "symbol": "S",
+          "count": 27,
+          "percentage": 0.12,
+          "source": "event_summary_atrial",
+          "note": "房性早搏，全部单发，无连发或房速"
+        },
+        {
+          "symbol": "V",
+          "count": 396,
+          "percentage": 1.83,
+          "source": "event_summary_ventricular",
+          "note": "室性早搏，全部单发，无连发或室速；其中271次集中于22:00-23:00，96次集中于01:30-02:30，29次在20:12-22:00"
+        },
+        {
+          "symbol": "U",
+          "count": 31,
+          "percentage": 0.14,
+          "source": "derived_from_children",
+          "note": "未分类心搏，root_02_02有1次，root_02_03有29次，root_02_01有9次"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "bradycardia",
+          "count": 183,
+          "total_duration_seconds": 8049.755,
+          "longest_duration_seconds": 602.6,
+          "longest_start_time": "2025-05-18T00:43:31.555000",
+          "longest_end_time": "2025-05-18T00:53:34.155000",
+          "severity": "mild_to_moderate",
+          "clinical_significance": "窦性心动过缓共183次，累计约2小时14分钟。最长一次持续约10分钟（00:43-00:53），平均心率最低38 bpm（sinus测量）/47.8 bpm（global测量），考虑睡眠相关窦性心动过缓。另20:12-22:00期间最慢心率37 bpm（21:15:48），最长持续约3分6秒（21:33:38-21:36:44）。",
+          "source": "event_summary"
+        },
+        {
+          "event_type": "pause",
+          "count": 2,
+          "longest_rr_seconds": 3.21,
+          "start_time": "2025-05-17T21:15:46.165000",
+          "end_time": "2025-05-17T21:15:49.375000",
+          "severity": "moderate",
+          "clinical_significance": "RR间期延长事件2次，最长3.21秒（21:15:46-21:15:49），紧邻最慢窦性心率时刻（37 bpm）；另一次3.1秒（23:11:23-23:11:26），紧邻心率38 bpm时段。需鉴别显著窦性停搏与房室传导阻滞，建议结合临床及睡眠状态评估。",
+          "source": "event_summary"
+        },
+        {
+          "event_type": "premature_atrial_contraction",
+          "count": 27,
+          "all_single": true,
+          "severity": "minimal",
+          "clinical_significance": "偶发房性早搏27次，全部单发，无连发或房速，临床意义有限。",
+          "source": "event_summary"
+        },
+        {
+          "event_type": "premature_ventricular_contraction",
+          "count": 396,
+          "all_single": true,
+          "severity": "mild",
+          "clinical_significance": "室性早搏396次（1.83%），全部单发，无成对室早或室速。呈时段性分布：22:00-23:00频发271次（7.7%负荷）伴室性三联律45阵；01:30-02:30散在96次伴室性三联律19阵；20:12-22:00偶发29次。总室性三联律64阵，无室性二联律。",
+          "source": "event_summary"
+        },
+        {
+          "event_type": "ventricular_trigeminy",
+          "count": 64,
+          "severity": "mild",
+          "clinical_significance": "室性三联律共64阵，其中45阵集中于22:00-23:00，19阵集中于01:30-02:30。每阵含2次窦性搏动+1次室早，无成对室早及室速，负荷较低。",
+          "source": "event_summary"
+        }
+      ],
+      "boundary_revision_proposals": [
+        {
+          "proposal_id": "brady_merge_root_02_01_116_root_02_02_1",
+          "kind": "bradycardia",
+          "description": "root_02_01末尾bradycardia事件#116与root_02_02起始bradycardia事件#1可能为同一连续心动过缓跨边界分裂，建议父级事件工具验证合并",
+          "status": "needs_parent_event_tool_verification",
+          "child_refs": [
+            {
+              "node_id": "root_02_01",
+              "event_id": 116
+            },
+            {
+              "node_id": "root_02_02",
+              "event_id": 1
+            }
+          ],
+          "proposed_action": "merge_if_continuous"
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source": "root_02_01",
+          "description": "20:12-22:00窦性主导伴散在早搏，bradycardia 116次/4547.88秒，pause 1次（3.21s），PAC 27次，PVC 29次"
+        },
+        {
+          "type": "child_micro",
+          "source": "root_02_02",
+          "description": "22:00-23:00 Micro确认N=3245, V=271, U=1，PVC高负荷7.7%，ventricular trigeminy 45阵"
+        },
+        {
+          "type": "child_synthesis",
+          "source": "root_02_03",
+          "description": "23:00-02:30窦性主导，bradycardia 55次/2928.95秒，pause 1次（3.1s），ventricular trigeminy 19阵（01:30-02:30）"
+        },
+        {
+          "type": "event_summary",
+          "source": "synthesis_event_summary_00381",
+          "description": "全局统计：总搏21651，global平均HR 57.3 bpm（范围47.8-89.0），sinus平均HR 56.3 bpm（范围37-117）；bradycardia 183次/8049.8秒，pauses 2次（最长3.21s），PAC 27次全单发，PVC 396次全单发，trigeminy 64阵，无AF/AFL/VT/成对室早"
+        }
+      ],
+      "unresolved_questions": [
+        "root_02_03中00:25-01:30时段的26次U波群未在Micro层面明确分类为房性或室性，其电生理机制（是否为非持续性室早或房早伴差传）有待进一步确认",
+        "两次长间歇（3.21s及3.1s）均紧邻显著窦缓时刻，需鉴别窦性停搏与房室传导阻滞，建议结合临床睡眠状态及必要时阿托品试验或电生理检查"
+      ],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/summary.json"
+        },
+        "boundary_review_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/boundary_review.json"
+      }
+    },
+    "root_03": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_03",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-18 02:30:00",
+      "review_end": "2025-05-18 05:05:00",
+      "rhythm_description": "窦性心律主导，伴频发室性早搏（总负荷约24.6%）及散在房性早搏。全程可见室性二联律、三联律，以及短阵房性心动过速1阵。夜间心率偏慢，记录期间出现8次心动过缓事件，最慢心率约45bpm。未见房颤/房扑及心室停搏。",
+      "rhythm_composition": [
+        {
+          "rhythm_component": "窦性心律",
+          "relative_dominance": "dominant",
+          "evidence": "N=6671/8948 (74.6%)，为两段直接子节点共同优势微分类符号",
+          "time_coverage": "2025-05-18 02:30:00 至 2025-05-18 05:05:00"
+        },
+        {
+          "rhythm_component": "室性早搏",
+          "relative_dominance": "frequent",
+          "evidence": "V=2198/8948 (24.6%)，含室性二联律18次、三联律30次，root_03_02段尤为密集",
+          "time_coverage": "2025-05-18 02:30:00 至 2025-05-18 05:05:00，02:52后显著增多"
+        },
+        {
+          "rhythm_component": "房性早搏",
+          "relative_dominance": "occasional",
+          "evidence": "S=66/8948 (0.74%)，含成对8次、短阵房速1阵（19搏，13.04秒）",
+          "time_coverage": "2025-05-18 02:30:00 至 2025-05-18 05:05:00，房速见于03:30:10-03:30:23"
+        },
+        {
+          "rhythm_component": "心动过缓",
+          "relative_dominance": "episodic",
+          "evidence": "8次事件，总持续146.22秒，最长29.055秒（29搏），最慢心率45.4bpm",
+          "time_coverage": "主要集中于2025-05-18 04:30:36 至 04:31:05等时段"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "ventricular_bigeminy",
+          "count": 18,
+          "source": "event_summary",
+          "note": "已按规则统计，含跨子节点边界合并候选（root_03_01事件1与root_03_02事件1）"
+        },
+        {
+          "event_type": "ventricular_trigeminy",
+          "count": 30,
+          "source": "event_summary"
+        },
+        {
+          "event_type": "atrial_runs",
+          "count": 1,
+          "source": "event_summary",
+          "detail": "短阵房速1阵，19搏，平均心率87.9bpm，持续13.04秒"
+        },
+        {
+          "event_type": "bradycardia",
+          "count": 8,
+          "source": "event_summary",
+          "detail": "总持续146.22秒，最长29.055秒，最慢心率45.4bpm"
+        },
+        {
+          "event_type": "ventricular_ectopy_total",
+          "count": 2198,
+          "source": "event_summary",
+          "detail": "占总心搏24.6%，均为单发，无室速"
+        },
+        {
+          "event_type": "atrial_ectopy_total",
+          "count": 66,
+          "source": "event_summary",
+          "detail": "含单发31次、成对8次、短阵1次"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source_node": "root_03_01",
+          "time_range": "2025-05-18 02:30:00 至 2025-05-18 02:52:00",
+          "key_contribution": "窦性主导，散在室早83次、房早44次，室性二联律1次"
+        },
+        {
+          "type": "child_synthesis",
+          "source_node": "root_03_02",
+          "time_range": "2025-05-18 02:52:00 至 2025-05-18 05:05:00",
+          "key_contribution": "窦性主导，频发室早2115次、房早22次，室性二联律18次、三联律30次，心动过缓8次，短阵房速1次"
+        },
+        {
+          "type": "event_summary_aggregation",
+          "source": "event_summary",
+          "total_beats": 8948,
+          "duration_seconds": 9300,
+          "global_average_hr": 57.7
+        },
+        {
+          "type": "cross_boundary_event_merge",
+          "description": "室性二联律跨边界合并候选已通过parent_event_tool验证并应用",
+          "candidate_id": "root_03_01:ventricular_bigeminy:1|root_03_02:ventricular_bigeminy:1"
+        }
+      ],
+      "unresolved_questions": [],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/summary.json"
+        },
+        "boundary_review_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/boundary_review.json"
+      }
+    },
+    "root_04": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root_04",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-18 05:05:00",
+      "review_end": "2025-05-18 08:07:02.92",
+      "rhythm_description": "全程窦性心律主导，伴频发室性早搏（727次，占比6.47%）及室性三联律4阵，合并窦性心动过缓。05:05-06:45时段：前半段（05:05-05:30）室性早搏散在分布（36次，2.5%），后半段（05:30-06:45）室性早搏密度显著增加（567次，12.6%），并出现4阵室性三联律，均集中于05:30-06:19，此后三联律消失；该时段最长窦性心动过缓事件134.76秒（05:05:21-05:07:36，121次心搏）。06:45-08:07时段：室性早搏显著减少至124次（2.36%），呈散在单发分布，偶见房性早搏2次，无三联律；下带密集特征于07:22后消失，转为单一主带连续平滑。全程未见房性心律失常、心房颤动/扑动、室性心动过速、成对室早、室性二联律、房性二联律/三联律或长间歇。",
+      "rhythm_composition": [
+        {
+          "component": "窦性心律",
+          "proportion": "主导",
+          "notes": "全程主带清晰可追踪，非房颤样绝对不齐；Lorenz图主簇沿对角线分布，SD1/SD2=1.236支持结构化双带/扇形分布"
+        },
+        {
+          "component": "室性早搏",
+          "count": 727,
+          "percentage": 6.47,
+          "notes": "均为单发，无成对、无短阵室速；05:30-06:45时段密度最高（567次），前后时段散在分布"
+        },
+        {
+          "component": "室性三联律",
+          "count": 4,
+          "notes": "均发生于05:30-06:19时段，后半段及后续时段未再出现"
+        },
+        {
+          "component": "窦性心动过缓",
+          "count": 61,
+          "total_duration_seconds": 1740.955,
+          "notes": "累计约29.0分钟，最长134.76秒（05:05:21-05:07:36，121次心搏）"
+        },
+        {
+          "component": "房性早搏",
+          "count": 2,
+          "percentage": 0.018,
+          "notes": "仅见于06:45-08:07时段，均为单发"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "bradycardia",
+          "count": 61,
+          "total_duration_seconds": 1740.955,
+          "longest_duration_seconds": 134.76,
+          "severity": "moderate",
+          "notes": "全程61次窦性心动过缓，累计约29.0分钟。最长事件发生于05:05:21-05:07:36，持续134.76秒，121次心搏；次长事件90.29秒（06:52:20-06:53:51，83次心搏）。"
+        },
+        {
+          "event_type": "ventricular_trigeminy",
+          "count": 4,
+          "total_duration_seconds": null,
+          "severity": "mild",
+          "notes": "4阵室性三联律，均集中于05:30-06:19时段，此后未再出现。"
+        },
+        {
+          "event_type": "ventricular_ectopy",
+          "count": 727,
+          "total_duration_seconds": null,
+          "severity": "mild",
+          "notes": "全程727次室性早搏，均为单发，无成对、无短阵室速。05:30-06:45时段密度显著增高，与前后散在分布形成对比。"
+        },
+        {
+          "event_type": "atrial_ectopy",
+          "count": 2,
+          "total_duration_seconds": null,
+          "severity": "mild",
+          "notes": "2次房性早搏，均为单发，仅见于06:45-08:07时段。"
+        }
+      ],
+      "boundary_revision_proposals": [],
+      "supporting_evidence": [
+        {
+          "type": "child_synthesis",
+          "source_node": "root_04_01",
+          "description": "05:05-06:45时段综合结果：窦性心律主导，室性早搏603次（含05:30后显著增多至567次），室性三联律4阵，窦性心动过缓17次累计753.265秒，最长134.76秒"
+        },
+        {
+          "type": "child_synthesis",
+          "source_node": "root_04_02",
+          "description": "06:45-08:07时段综合结果：窦性心律主导，室性早搏124次（2.36%），房性早搏2次，窦性心动过缓43次累计973.655秒，最长90.29秒，无三联律"
+        },
+        {
+          "type": "event_summary",
+          "source": "event_stats/summary.json",
+          "description": "全局统计：总心搏11237次，平均心率61.7 bpm，窦性平均心率59.1 bpm；室性早搏727次（6.47%），房性早搏2次（0.018%），室性三联律4阵，窦性心动过缓61次累计1740.955秒"
+        },
+        {
+          "type": "macro_rhythm_consistency",
+          "description": "两个子节点均标记为'频发早搏样表现'，Lorenz图均显示典型双带结构，与频发室性早搏机制一致；07:22后下带消失，早搏负荷降低"
+        }
+      ],
+      "unresolved_questions": [],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/summary.json"
+        }
+      }
+    },
+    "root": {
+      "schema": "holter_synthesis_node_decision_v1",
+      "node_id": "root",
+      "decision": "SYNTHESIS_DONE",
+      "review_start": "2025-05-17 08:31:46.7",
+      "review_end": "2025-05-18 08:07:02.92",
+      "rhythm_description": "全程23小时35分钟动态心电记录，总心搏85131次。整体窦性心律主导（N≈97%），伴频发室性早搏（4417次，5.19%负荷）及散在房性早搏（124次，0.15%）。室性早搏呈显著时段性分布：白天（08:31-20:12）负荷较低（2.5%），夜间22:00-23:00及凌晨02:30-05:30出现频发聚集，最高时段负荷达7.7%-24.6%。Lorenz散点图呈双带/多带分离结构，证实固定耦联室性早搏伴代偿间歇机制，无房颤样绝对不齐的弥散云团特征（root_03的房颤样表现经复核为频发室早所致RR紊乱，非真性房颤）。全程未见心房颤动/扑动、室性心动过速、成对室早或心室停搏。",
+      "rhythm_composition": [
+        {
+          "component": "窦性心律",
+          "symbol": "N",
+          "estimated_count": 80590,
+          "percentage": 94.67,
+          "evidence": "event_summary total_beat_count 85131 minus atrial 124 minus ventricular 4417"
+        },
+        {
+          "component": "室性早搏",
+          "symbol": "V",
+          "count": 4417,
+          "percentage": 5.19,
+          "evidence": "event_summary ventricular.total_beat_count"
+        },
+        {
+          "component": "房性早搏",
+          "symbol": "S",
+          "count": 124,
+          "percentage": 0.15,
+          "evidence": "event_summary atrial.total_beat_count"
+        }
+      ],
+      "reportable_events_summary": [
+        {
+          "event_type": "室性早搏",
+          "count": 4417,
+          "percentage": 5.188,
+          "details": "单发4417次，无成对，无短阵室速；室性二联律20阵，三联律105阵。呈显著时段性：白天（root_01）1096次（2.5%），夜间20:12-02:30（root_02）396次（1.83%）+ 64阵三联律，凌晨02:30-05:05（root_03）2198次（24.6%）+ 18阵二联律 + 30阵三联律，清晨05:05-08:07（root_04）727次（6.47%）+ 4阵三联律",
+          "source": "event_summary ventricular + root_01/02/03/04 synthesis_reportable_events"
+        },
+        {
+          "event_type": "房性早搏",
+          "count": 124,
+          "percentage": 0.146,
+          "details": "单发89次，成对8次，短阵房速1阵（19搏/13.04秒，平均心率87.9bpm，发生于03:30:10-03:30:23）。无房性二联律/三联律",
+          "source": "event_summary atrial"
+        },
+        {
+          "event_type": "心动过速",
+          "count": 5,
+          "details": "共5次，总时长12.31秒；最长1次7搏/4.73秒（19:56:47-19:56:54），心率峰值136 bpm（global）/117 bpm（sinus）",
+          "source": "event_summary heart_rate_abnormality tachycardia"
+        },
+        {
+          "event_type": "心动过缓",
+          "count": 643,
+          "details": "共643次，总时长25025秒（6.9小时）；最长1次535搏/602.6秒（00:43:31-00:53:34），窦性心率最慢37 bpm（21:15:48）。睡眠相关窦性心动过缓为主",
+          "source": "event_summary heart_rate_abnormality bradycardia"
+        },
+        {
+          "event_type": "RR间期延长（停搏样）",
+          "count": 2,
+          "details": "最长RR 3.21秒（21:15:46-21:15:49），紧邻最慢窦性心率37 bpm时刻；另一次3.10秒（23:11:23-23:11:26）。需鉴别窦性停搏与房室传导阻滞",
+          "source": "event_summary pauses + root_02 reportable_event_evidence"
+        },
+        {
+          "event_type": "心房颤动/扑动",
+          "count": 0,
+          "details": "未检出。root_03凌晨02:52-04:00的房颤样RR绝对不齐表现，经Micro及synthesis复核为频发室性早搏（24.6%负荷）所致RR紊乱，Lorenz图可见分离短RR簇而非房颤样弥散云团",
+          "source": "event_summary af_afl + root_03 rhythm_description修正"
+        },
+        {
+          "event_type": "房性心律失常",
+          "count": 1,
+          "details": "仅短阵房速1阵（19搏/13.04秒），无房扑/房颤",
+          "source": "event_summary atrial_runs"
+        }
+      ],
+      "boundary_revision_proposals": [
+        {
+          "node_id": "root_03",
+          "proposal": "root_03的macro_rhythm_label标注为'房颤样RR绝对不齐表现'，但synthesis_rhythm_description及reportable_event_evidence均指向频发室性早搏（2198次，24.6%负荷）所致RR紊乱，非真性房颤。建议将root_03的macro_rhythm_label修订为'频发室性早搏伴RR紊乱（假性房颤样）'，以与event_summary中af_afl=0的结果保持一致",
+          "confidence": "高"
+        },
+        {
+          "node_id": "root_02",
+          "proposal": "root_02的macro_rhythm_label'窦性心律主导候选，伴散在早搏样离群点'中'候选'一词欠准确，该节点state已为verified且synthesis描述明确为窦性心律主导。建议移除'候选'定性",
+          "confidence": "中"
+        }
+      ],
+      "supporting_evidence": [
+        {
+          "type": "event_summary",
+          "source": "event_summary_00410",
+          "key_facts": [
+            "total_beat_count=85131",
+            "ventricular.total_beat_count=4417 (5.19%)",
+            "atrial.total_beat_count=124 (0.15%)",
+            "af_afl.event_count=0",
+            "atrial_runs.run_count=1 (19搏/13.04秒)",
+            "ventricular.pair_count=0, run_count=0",
+            "ventricular.bigeminy_event_count=20, trigeminy_event_count=105",
+            "bradycardia.event_count=643, total_duration=25025s",
+            "tachycardia.event_count=5, total_duration=12.31s",
+            "pauses.event_count=2, longest=3.21s"
+          ]
+        },
+        {
+          "type": "child_synthesis",
+          "source": "root_01",
+          "key_facts": [
+            "窦性心律主导97.0%",
+            "室早1096次（2.5%），室性二联律2阵，三联律7阵",
+            "房早29次（0.07%）",
+            "心动过速5次（最长7搏/4.73秒，峰值136bpm）",
+            "心动过缓391次（最长253搏/267.5秒，最慢48bpm）"
+          ]
+        },
+        {
+          "type": "child_synthesis",
+          "source": "root_02",
+          "key_facts": [
+            "窦性心律主导97.9%",
+            "室早396次（1.83%），全部单发，三联律64阵（22:00-23:00占45阵，01:30-02:30占19阵）",
+            "房早27次，全部单发",
+            "心动过缓183次（最长约10分钟，平均心率最低38bpm）",
+            "RR延长2次（最长3.21秒）"
+          ]
+        },
+        {
+          "type": "child_synthesis",
+          "source": "root_03",
+          "key_facts": [
+            "室早2198次（24.6%），全部单发，无室速",
+            "室性二联律18阵，三联律30阵",
+            "房早66次（单发31+成对8+短阵1）",
+            "短阵房速1阵（19搏/13.04秒，87.9bpm）",
+            "心动过缓8次（最长29秒，最慢45.4bpm）"
+          ]
+        },
+        {
+          "type": "child_synthesis",
+          "source": "root_04",
+          "key_facts": [
+            "窦性心律主导，室早727次（6.47%），单发",
+            "室性三联律4阵（均集中于05:30-06:19）",
+            "房早2次，单发",
+            "心动过缓61次（最长134.76秒/121搏）"
+          ]
+        }
+      ],
+      "unresolved_questions": [
+        "root_02中RR间期延长3.21秒事件（21:15:46）紧邻最慢窦性心率37 bpm，需鉴别显著窦性停搏与二度窦房阻滞；另一次3.10秒（23:11:23）同样紧邻心动过缓时段，建议结合患者睡眠状态及临床症状评估",
+        "root_03的'房颤样RR绝对不齐'与event_summary af_afl=0存在标签冲突，虽已按证据综合修正为假性房颤样改变，但原始Macro边界划分依据需追溯确认",
+        "root_03室早负荷24.6%伴二联律/三联律，但无室速，其昼夜分布规律（凌晨高发）与自主神经张力变化的关系可进一步分析"
+      ],
+      "confidence": "高",
+      "outputs": {
+        "synthesis_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/synthesis_summary.json",
+        "event_summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/summary.json",
+        "event_paths": {
+          "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/tachycardia.csv",
+          "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/bradycardia.csv",
+          "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/pauses.csv",
+          "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/af_afl.csv",
+          "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/atrial_runs.csv",
+          "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/ventricular_runs.csv",
+          "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/atrial_bigeminy.csv",
+          "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/atrial_trigeminy.csv",
+          "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/ventricular_bigeminy.csv",
+          "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/ventricular_trigeminy.csv",
+          "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/summary.json"
+        }
+      }
+    }
+  },
+  "event_evidence": {
+    "root_01_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_01_02"
+      ],
+      "beat_count": 6834,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 3,
+        "bradycardia": 60,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00002"
+    },
+    "root_02_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_02"
+      ],
+      "beat_count": 3517,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 12,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 45
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00015"
+    },
+    "root_03_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_03_01"
+      ],
+      "beat_count": 1160,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 0,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 1,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00028"
+    },
+    "root_03_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_03_02"
+      ],
+      "beat_count": 7788,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 8,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 1,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 18,
+        "ventricular_trigeminy": 30
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00041"
+    },
+    "root_01_01_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_01_01_01"
+      ],
+      "beat_count": 3969,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 17,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 1
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00054"
+    },
+    "root_01_01_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_01_01_02"
+      ],
+      "beat_count": 32492,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 2,
+        "bradycardia": 315,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 2,
+        "ventricular_trigeminy": 6
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00067"
+    },
+    "root_02_01_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_01_02"
+      ],
+      "beat_count": 780,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 8,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00080"
+    },
+    "root_02_01_03": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_01_03"
+      ],
+      "beat_count": 5773,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 108,
+        "pauses": 1,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01_03/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00093"
+    },
+    "root_02_03_02_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_03_02_02"
+      ],
+      "beat_count": 3241,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 3,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 19
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_02_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00106"
+    },
+    "root_04_01_01_02_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_01_01_02_02"
+      ],
+      "beat_count": 1461,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 8,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_01_02_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00119"
+    },
+    "root_04_02_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_02_01"
+      ],
+      "beat_count": 2231,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 16,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00132"
+    },
+    "root_04_02_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_02_02"
+      ],
+      "beat_count": 3030,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 27,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00145"
+    },
+    "root_02_03_01_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_03_01_01"
+      ],
+      "beat_count": 4659,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 27,
+        "pauses": 1,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00158"
+    },
+    "root_02_03_01_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_03_01_02"
+      ],
+      "beat_count": 3681,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 25,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00171"
+    },
+    "root_04_01_02_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_01_02_01"
+      ],
+      "beat_count": 2921,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 1,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 4
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00184"
+    },
+    "root_04_01_02_02_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_01_02_02_02"
+      ],
+      "beat_count": 1594,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 8,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02_02_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00197"
+    },
+    "root_02_03_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_03_01_01",
+        "root_02_03_01_02"
+      ],
+      "beat_count": 8340,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 52,
+        "pauses": 1,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00225"
+    },
+    "root_04_01_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_01_02_01",
+        "root_04_01_02_02_02"
+      ],
+      "beat_count": 4515,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 9,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 4
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00210"
+    },
+    "root_01_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_01_01_01",
+        "root_01_01_02"
+      ],
+      "beat_count": 36461,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 2,
+        "bradycardia": 332,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 2,
+        "ventricular_trigeminy": 7
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00306"
+    },
+    "root_02_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_01_02",
+        "root_02_01_03"
+      ],
+      "beat_count": 6553,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 116,
+        "pauses": 1,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00248"
+    },
+    "root_02_03": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_03_01_01",
+        "root_02_03_01_02",
+        "root_02_03_02_02"
+      ],
+      "beat_count": 11581,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 55,
+        "pauses": 1,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 19
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02_03/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00277"
+    },
+    "root_04_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_01_01_02_02",
+        "root_04_01_02_01",
+        "root_04_01_02_02_02"
+      ],
+      "beat_count": 5976,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 17,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 4
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00260"
+    },
+    "root_04_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_02_01",
+        "root_04_02_02"
+      ],
+      "beat_count": 5261,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 43,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00292"
+    },
+    "root_01": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_01_01_01",
+        "root_01_01_02",
+        "root_01_02"
+      ],
+      "beat_count": 43295,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 5,
+        "bradycardia": 391,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 2,
+        "ventricular_trigeminy": 7
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_01/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00353"
+    },
+    "root_02": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_02_01_02",
+        "root_02_01_03",
+        "root_02_02",
+        "root_02_03_01_01",
+        "root_02_03_01_02",
+        "root_02_03_02_02"
+      ],
+      "beat_count": 21651,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 183,
+        "pauses": 2,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 64
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_02/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00381"
+    },
+    "root_03": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_03_01",
+        "root_03_02"
+      ],
+      "beat_count": 8948,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 8,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 1,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 18,
+        "ventricular_trigeminy": 30
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_03/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00367"
+    },
+    "root_04": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_04_01_01_02_02",
+        "root_04_01_02_01",
+        "root_04_01_02_02_02",
+        "root_04_02_01",
+        "root_04_02_02"
+      ],
+      "beat_count": 11237,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 61,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 4
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root_04/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00337"
+    },
+    "root": {
+      "status": "complete",
+      "leaf_ids": [
+        "root_01_01_01",
+        "root_01_01_02",
+        "root_01_02",
+        "root_02_01_02",
+        "root_02_01_03",
+        "root_02_02",
+        "root_02_03_01_01",
+        "root_02_03_01_02",
+        "root_02_03_02_02",
+        "root_03_01",
+        "root_03_02",
+        "root_04_01_01_02_02",
+        "root_04_01_02_01",
+        "root_04_01_02_02_02",
+        "root_04_02_01",
+        "root_04_02_02"
+      ],
+      "beat_count": 85131,
+      "limitations": [],
+      "summary_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/tachycardia.csv",
+        "bradycardia": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/bradycardia.csv",
+        "pauses": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/pauses.csv",
+        "af_afl": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/af_afl.csv",
+        "atrial_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/events/ventricular_trigeminy.csv",
+        "summary": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/summary.json"
+      },
+      "event_counts": {
+        "tachycardia": 5,
+        "bradycardia": 643,
+        "pauses": 2,
+        "af_afl": 0,
+        "atrial_runs": 1,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 20,
+        "ventricular_trigeminy": 105
+      },
+      "sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_sources.json",
+      "summary_artifact_id": "synthesis_event_summary_00410"
+    }
+  }
+}

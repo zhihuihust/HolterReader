@@ -1,0 +1,39 @@
+{
+  "case_id": "Case_01",
+  "clinical_profile": "Paroxysmal AF + PAC + Nocturnal Sinus Rhythm",
+  "het_stats": {
+    "nodes": 14,
+    "leaves": 10,
+    "max_depth": 3
+  },
+  "matched_beats": 95444,
+  "supported_matched": 95325,
+  "accuracy_pct": 99.18,
+  "abstained_u_beats": 388,
+  "per_class_pct": {
+    "N": {
+      "support": 75625,
+      "precision": 99.55,
+      "recall": 99.52,
+      "f1": 99.54
+    },
+    "S": {
+      "support": 1103,
+      "precision": 93.29,
+      "recall": 83.14,
+      "f1": 87.92
+    },
+    "V": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    },
+    "Af": {
+      "support": 18597,
+      "precision": 99.93,
+      "recall": 98.73,
+      "f1": 99.33
+    }
+  }
+}

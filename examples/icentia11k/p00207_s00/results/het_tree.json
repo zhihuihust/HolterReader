@@ -1,0 +1,1124 @@
+{
+  "schema": "holter_reader_het_v1",
+  "beats_csv": "V56/data_staging/runs/icentia11k/p00207_s00/preprocessing/preprocess_beats.csv",
+  "edf_path": "V56/data_staging/icentia11k/p00207_s00/record.hea",
+  "dataset_summary": {
+    "row_count": 2838,
+    "valid_rr_count": 2837,
+    "start_time": "2025-01-01 00:00:01.016",
+    "end_time": "2025-01-01 00:29:59.628",
+    "duration_minutes": 29.98,
+    "rr_min_ms": 444.0,
+    "rr_max_ms": 928.0,
+    "rr_mean_ms": 634.21
+  },
+  "config": {
+    "ate_mode": "single_session",
+    "plot_language": "en",
+    "ate_workers": 2,
+    "resume": false,
+    "max_depth": 5,
+    "min_node_minutes": 5.0,
+    "no_ate": false,
+    "no_tcp": false,
+    "max_interaction_rounds": 20,
+    "consolidate_leaves": true,
+    "leaf_max_rounds": 50,
+    "evidence_config": {
+      "window_minutes": 5,
+      "step_minutes": 1,
+      "min_persistent_minutes": 10,
+      "min_rr_count": 20,
+      "cluster_gap_minutes": 8,
+      "center_shift_ms": 120.0,
+      "width_shift_ms": 80.0,
+      "trend_shift_ms": 160.0,
+      "outlier_ratio_shift": 0.08,
+      "strong_single_multiplier": 1.8
+    }
+  },
+  "node_count": 1,
+  "merged_leaf_count": 0,
+  "nodes": [
+    {
+      "node_id": "root",
+      "parent_id": null,
+      "prev_sibling_id": null,
+      "children": [],
+      "depth": 0,
+      "start_time": "2025-01-01 00:00:01.016",
+      "end_time": "2025-01-01 00:29:59.628",
+      "start_ms": 0,
+      "end_ms": 1798612,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "高",
+      "decision_reason": "完整 RR trend 图与 node_statistics 高度一致：全程存在清晰、连续、稳定的单一窦性主带，IQR 极窄（12ms），短 RR 和 abrupt change 密度极低，无房颤样弥散云团，无持续成簇早搏序列，无节律状态转换。30 分钟节点为同质区段，符合 CONFIRM_LEAF 条件，无需调用工具或进一步切分。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.016",
+          "end_time": "2025-01-01 00:29:59.628",
+          "start_ms": 0,
+          "end_ms": 1798612,
+          "duration_ms": 1798612,
+          "depth": 0
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "rr_count": 2837,
+              "rr_min_ms": 444,
+              "rr_max_ms": 928,
+              "rr_mean_ms": 634.21,
+              "rr_median_ms": 632,
+              "q25_ms": 628,
+              "q75_ms": 640,
+              "iqr_ms": 12,
+              "niqr": 0.019,
+              "rmssd_ms": 25.3,
+              "irregularity_index": 0.04
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "hr_count": 2837,
+              "hr_min_bpm": 64.66,
+              "hr_max_bpm": 135.14,
+              "hr_mean_bpm": 94.66,
+              "hr_median_bpm": 94.94,
+              "hr_q25_bpm": 93.75,
+              "hr_q75_bpm": 95.54
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 2837,
+              "beat_count": 2837,
+              "valid_beat_count": 2837,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "duration_minutes": 29.98,
+              "rr_count": 2837,
+              "short_rr_count": 34,
+              "long_rr_count": 0,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 4,
+              "short_rr_per_min": 1.1342,
+              "long_rr_per_min": 0,
+              "abrupt_change_per_min": 0.1334
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "rr_pair_count": 2836,
+              "sd1_ms": 17.89,
+              "sd2_ms": 12.37,
+              "sd1_sd2_ratio": 1.446
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.016",
+                "end": "2025-01-01 00:05:01.016",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.037894736842105266,
+                "inner_slope_ms_per_min": 0.8394507760893605
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.016",
+                "end": "2025-01-01 00:06:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.02959830866807611,
+                "inner_slope_ms_per_min": 0.9458989909997788
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.016",
+                "end": "2025-01-01 00:07:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.048625792811839326,
+                "inner_slope_ms_per_min": 1.5076949659394647
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:03:01.016",
+                "end": "2025-01-01 00:08:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.010570824524312896,
+                "inner_slope_ms_per_min": 0.9482584786464149
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:04:01.016",
+                "end": "2025-01-01 00:09:01.016",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.05508474576271186,
+                "inner_slope_ms_per_min": 0.3233637300824224
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:05:01.016",
+                "end": "2025-01-01 00:10:01.016",
+                "rr_count": 471,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.07643312101910828,
+                "inner_slope_ms_per_min": -0.19349372828318154
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:06:01.016",
+                "end": "2025-01-01 00:11:01.016",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.1038135593220339,
+                "inner_slope_ms_per_min": -0.8492949289996896
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:07:01.016",
+                "end": "2025-01-01 00:12:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.1226215644820296,
+                "inner_slope_ms_per_min": -1.1303051828612376
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:08:01.016",
+                "end": "2025-01-01 00:13:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.07822410147991543,
+                "inner_slope_ms_per_min": -1.3872873449779228
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:09:01.016",
+                "end": "2025-01-01 00:14:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.05485232067510549,
+                "inner_slope_ms_per_min": -0.8040439765303975
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:10:01.016",
+                "end": "2025-01-01 00:15:01.016",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.08842105263157894,
+                "inner_slope_ms_per_min": -0.015113363525340345
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:11:01.016",
+                "end": "2025-01-01 00:16:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.04852320675105485,
+                "inner_slope_ms_per_min": 0.4950766956670814
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:12:01.016",
+                "end": "2025-01-01 00:17:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.09915611814345991,
+                "inner_slope_ms_per_min": 1.0529184677409342
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:13:01.016",
+                "end": "2025-01-01 00:18:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.06751054852320675,
+                "inner_slope_ms_per_min": 0.33418990580358804
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:14:01.016",
+                "end": "2025-01-01 00:19:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.10759493670886076,
+                "inner_slope_ms_per_min": -0.617435269031163
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:15:01.016",
+                "end": "2025-01-01 00:20:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.1371308016877637,
+                "inner_slope_ms_per_min": -1.7209247309551319
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:16:01.016",
+                "end": "2025-01-01 00:21:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.11134453781512606,
+                "inner_slope_ms_per_min": -2.010211636641543
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:17:01.016",
+                "end": "2025-01-01 00:22:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.13865546218487396,
+                "inner_slope_ms_per_min": -0.874730662195635
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:18:01.016",
+                "end": "2025-01-01 00:23:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.04831932773109244,
+                "inner_slope_ms_per_min": -0.24729447943922944
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:19:01.016",
+                "end": "2025-01-01 00:24:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.09873949579831932,
+                "inner_slope_ms_per_min": 1.7056403326405363
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:20:01.016",
+                "end": "2025-01-01 00:25:01.016",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02526315789473684,
+                "inner_slope_ms_per_min": 2.2852855828670333
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:21:01.016",
+                "end": "2025-01-01 00:26:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02536997885835095,
+                "inner_slope_ms_per_min": 2.100933416997625
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:22:01.016",
+                "end": "2025-01-01 00:27:01.016",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.03177966101694915,
+                "inner_slope_ms_per_min": 1.8339415340652785
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:23:01.016",
+                "end": "2025-01-01 00:28:01.016",
+                "rr_count": 471,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.044585987261146494,
+                "inner_slope_ms_per_min": 0.513310618392972
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:24:01.016",
+                "end": "2025-01-01 00:29:01.016",
+                "rr_count": 470,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.04893617021276596,
+                "inner_slope_ms_per_min": 1.2262745238303925
+              },
+              {
+                "index": 25,
+                "start": "2025-01-01 00:25:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 467,
+                "sufficient": true,
+                "center_ms": 640.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.019271948608137045,
+                "inner_slope_ms_per_min": 2.3353665493022824
+              },
+              {
+                "index": 26,
+                "start": "2025-01-01 00:26:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 373,
+                "sufficient": true,
+                "center_ms": 640.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.01876675603217158,
+                "inner_slope_ms_per_min": 2.8685761544707455
+              },
+              {
+                "index": 27,
+                "start": "2025-01-01 00:27:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 279,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.07885304659498207,
+                "inner_slope_ms_per_min": 3.804754565966097
+              },
+              {
+                "index": 28,
+                "start": "2025-01-01 00:28:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 185,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.010810810810810811,
+                "inner_slope_ms_per_min": 3.1113958275259397
+              },
+              {
+                "index": 29,
+                "start": "2025-01-01 00:29:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 91,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.01098901098901099,
+                "inner_slope_ms_per_min": -0.5013173111486285
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00002"
+            ],
+            "figure_ids": [
+              "figure_00001"
+            ]
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:00:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+                "rr_pattern": "单一紧密窦性主带，RR 约 620-640ms，伴少量孤立散在离群点（500-800ms 范围），无持续簇集或固定耦联",
+                "label_reason": "稳定窦性主带占绝对主导，离群点为稀疏附加事件，不构成频发早搏或房颤样绝对不齐",
+                "boundary_confidence": "高"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态、时间占比及边界：RR trend 显示全程存在一条非常清晰、连续、稳定的单一主带，RR 值集中在约 620-640 ms 区间，覆盖整个 30 分钟时段的绝对主体（>95% 的点）。主带从 00:00:01 开始即存在，持续至 00:29:59 结束，中间无中断、无瓦解。少量散点偏离主带：早期 00:02 附近有几个上下散点（约 500ms 和 780ms），中段 00:08-00:18 有稍密集的轻度弥散（RR 约 550-750ms），末段 00:23-00:27 有少量散点，但均不构成持续离群簇或固定耦联序列。2. 不规则机制与工具图证据：node_statistics 显示 IQR=12ms（极窄），niqr=0.019，rmssd=25.3ms，irregularity_index=0.04，SD1/SD2=1.446，short RR 仅 34 个（1.13/分钟），abrupt change 仅 4 次（0.13/分钟）。这些统计与视觉上紧密主带+零星散点的特征完全吻合，表明基础节律高度规则，少量 RR 变异为散在早搏样或呼吸变异所致，绝非房颤样绝对不齐。3. 强弱边界及切分依据：全程无房颤样弥散云团，无主带瓦解片段，无持续成簇短长序列或双带结构，无节律状态转换。30 分钟时段内为单一同质状态，无需切分。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律主导候选，伴散在早搏样离群点",
+          "candidate_findings": [
+            "散在早搏样离群点"
+          ],
+          "primary_hypothesis": "稳定窦性心律基础上伴少量散在早搏样事件",
+          "hypothesis_confidence": 0.9,
+          "rhythm_description": "全程约 30 分钟内，RR trend 呈现一条连续、紧密、可追踪的单一窦性主带（RR 均值约 634ms，IQR 仅 12ms），占绝对主导地位。少量 RR 点偏离主带，分布于 00:02、00:08-00:18 及 00:23-00:27 时段，表现为孤立或稀疏散点，无固定耦联间期、无成簇短长序列、无持续双带结构。Lorenz SD1/SD2=1.446 提示轻度散在变异，与呼吸相关窦性心律不齐或偶发早搏样机制相符，不支持房颤样绝对不齐。全程无节律状态转换，为同质区段。",
+          "hypothesis_version": 1,
+          "ate_context": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/data_repository/nodes/root/ate_context.json",
+          "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "稳定连续窦性主带",
+            "evidence_type": "rr_trend_visual",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "完整 RR trend 图",
+            "description": "单一紧密主带贯穿全程，RR 约 620-640ms，连续无中断",
+            "confidence": 0.95
+          },
+          {
+            "finding": "极低 RR 变异度",
+            "evidence_type": "statistical",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "node_statistics",
+            "description": "IQR=12ms, niqr=0.019, rmssd=25.3ms, irregularity_index=0.04，提示高度规则的窦性节律",
+            "confidence": 0.92
+          },
+          {
+            "finding": "少量散在短 RR 事件",
+            "evidence_type": "statistical",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "node_statistics/event_density",
+            "description": "short RR 34 个（1.13/分钟），abrupt change 4 次（0.13/分钟），无 long RR 或 very long RR，符合散在早搏样离群点负荷",
+            "confidence": 0.85
+          },
+          {
+            "finding": "Lorenz 轻度散在变异",
+            "evidence_type": "lorenz_plot",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "node_statistics/lorenz_features",
+            "description": "SD1=17.89ms, SD2=12.37ms, SD1/SD2=1.446，提示围绕主簇的轻度散在分布，非房颤样弥散云团",
+            "confidence": 0.88
+          }
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "parameters": {},
+            "output_id": "figure_00001",
+            "timestamp": "2026-12-29T15:34:54",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 1,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [
+            "figure_00001",
+            "tool_output_00002",
+            "llm_raw_response_00005"
+          ],
+          "revision_history": []
+        },
+        "context_log": [],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    }
+  ],
+  "leaf_nodes": [
+    {
+      "node_id": "root",
+      "parent_id": null,
+      "prev_sibling_id": null,
+      "children": [],
+      "depth": 0,
+      "start_time": "2025-01-01 00:00:01.016",
+      "end_time": "2025-01-01 00:29:59.628",
+      "start_ms": 0,
+      "end_ms": 1798612,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "高",
+      "decision_reason": "完整 RR trend 图与 node_statistics 高度一致：全程存在清晰、连续、稳定的单一窦性主带，IQR 极窄（12ms），短 RR 和 abrupt change 密度极低，无房颤样弥散云团，无持续成簇早搏序列，无节律状态转换。30 分钟节点为同质区段，符合 CONFIRM_LEAF 条件，无需调用工具或进一步切分。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.016",
+          "end_time": "2025-01-01 00:29:59.628",
+          "start_ms": 0,
+          "end_ms": 1798612,
+          "duration_ms": 1798612,
+          "depth": 0
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "rr_count": 2837,
+              "rr_min_ms": 444,
+              "rr_max_ms": 928,
+              "rr_mean_ms": 634.21,
+              "rr_median_ms": 632,
+              "q25_ms": 628,
+              "q75_ms": 640,
+              "iqr_ms": 12,
+              "niqr": 0.019,
+              "rmssd_ms": 25.3,
+              "irregularity_index": 0.04
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "hr_count": 2837,
+              "hr_min_bpm": 64.66,
+              "hr_max_bpm": 135.14,
+              "hr_mean_bpm": 94.66,
+              "hr_median_bpm": 94.94,
+              "hr_q25_bpm": 93.75,
+              "hr_q75_bpm": 95.54
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 2837,
+              "beat_count": 2837,
+              "valid_beat_count": 2837,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "duration_minutes": 29.98,
+              "rr_count": 2837,
+              "short_rr_count": 34,
+              "long_rr_count": 0,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 4,
+              "short_rr_per_min": 1.1342,
+              "long_rr_per_min": 0,
+              "abrupt_change_per_min": 0.1334
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.016",
+              "end": "2025-01-01 00:29:59.628",
+              "rr_pair_count": 2836,
+              "sd1_ms": 17.89,
+              "sd2_ms": 12.37,
+              "sd1_sd2_ratio": 1.446
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.016",
+                "end": "2025-01-01 00:05:01.016",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.037894736842105266,
+                "inner_slope_ms_per_min": 0.8394507760893605
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.016",
+                "end": "2025-01-01 00:06:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.02959830866807611,
+                "inner_slope_ms_per_min": 0.9458989909997788
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.016",
+                "end": "2025-01-01 00:07:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.048625792811839326,
+                "inner_slope_ms_per_min": 1.5076949659394647
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:03:01.016",
+                "end": "2025-01-01 00:08:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.010570824524312896,
+                "inner_slope_ms_per_min": 0.9482584786464149
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:04:01.016",
+                "end": "2025-01-01 00:09:01.016",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.05508474576271186,
+                "inner_slope_ms_per_min": 0.3233637300824224
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:05:01.016",
+                "end": "2025-01-01 00:10:01.016",
+                "rr_count": 471,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.07643312101910828,
+                "inner_slope_ms_per_min": -0.19349372828318154
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:06:01.016",
+                "end": "2025-01-01 00:11:01.016",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.1038135593220339,
+                "inner_slope_ms_per_min": -0.8492949289996896
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:07:01.016",
+                "end": "2025-01-01 00:12:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.1226215644820296,
+                "inner_slope_ms_per_min": -1.1303051828612376
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:08:01.016",
+                "end": "2025-01-01 00:13:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.07822410147991543,
+                "inner_slope_ms_per_min": -1.3872873449779228
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:09:01.016",
+                "end": "2025-01-01 00:14:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.05485232067510549,
+                "inner_slope_ms_per_min": -0.8040439765303975
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:10:01.016",
+                "end": "2025-01-01 00:15:01.016",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.08842105263157894,
+                "inner_slope_ms_per_min": -0.015113363525340345
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:11:01.016",
+                "end": "2025-01-01 00:16:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.04852320675105485,
+                "inner_slope_ms_per_min": 0.4950766956670814
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:12:01.016",
+                "end": "2025-01-01 00:17:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.09915611814345991,
+                "inner_slope_ms_per_min": 1.0529184677409342
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:13:01.016",
+                "end": "2025-01-01 00:18:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.06751054852320675,
+                "inner_slope_ms_per_min": 0.33418990580358804
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:14:01.016",
+                "end": "2025-01-01 00:19:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.10759493670886076,
+                "inner_slope_ms_per_min": -0.617435269031163
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:15:01.016",
+                "end": "2025-01-01 00:20:01.016",
+                "rr_count": 474,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.1371308016877637,
+                "inner_slope_ms_per_min": -1.7209247309551319
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:16:01.016",
+                "end": "2025-01-01 00:21:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.11134453781512606,
+                "inner_slope_ms_per_min": -2.010211636641543
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:17:01.016",
+                "end": "2025-01-01 00:22:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.13865546218487396,
+                "inner_slope_ms_per_min": -0.874730662195635
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:18:01.016",
+                "end": "2025-01-01 00:23:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.04831932773109244,
+                "inner_slope_ms_per_min": -0.24729447943922944
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:19:01.016",
+                "end": "2025-01-01 00:24:01.016",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.09873949579831932,
+                "inner_slope_ms_per_min": 1.7056403326405363
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:20:01.016",
+                "end": "2025-01-01 00:25:01.016",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02526315789473684,
+                "inner_slope_ms_per_min": 2.2852855828670333
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:21:01.016",
+                "end": "2025-01-01 00:26:01.016",
+                "rr_count": 473,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02536997885835095,
+                "inner_slope_ms_per_min": 2.100933416997625
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:22:01.016",
+                "end": "2025-01-01 00:27:01.016",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.03177966101694915,
+                "inner_slope_ms_per_min": 1.8339415340652785
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:23:01.016",
+                "end": "2025-01-01 00:28:01.016",
+                "rr_count": 471,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.044585987261146494,
+                "inner_slope_ms_per_min": 0.513310618392972
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:24:01.016",
+                "end": "2025-01-01 00:29:01.016",
+                "rr_count": 470,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.04893617021276596,
+                "inner_slope_ms_per_min": 1.2262745238303925
+              },
+              {
+                "index": 25,
+                "start": "2025-01-01 00:25:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 467,
+                "sufficient": true,
+                "center_ms": 640.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.019271948608137045,
+                "inner_slope_ms_per_min": 2.3353665493022824
+              },
+              {
+                "index": 26,
+                "start": "2025-01-01 00:26:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 373,
+                "sufficient": true,
+                "center_ms": 640.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.01876675603217158,
+                "inner_slope_ms_per_min": 2.8685761544707455
+              },
+              {
+                "index": 27,
+                "start": "2025-01-01 00:27:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 279,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.07885304659498207,
+                "inner_slope_ms_per_min": 3.804754565966097
+              },
+              {
+                "index": 28,
+                "start": "2025-01-01 00:28:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 185,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.010810810810810811,
+                "inner_slope_ms_per_min": 3.1113958275259397
+              },
+              {
+                "index": 29,
+                "start": "2025-01-01 00:29:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "rr_count": 91,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.01098901098901099,
+                "inner_slope_ms_per_min": -0.5013173111486285
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00002"
+            ],
+            "figure_ids": [
+              "figure_00001"
+            ]
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:00:01.016",
+                "end": "2025-01-01 00:29:59.628",
+                "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+                "rr_pattern": "单一紧密窦性主带，RR 约 620-640ms，伴少量孤立散在离群点（500-800ms 范围），无持续簇集或固定耦联",
+                "label_reason": "稳定窦性主带占绝对主导，离群点为稀疏附加事件，不构成频发早搏或房颤样绝对不齐",
+                "boundary_confidence": "高"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态、时间占比及边界：RR trend 显示全程存在一条非常清晰、连续、稳定的单一主带，RR 值集中在约 620-640 ms 区间，覆盖整个 30 分钟时段的绝对主体（>95% 的点）。主带从 00:00:01 开始即存在，持续至 00:29:59 结束，中间无中断、无瓦解。少量散点偏离主带：早期 00:02 附近有几个上下散点（约 500ms 和 780ms），中段 00:08-00:18 有稍密集的轻度弥散（RR 约 550-750ms），末段 00:23-00:27 有少量散点，但均不构成持续离群簇或固定耦联序列。2. 不规则机制与工具图证据：node_statistics 显示 IQR=12ms（极窄），niqr=0.019，rmssd=25.3ms，irregularity_index=0.04，SD1/SD2=1.446，short RR 仅 34 个（1.13/分钟），abrupt change 仅 4 次（0.13/分钟）。这些统计与视觉上紧密主带+零星散点的特征完全吻合，表明基础节律高度规则，少量 RR 变异为散在早搏样或呼吸变异所致，绝非房颤样绝对不齐。3. 强弱边界及切分依据：全程无房颤样弥散云团，无主带瓦解片段，无持续成簇短长序列或双带结构，无节律状态转换。30 分钟时段内为单一同质状态，无需切分。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律主导候选，伴散在早搏样离群点",
+          "candidate_findings": [
+            "散在早搏样离群点"
+          ],
+          "primary_hypothesis": "稳定窦性心律基础上伴少量散在早搏样事件",
+          "hypothesis_confidence": 0.9,
+          "rhythm_description": "全程约 30 分钟内，RR trend 呈现一条连续、紧密、可追踪的单一窦性主带（RR 均值约 634ms，IQR 仅 12ms），占绝对主导地位。少量 RR 点偏离主带，分布于 00:02、00:08-00:18 及 00:23-00:27 时段，表现为孤立或稀疏散点，无固定耦联间期、无成簇短长序列、无持续双带结构。Lorenz SD1/SD2=1.446 提示轻度散在变异，与呼吸相关窦性心律不齐或偶发早搏样机制相符，不支持房颤样绝对不齐。全程无节律状态转换，为同质区段。",
+          "hypothesis_version": 1,
+          "ate_context": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/data_repository/nodes/root/ate_context.json",
+          "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "稳定连续窦性主带",
+            "evidence_type": "rr_trend_visual",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "完整 RR trend 图",
+            "description": "单一紧密主带贯穿全程，RR 约 620-640ms，连续无中断",
+            "confidence": 0.95
+          },
+          {
+            "finding": "极低 RR 变异度",
+            "evidence_type": "statistical",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "node_statistics",
+            "description": "IQR=12ms, niqr=0.019, rmssd=25.3ms, irregularity_index=0.04，提示高度规则的窦性节律",
+            "confidence": 0.92
+          },
+          {
+            "finding": "少量散在短 RR 事件",
+            "evidence_type": "statistical",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "node_statistics/event_density",
+            "description": "short RR 34 个（1.13/分钟），abrupt change 4 次（0.13/分钟），无 long RR 或 very long RR，符合散在早搏样离群点负荷",
+            "confidence": 0.85
+          },
+          {
+            "finding": "Lorenz 轻度散在变异",
+            "evidence_type": "lorenz_plot",
+            "time_range": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "source_tool": "node_statistics/lorenz_features",
+            "description": "SD1=17.89ms, SD2=12.37ms, SD1/SD2=1.446，提示围绕主簇的轻度散在分布，非房颤样弥散云团",
+            "confidence": 0.88
+          }
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.016",
+              "2025-01-01 00:29:59.628"
+            ],
+            "parameters": {},
+            "output_id": "figure_00001",
+            "timestamp": "2026-12-29T15:34:54",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 1,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [
+            "figure_00001",
+            "tool_output_00002",
+            "llm_raw_response_00005"
+          ],
+          "revision_history": []
+        },
+        "context_log": [],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    }
+  ],
+  "uncertain_nodes": [],
+  "segmented_figure": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/het_rr_trend.png",
+  "outputs": {
+    "het_tree": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/het_tree.json",
+    "het_leaves": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/het_leaves.json",
+    "het_uncertain_nodes": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/het_uncertain_nodes.json",
+    "data_repository_index": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/data_repository_index.json",
+    "report": "V56/data_staging/runs/icentia11k/p00207_s00/exploration/report.md"
+  },
+  "analysis_limitations": []
+}

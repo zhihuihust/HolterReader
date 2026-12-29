@@ -1,0 +1,776 @@
+{
+  "schema": "holter_reader_aggregation_v1",
+  "aggregation_mode": "hierarchical",
+  "source_het_tree": "V56/data_staging/runs/icentia11k/p00013_s00/exploration/het_tree.json",
+  "root_id": "root",
+  "inputs": {
+    "aggregation_mode": "hierarchical",
+    "het_tree_sha256": "0be18ecd3d679c267b6502862a048193d3b8b2a6e09f67b03be43b4a69decd6d",
+    "leaf_manifest_sha256": "113b8fa5cd8bbd2c4e65425f0e613827040c90b01416b65fafa425ee183d8ba0",
+    "combined_leaf_beats_sha256": "c18198dbd444a63822fb13673455bc88caebb519f9a021ec1d3061831bb93ae4",
+    "model": "kimi-k2.6"
+  },
+  "edf_path": "V56/data_staging/icentia11k/p00013_s00/record.hea",
+  "nodes": [
+    {
+      "node_id": "root",
+      "parent_id": null,
+      "prev_sibling_id": null,
+      "children": [],
+      "depth": 0,
+      "start_time": "2025-01-01 00:00:01.124",
+      "end_time": "2025-01-01 00:29:59.444",
+      "start_ms": 0,
+      "end_ms": 1798320,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "verified",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "高",
+      "decision_reason": "全图显示约30分钟同质稳定窦性心律：单一连续主带、IQR仅16ms、niqr=0.0225、短RR密度0.033/分钟（仅1次）、Lorenz主簇清晰。偶见2-3个孤立散点不构成频发早搏或房颤样绝对不齐。无持续节律状态切换，无需切分，直接确认为叶节点。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.124",
+          "end_time": "2025-01-01 00:29:59.444",
+          "start_ms": 0,
+          "end_ms": 1798320,
+          "duration_ms": 1798320,
+          "depth": 0
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.124",
+              "end": "2025-01-01 00:29:59.444",
+              "rr_count": 2527,
+              "rr_min_ms": 528,
+              "rr_max_ms": 860,
+              "rr_mean_ms": 711.93,
+              "rr_median_ms": 712,
+              "q25_ms": 704,
+              "q75_ms": 720,
+              "iqr_ms": 16,
+              "niqr": 0.0225,
+              "rmssd_ms": 9.71,
+              "irregularity_index": 0.0136
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.124",
+              "end": "2025-01-01 00:29:59.444",
+              "hr_count": 2527,
+              "hr_min_bpm": 69.77,
+              "hr_max_bpm": 113.64,
+              "hr_mean_bpm": 84.31,
+              "hr_median_bpm": 84.27,
+              "hr_q25_bpm": 83.33,
+              "hr_q75_bpm": 85.23
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 2527,
+              "beat_count": 2527,
+              "valid_beat_count": 2527,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.124",
+              "end": "2025-01-01 00:29:59.444",
+              "duration_minutes": 29.97,
+              "rr_count": 2527,
+              "short_rr_count": 1,
+              "long_rr_count": 0,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 1,
+              "short_rr_per_min": 0.0334,
+              "long_rr_per_min": 0,
+              "abrupt_change_per_min": 0.0334
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.124",
+              "end": "2025-01-01 00:29:59.444",
+              "rr_pair_count": 2526,
+              "sd1_ms": 6.87,
+              "sd2_ms": 19.1,
+              "sd1_sd2_ratio": 0.3596
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.124",
+                "end": "2025-01-01 00:05:01.124",
+                "rr_count": 425,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.01411764705882353,
+                "inner_slope_ms_per_min": -1.3971272893379716
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.124",
+                "end": "2025-01-01 00:06:01.124",
+                "rr_count": 425,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.04470588235294118,
+                "inner_slope_ms_per_min": 0.2410572430223617
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.124",
+                "end": "2025-01-01 00:07:01.124",
+                "rr_count": 425,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.02823529411764706,
+                "inner_slope_ms_per_min": 0.6203752713028515
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:03:01.124",
+                "end": "2025-01-01 00:08:01.124",
+                "rr_count": 425,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.02823529411764706,
+                "inner_slope_ms_per_min": 0.2175306118791733
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:04:01.124",
+                "end": "2025-01-01 00:09:01.124",
+                "rr_count": 424,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.049528301886792456,
+                "inner_slope_ms_per_min": 1.7093832856414577
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:05:01.124",
+                "end": "2025-01-01 00:10:01.124",
+                "rr_count": 423,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.037825059101654845,
+                "inner_slope_ms_per_min": 1.733804355626347
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:06:01.124",
+                "end": "2025-01-01 00:11:01.124",
+                "rr_count": 423,
+                "sufficient": true,
+                "center_ms": 712.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.028368794326241134,
+                "inner_slope_ms_per_min": 1.681833489953781
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:07:01.124",
+                "end": "2025-01-01 00:12:01.124",
+                "rr_count": 421,
+                "sufficient": true,
+                "center_ms": 712.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.004750593824228029,
+                "inner_slope_ms_per_min": 2.2441326663006143
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:08:01.124",
+                "end": "2025-01-01 00:13:01.124",
+                "rr_count": 419,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.007159904534606206,
+                "inner_slope_ms_per_min": 1.7029711495222437
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:09:01.124",
+                "end": "2025-01-01 00:14:01.124",
+                "rr_count": 419,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.03579952267303103,
+                "inner_slope_ms_per_min": 1.781113651090041
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:10:01.124",
+                "end": "2025-01-01 00:15:01.124",
+                "rr_count": 419,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.031026252983293555,
+                "inner_slope_ms_per_min": 0.17093099736927145
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:11:01.124",
+                "end": "2025-01-01 00:16:01.124",
+                "rr_count": 419,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.03579952267303103,
+                "inner_slope_ms_per_min": -1.1607719660966236
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:12:01.124",
+                "end": "2025-01-01 00:17:01.124",
+                "rr_count": 418,
+                "sufficient": true,
+                "center_ms": 720.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.03110047846889952,
+                "inner_slope_ms_per_min": -0.8681127603381317
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:13:01.124",
+                "end": "2025-01-01 00:18:01.124",
+                "rr_count": 420,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.04285714285714286,
+                "inner_slope_ms_per_min": -1.024690611792064
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:14:01.124",
+                "end": "2025-01-01 00:19:01.124",
+                "rr_count": 420,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.009523809523809525,
+                "inner_slope_ms_per_min": 0.13144778944943977
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:15:01.124",
+                "end": "2025-01-01 00:20:01.124",
+                "rr_count": 419,
+                "sufficient": true,
+                "center_ms": 720.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.081145584725537,
+                "inner_slope_ms_per_min": 1.8459811783515132
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:16:01.124",
+                "end": "2025-01-01 00:21:01.124",
+                "rr_count": 419,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.02386634844868735,
+                "inner_slope_ms_per_min": -0.4937634934632295
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:17:01.124",
+                "end": "2025-01-01 00:22:01.124",
+                "rr_count": 419,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.02386634844868735,
+                "inner_slope_ms_per_min": 2.216600376534429
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:18:01.124",
+                "end": "2025-01-01 00:23:01.124",
+                "rr_count": 418,
+                "sufficient": true,
+                "center_ms": 720.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.02631578947368421,
+                "inner_slope_ms_per_min": 1.292067649945093
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:19:01.124",
+                "end": "2025-01-01 00:24:01.124",
+                "rr_count": 417,
+                "sufficient": true,
+                "center_ms": 720.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.019184652278177457,
+                "inner_slope_ms_per_min": 0.45524833983805363
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:20:01.124",
+                "end": "2025-01-01 00:25:01.124",
+                "rr_count": 417,
+                "sufficient": true,
+                "center_ms": 720.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.02877697841726619,
+                "inner_slope_ms_per_min": 2.040637009040514
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:21:01.124",
+                "end": "2025-01-01 00:26:01.124",
+                "rr_count": 420,
+                "sufficient": true,
+                "center_ms": 716.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.023809523809523808,
+                "inner_slope_ms_per_min": -4.676844739455503
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:22:01.124",
+                "end": "2025-01-01 00:27:01.124",
+                "rr_count": 423,
+                "sufficient": true,
+                "center_ms": 712.0,
+                "width_ms": 24.0,
+                "outlier_ratio": 0.002364066193853428,
+                "inner_slope_ms_per_min": -7.471903656860522
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:23:01.124",
+                "end": "2025-01-01 00:28:01.124",
+                "rr_count": 423,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 20.0,
+                "outlier_ratio": 0.04491725768321513,
+                "inner_slope_ms_per_min": -4.066250015969318
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:24:01.124",
+                "end": "2025-01-01 00:29:01.124",
+                "rr_count": 424,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 20.0,
+                "outlier_ratio": 0.04481132075471698,
+                "inner_slope_ms_per_min": 1.3659446191914426
+              },
+              {
+                "index": 25,
+                "start": "2025-01-01 00:25:01.124",
+                "end": "2025-01-01 00:29:59.444",
+                "rr_count": 424,
+                "sufficient": true,
+                "center_ms": 704.0,
+                "width_ms": 20.0,
+                "outlier_ratio": 0.025943396226415096,
+                "inner_slope_ms_per_min": 3.8383838473892435
+              },
+              {
+                "index": 26,
+                "start": "2025-01-01 00:26:01.124",
+                "end": "2025-01-01 00:29:59.444",
+                "rr_count": 337,
+                "sufficient": true,
+                "center_ms": 708.0,
+                "width_ms": 20.0,
+                "outlier_ratio": 0.032640949554896145,
+                "inner_slope_ms_per_min": 4.189917267365018
+              },
+              {
+                "index": 27,
+                "start": "2025-01-01 00:27:01.124",
+                "end": "2025-01-01 00:29:59.444",
+                "rr_count": 251,
+                "sufficient": true,
+                "center_ms": 712.0,
+                "width_ms": 20.0,
+                "outlier_ratio": 0.0398406374501992,
+                "inner_slope_ms_per_min": -0.7881653671932483
+              },
+              {
+                "index": 28,
+                "start": "2025-01-01 00:28:01.124",
+                "end": "2025-01-01 00:29:59.444",
+                "rr_count": 167,
+                "sufficient": true,
+                "center_ms": 712.0,
+                "width_ms": 20.0,
+                "outlier_ratio": 0.011976047904191617,
+                "inner_slope_ms_per_min": -9.799685729712209
+              },
+              {
+                "index": 29,
+                "start": "2025-01-01 00:29:01.124",
+                "end": "2025-01-01 00:29:59.444",
+                "rr_count": 83,
+                "sufficient": true,
+                "center_ms": 704.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 18.115403482307364
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00002"
+            ],
+            "figure_ids": [
+              "figure_00001"
+            ]
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:00:01.124",
+                "end": "2025-01-01 00:29:59.444",
+                "regional_rhythm_label": "窦性心律",
+                "rr_pattern": "连续紧密单一窦性主带，RR 680-740 ms，偶见孤立离群点",
+                "label_reason": "主带连续稳定占绝对主导，离群点极少且孤立，IQR窄，Lorenz主簇清晰，符合窦性心律标准",
+                "boundary_confidence": "高"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态：全程可见一条稳定、连续、紧密的单一窦性主带，RR 值集中在约 680-740 ms 区间，覆盖全时段约 30 分钟。主带连续无瓦解，仅在约 00:04:30 附近出现 2 个孤立离群点（一短一长，短 RR 约 520 ms，长 RR 约 860 ms），以及约 00:27:30 附近 1 个轻微上跳离群点。其余时间主带平滑、规则，无明显波动或趋势漂移。2. 不规则机制：离群点总数仅 3 个，呈孤立散在分布，不构成成簇、双带或短长序列模式。Lorenz SD1/SD2=0.36 提示轻度变异性，与窦性心律伴呼吸性 RR 变异一致；非房颤样弥散云团。事件密度：短 RR 仅 1 次/30 分钟（0.033/分钟），长 RR 为 0， abrupt change 仅 1 次，均指向极低早搏负荷。3. 边界评估：无节律转换边界，无房颤样绝对不齐起止，无持续早搏负荷变化。全程同质，属稳定窦性心律伴极个别孤立离群点。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律",
+          "candidate_findings": [],
+          "primary_hypothesis": "稳定窦性心律，偶见孤立早搏样离群点",
+          "hypothesis_confidence": 0.95,
+          "rhythm_description": "Committed beats (2527): N=2522, U=5.",
+          "hypothesis_version": 1,
+          "ate_context": "V56/data_staging/runs/icentia11k/p00013_s00/exploration/data_repository/nodes/root/ate_context.json",
+          "regional_rhythm_label": "窦性心律",
+          "leaf_status": "done",
+          "dominant_leaf_symbol": "N",
+          "leaf_strategy": "adaptive RR and morphology evidence"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "稳定连续窦性主带，极低早搏负荷",
+            "evidence_type": "RR趋势图",
+            "time_range": [
+              "2025-01-01 00:00:01.124",
+              "2025-01-01 00:29:59.444"
+            ],
+            "source_tool": "root RR trend",
+            "description": "全时段单一紧密主带，仅3个孤立离群点，无房颤样弥散、无成簇早搏、无节律转换",
+            "confidence": 0.95
+          },
+          {
+            "finding": "RR分布高度集中，变异性低",
+            "evidence_type": "统计摘要",
+            "time_range": [
+              "2025-01-01 00:00:01.124",
+              "2025-01-01 00:29:59.444"
+            ],
+            "source_tool": "node_statistics",
+            "description": "RR mean 711.93 ms, median 712 ms, IQR 16 ms, niqr 0.0225, rmssd 9.71 ms; 短RR 1次, 长RR 0次, abrupt change 1次",
+            "confidence": 0.95
+          },
+          {
+            "finding": "Lorenz主簇清晰，非弥散分布",
+            "evidence_type": "Lorenz散点图",
+            "time_range": [
+              "2025-01-01 00:00:01.124",
+              "2025-01-01 00:29:59.444"
+            ],
+            "source_tool": "node_statistics",
+            "description": "SD1=6.87 ms, SD2=19.1 ms, SD1/SD2=0.36，主簇结构明确，不支持房颤样绝对不齐",
+            "confidence": 0.92
+          },
+          "leaf_tool_output_00001",
+          "leaf_tool_output_00002",
+          "leaf_tool_output_00003",
+          "leaf_tool_output_00004",
+          "leaf_tool_output_00005",
+          "leaf_tool_output_00006",
+          "leaf_tool_output_00007"
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.124",
+              "2025-01-01 00:29:59.444"
+            ],
+            "parameters": {},
+            "output_id": "figure_00001",
+            "timestamp": "2026-12-29T15:26:25",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          },
+          {
+            "tool_name": "get_leaf_beats",
+            "mode": "leaf_resolution",
+            "parameters": {},
+            "output_id": "leaf_tool_output_00001",
+            "timestamp": "2026-12-29T15:26:56"
+          },
+          {
+            "tool_name": "build_morphology_templates",
+            "mode": "leaf_resolution",
+            "parameters": {},
+            "output_id": "leaf_tool_output_00002",
+            "timestamp": "2026-12-29T15:26:56"
+          },
+          {
+            "tool_name": "build_morphology_buckets",
+            "mode": "leaf_resolution",
+            "parameters": {},
+            "output_id": "leaf_tool_output_00003",
+            "timestamp": "2026-12-29T15:26:56"
+          },
+          {
+            "tool_name": "get_leaf_rr_overview",
+            "mode": "leaf_resolution",
+            "parameters": {},
+            "output_id": "leaf_tool_output_00004",
+            "timestamp": "2026-12-29T15:26:56"
+          },
+          {
+            "tool_name": "get_bucket_rr_trend",
+            "mode": "leaf_resolution",
+            "parameters": {
+              "bucket_id": "root__local_rr_morph_0003",
+              "start_time": "2025-01-01 00:04:09.392000",
+              "end_time": "2025-01-01 00:26:51.416000"
+            },
+            "output_id": "leaf_tool_output_00005",
+            "timestamp": "2026-12-29T15:27:01"
+          },
+          {
+            "tool_name": "get_bucket_rr_trend",
+            "mode": "leaf_resolution",
+            "parameters": {
+              "bucket_id": "root__local_rr_morph_0002",
+              "start_time": "2025-01-01 00:00:01.124000",
+              "end_time": "2025-01-01 00:27:29.112000"
+            },
+            "output_id": "leaf_tool_output_00006",
+            "timestamp": "2026-12-29T15:27:01"
+          },
+          {
+            "tool_name": "assign_bucket_labels",
+            "mode": "leaf_resolution",
+            "parameters": {},
+            "output_id": "leaf_tool_output_00007",
+            "timestamp": "2026-12-29T15:27:55"
+          },
+          {
+            "tool_name": "finalize_leaf_labels",
+            "mode": "leaf_resolution",
+            "parameters": {},
+            "output_id": "leaf_output_00010",
+            "timestamp": "2026-12-29T15:27:55"
+          },
+          {
+            "tool_name": "event_stats",
+            "summary_json": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/summary.json",
+            "sources_json": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_sources.json"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 2,
+          "created_by": "ate",
+          "last_updated_by": "leaf_resolution",
+          "dirty": false,
+          "depends_on": [
+            "figure_00001",
+            "tool_output_00002",
+            "llm_raw_response_00005",
+            "leaf_llm_raw_response_00012",
+            "leaf_decision_00013"
+          ],
+          "revision_history": [],
+          "leaf_outputs": {
+            "leaf_beats_csv": "V56/data_staging/runs/icentia11k/p00013_s00/leaf_resolution/root/data_repository/nodes/root/leaf_resolution/leaf_beats.csv",
+            "leaf_buckets_json": "V56/data_staging/runs/icentia11k/p00013_s00/leaf_resolution/root/data_repository/nodes/root/leaf_resolution/leaf_buckets.json",
+            "leaf_summary_json": "V56/data_staging/runs/icentia11k/p00013_s00/leaf_resolution/root/data_repository/nodes/root/leaf_resolution/leaf_summary.json"
+          },
+          "leaf_resolution_state": "V56/data_staging/runs/icentia11k/p00013_s00/leaf_resolution/root/data_repository/nodes/root/leaf_resolution/resolution_state.json"
+        },
+        "context_log": [],
+        "clinical_evidence": {
+          "classifications": [
+            {
+              "type": "classification_summary",
+              "source": "leaf_agent",
+              "beat_count": 2527,
+              "bucket_count": 7,
+              "symbol_counts": {
+                "N": 2522,
+                "U": 5
+              },
+              "dominant_symbol": "N",
+              "artifact_ids": [
+                "leaf_decision_00013"
+              ]
+            }
+          ],
+          "events": [
+            {
+              "type": "reportable_event_count",
+              "source": "leaf_agent",
+              "af_count": 0,
+              "ve_count": 0,
+              "sve_count": 0,
+              "unknown_count": 5,
+              "artifact_ids": [
+                "leaf_decision_00013"
+              ]
+            }
+          ],
+          "event_statistics": {
+            "status": "complete",
+            "leaf_ids": [
+              "root"
+            ],
+            "beat_count": 2527,
+            "limitations": [],
+            "summary_json": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/summary.json",
+            "tables": {
+              "tachycardia": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/tachycardia.csv",
+              "bradycardia": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/bradycardia.csv",
+              "pauses": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/pauses.csv",
+              "af_afl": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/af_afl.csv",
+              "atrial_runs": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/atrial_runs.csv",
+              "ventricular_runs": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/ventricular_runs.csv",
+              "atrial_bigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/atrial_bigeminy.csv",
+              "atrial_trigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/atrial_trigeminy.csv",
+              "ventricular_bigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/ventricular_bigeminy.csv",
+              "ventricular_trigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/ventricular_trigeminy.csv"
+            },
+            "event_counts": {
+              "tachycardia": 0,
+              "bradycardia": 0,
+              "pauses": 0,
+              "af_afl": 0,
+              "atrial_runs": 0,
+              "ventricular_runs": 0,
+              "atrial_bigeminy": 0,
+              "atrial_trigeminy": 0,
+              "ventricular_bigeminy": 0,
+              "ventricular_trigeminy": 0
+            },
+            "sources_json": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_sources.json",
+            "summary_artifact_id": "aggregation_event_summary_00002"
+          }
+        }
+      },
+      "revision_history": []
+    }
+  ],
+  "decisions": {
+    "root": {
+      "decision": "AGGREGATION_DONE",
+      "passthrough": true,
+      "rhythm_description": "Committed beats (2527): N=2522, U=5.",
+      "supporting_evidence": [
+        {
+          "finding": "稳定连续窦性主带，极低早搏负荷",
+          "evidence_type": "RR趋势图",
+          "time_range": [
+            "2025-01-01 00:00:01.124",
+            "2025-01-01 00:29:59.444"
+          ],
+          "source_tool": "root RR trend",
+          "description": "全时段单一紧密主带，仅3个孤立离群点，无房颤样弥散、无成簇早搏、无节律转换",
+          "confidence": 0.95
+        },
+        {
+          "finding": "RR分布高度集中，变异性低",
+          "evidence_type": "统计摘要",
+          "time_range": [
+            "2025-01-01 00:00:01.124",
+            "2025-01-01 00:29:59.444"
+          ],
+          "source_tool": "node_statistics",
+          "description": "RR mean 711.93 ms, median 712 ms, IQR 16 ms, niqr 0.0225, rmssd 9.71 ms; 短RR 1次, 长RR 0次, abrupt change 1次",
+          "confidence": 0.95
+        },
+        {
+          "finding": "Lorenz主簇清晰，非弥散分布",
+          "evidence_type": "Lorenz散点图",
+          "time_range": [
+            "2025-01-01 00:00:01.124",
+            "2025-01-01 00:29:59.444"
+          ],
+          "source_tool": "node_statistics",
+          "description": "SD1=6.87 ms, SD2=19.1 ms, SD1/SD2=0.36，主簇结构明确，不支持房颤样绝对不齐",
+          "confidence": 0.92
+        },
+        "leaf_tool_output_00001",
+        "leaf_tool_output_00002",
+        "leaf_tool_output_00003",
+        "leaf_tool_output_00004",
+        "leaf_tool_output_00005",
+        "leaf_tool_output_00006",
+        "leaf_tool_output_00007"
+      ],
+      "outputs": {
+        "event_summary_json": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/summary.json"
+      }
+    }
+  },
+  "event_evidence": {
+    "root": {
+      "status": "complete",
+      "leaf_ids": [
+        "root"
+      ],
+      "beat_count": 2527,
+      "limitations": [],
+      "summary_json": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/summary.json",
+      "tables": {
+        "tachycardia": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/tachycardia.csv",
+        "bradycardia": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/bradycardia.csv",
+        "pauses": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/pauses.csv",
+        "af_afl": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/af_afl.csv",
+        "atrial_runs": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/atrial_runs.csv",
+        "ventricular_runs": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/ventricular_runs.csv",
+        "atrial_bigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/atrial_bigeminy.csv",
+        "atrial_trigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/atrial_trigeminy.csv",
+        "ventricular_bigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/ventricular_bigeminy.csv",
+        "ventricular_trigeminy": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_stats/events/ventricular_trigeminy.csv"
+      },
+      "event_counts": {
+        "tachycardia": 0,
+        "bradycardia": 0,
+        "pauses": 0,
+        "af_afl": 0,
+        "atrial_runs": 0,
+        "ventricular_runs": 0,
+        "atrial_bigeminy": 0,
+        "atrial_trigeminy": 0,
+        "ventricular_bigeminy": 0,
+        "ventricular_trigeminy": 0
+      },
+      "sources_json": "V56/data_staging/runs/icentia11k/p00013_s00/aggregation/data_repository/nodes/root/aggregation/event_sources.json",
+      "summary_artifact_id": "aggregation_event_summary_00002"
+    }
+  },
+  "analysis_limitations": []
+}

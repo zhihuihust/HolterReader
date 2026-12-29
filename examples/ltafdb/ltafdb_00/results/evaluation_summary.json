@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 106247,
+  "prediction_count": 105000,
+  "matched_count": 103618,
+  "unmatched_truth_count": 2629,
+  "unmatched_prediction_count": 1382,
+  "abstained_u": 231,
+  "u_count": 1452,
+  "tolerance_ms": 80.0,
+  "supported_matched": 103618,
+  "accuracy": 0.9815090042270648,
+  "per_class": {
+    "N": {
+      "support": 83851,
+      "precision": 0.9860255022820308,
+      "recall": 0.9996780002623702,
+      "f1": 0.9928048181069862
+    },
+    "S": {
+      "support": 53,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "V": {
+      "support": 576,
+      "precision": 1.0,
+      "recall": 0.017361111111111112,
+      "f1": 0.034129692832764506
+    },
+    "Af": {
+      "support": 19138,
+      "precision": 0.9735738026480685,
+      "recall": 0.9336398787752116,
+      "f1": 0.9531887653036729
+    }
+  },
+  "case_id": "ltafdb_00",
+  "dataset": "ltafdb",
+  "clinical_profile": "Paroxysmal AF + Sinus + PVCs (21.0h, 7 leaves)",
+  "het_stats": {
+    "nodes": 11,
+    "leaves": 7,
+    "max_depth": 3
+  }
+}

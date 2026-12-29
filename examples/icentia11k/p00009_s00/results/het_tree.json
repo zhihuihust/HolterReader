@@ -1,0 +1,2440 @@
+{
+  "schema": "holter_reader_het_v1",
+  "beats_csv": "V56/data_staging/runs/icentia11k/p00009_s00/preprocessing/preprocess_beats.csv",
+  "edf_path": "V56/data_staging/icentia11k/p00009_s00/record.hea",
+  "dataset_summary": {
+    "row_count": 2230,
+    "valid_rr_count": 2228,
+    "start_time": "2025-01-01 00:00:01.632",
+    "end_time": "2025-01-01 00:29:59.056",
+    "duration_minutes": 29.96,
+    "rr_min_ms": 464.0,
+    "rr_max_ms": 1236.0,
+    "rr_mean_ms": 807.1
+  },
+  "config": {
+    "ate_mode": "single_session",
+    "plot_language": "en",
+    "ate_workers": 2,
+    "resume": false,
+    "max_depth": 5,
+    "min_node_minutes": 5.0,
+    "no_ate": false,
+    "no_tcp": false,
+    "max_interaction_rounds": 20,
+    "consolidate_leaves": true,
+    "leaf_max_rounds": 50,
+    "evidence_config": {
+      "window_minutes": 5,
+      "step_minutes": 1,
+      "min_persistent_minutes": 10,
+      "min_rr_count": 20,
+      "cluster_gap_minutes": 8,
+      "center_shift_ms": 120.0,
+      "width_shift_ms": 80.0,
+      "trend_shift_ms": 160.0,
+      "outlier_ratio_shift": 0.08,
+      "strong_single_multiplier": 1.8
+    }
+  },
+  "node_count": 4,
+  "merged_leaf_count": 0,
+  "nodes": [
+    {
+      "node_id": "root",
+      "parent_id": null,
+      "prev_sibling_id": null,
+      "children": [
+        "root_01",
+        "root_02",
+        "root_03"
+      ],
+      "depth": 0,
+      "start_time": "2025-01-01 00:00:01.632",
+      "end_time": "2025-01-01 00:29:59.056",
+      "start_ms": 0,
+      "end_ms": 1797424,
+      "mode": "ate",
+      "node_type": "region",
+      "state": "open",
+      "decision": "SPLIT",
+      "confidence": "高",
+      "decision_reason": "当前节点约 30 分钟，虽整体统计偏向窦性主导，但 RR trend 清晰显示 00:03-00:05 存在一个约 2.5 分钟的成簇早搏段，其离群点密度和形态与前后长达 25 余分钟的干净窦性段形成显著差异。该差异构成持续的非房颤状态边界（干净窦性段 vs 频发早搏段），按规则应沿视觉转换点切分，使各叶节点状态纯正。边界时间取 RR 形态转换的近似位置：00:03:00 为成簇离群点开始明显偏离主带处，00:05:30 为离群点簇结束、主带恢复紧密处。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.632",
+          "end_time": "2025-01-01 00:29:59.056",
+          "start_ms": 0,
+          "end_ms": 1797424,
+          "duration_ms": 1797424,
+          "depth": 0
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:29:59.056",
+              "rr_count": 2228,
+              "rr_min_ms": 464,
+              "rr_max_ms": 1236,
+              "rr_mean_ms": 807.1,
+              "rr_median_ms": 812,
+              "q25_ms": 804,
+              "q75_ms": 816,
+              "iqr_ms": 12,
+              "niqr": 0.0148,
+              "rmssd_ms": 57.64,
+              "irregularity_index": 0.071
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:29:59.056",
+              "hr_count": 2228,
+              "hr_min_bpm": 48.54,
+              "hr_max_bpm": 129.31,
+              "hr_mean_bpm": 74.52,
+              "hr_median_bpm": 73.89,
+              "hr_q25_bpm": 73.53,
+              "hr_q75_bpm": 74.63
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 2228,
+              "beat_count": 2228,
+              "valid_beat_count": 2228,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:29:59.056",
+              "duration_minutes": 29.96,
+              "rr_count": 2228,
+              "short_rr_count": 9,
+              "long_rr_count": 1,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 37,
+              "short_rr_per_min": 0.3004,
+              "long_rr_per_min": 0.0334,
+              "abrupt_change_per_min": 1.2351
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:29:59.056",
+              "rr_pair_count": 2227,
+              "sd1_ms": 40.76,
+              "sd2_ms": 35.45,
+              "sd1_sd2_ratio": 1.15
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.632",
+                "end": "2025-01-01 00:05:01.632",
+                "rr_count": 382,
+                "sufficient": true,
+                "center_ms": 796.0,
+                "width_ms": 36.0,
+                "outlier_ratio": 0.21465968586387435,
+                "inner_slope_ms_per_min": 9.791497739505681
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.632",
+                "end": "2025-01-01 00:06:01.632",
+                "rr_count": 375,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 20.0,
+                "outlier_ratio": 0.18666666666666668,
+                "inner_slope_ms_per_min": 2.2472967317704957
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.632",
+                "end": "2025-01-01 00:07:01.632",
+                "rr_count": 375,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.19466666666666665,
+                "inner_slope_ms_per_min": 3.0678142885952058
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:03:01.632",
+                "end": "2025-01-01 00:08:01.632",
+                "rr_count": 375,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.136,
+                "inner_slope_ms_per_min": 1.3264002014570537
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:04:01.632",
+                "end": "2025-01-01 00:09:01.632",
+                "rr_count": 374,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0053475935828877,
+                "inner_slope_ms_per_min": -0.5206049944042724
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:05:01.632",
+                "end": "2025-01-01 00:10:01.632",
+                "rr_count": 373,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.431632210661416
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:06:01.632",
+                "end": "2025-01-01 00:11:01.632",
+                "rr_count": 373,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 2.2821467195834324
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:07:01.632",
+                "end": "2025-01-01 00:12:01.632",
+                "rr_count": 372,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 2.9675856079040326
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:08:01.632",
+                "end": "2025-01-01 00:13:01.632",
+                "rr_count": 371,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0026954177897574125,
+                "inner_slope_ms_per_min": 2.6319737307079043
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:09:01.632",
+                "end": "2025-01-01 00:14:01.632",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 810.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.12432432432432433,
+                "inner_slope_ms_per_min": -0.12737500663647586
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:10:01.632",
+                "end": "2025-01-01 00:15:01.632",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02702702702702703,
+                "inner_slope_ms_per_min": -0.2732037356068687
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:11:01.632",
+                "end": "2025-01-01 00:16:01.632",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02702702702702703,
+                "inner_slope_ms_per_min": 0.3078838500077664
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:12:01.632",
+                "end": "2025-01-01 00:17:01.632",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02981029810298103,
+                "inner_slope_ms_per_min": 2.2172030882678344
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:13:01.632",
+                "end": "2025-01-01 00:18:01.632",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.024456521739130436,
+                "inner_slope_ms_per_min": 3.825935610664522
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:14:01.632",
+                "end": "2025-01-01 00:19:01.632",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.035326086956521736,
+                "inner_slope_ms_per_min": 1.6291634408166051
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:15:01.632",
+                "end": "2025-01-01 00:20:01.632",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.002717391304347826,
+                "inner_slope_ms_per_min": 0.22400885773435225
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:16:01.632",
+                "end": "2025-01-01 00:21:01.632",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0027247956403269754,
+                "inner_slope_ms_per_min": -1.3110955404475348
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:17:01.632",
+                "end": "2025-01-01 00:22:01.632",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0027247956403269754,
+                "inner_slope_ms_per_min": 0.004610823186188049
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:18:01.632",
+                "end": "2025-01-01 00:23:01.632",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.17980622292405665
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:19:01.632",
+                "end": "2025-01-01 00:24:01.632",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.4644393720400279
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:20:01.632",
+                "end": "2025-01-01 00:25:01.632",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -1.1921785362870148
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:21:01.632",
+                "end": "2025-01-01 00:26:01.632",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.9029041097252427
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:22:01.632",
+                "end": "2025-01-01 00:27:01.632",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.08943089430894309,
+                "inner_slope_ms_per_min": 0.242443144582646
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:23:01.632",
+                "end": "2025-01-01 00:28:01.632",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.005420054200542005,
+                "inner_slope_ms_per_min": -1.2746313166733478
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:24:01.632",
+                "end": "2025-01-01 00:29:01.632",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.005420054200542005,
+                "inner_slope_ms_per_min": -1.4266188739688033
+              },
+              {
+                "index": 25,
+                "start": "2025-01-01 00:25:01.632",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.005449591280653951,
+                "inner_slope_ms_per_min": -2.773732495830662
+              },
+              {
+                "index": 26,
+                "start": "2025-01-01 00:26:01.632",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 294,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.01020408163265306,
+                "inner_slope_ms_per_min": -2.3256078081012848
+              },
+              {
+                "index": 27,
+                "start": "2025-01-01 00:27:01.632",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 220,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.013636363636363636,
+                "inner_slope_ms_per_min": -0.9458245919246541
+              },
+              {
+                "index": 28,
+                "start": "2025-01-01 00:28:01.632",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 146,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -5.719276896229131
+              },
+              {
+                "index": 29,
+                "start": "2025-01-01 00:29:01.632",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 72,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -14.4554868740954
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00002"
+            ],
+            "figure_ids": [
+              "figure_00001"
+            ]
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:00:01.632",
+                "end": "2025-01-01 00:03:00",
+                "regional_rhythm_label": "窦性心律",
+                "rr_pattern": "稳定单一主带，RR≈780-820 ms，起始有 1-2 个孤立高 RR 点",
+                "label_reason": "干净紧密窦性主带，离群点极稀疏孤立，符合窦性心律标准",
+                "boundary_confidence": "中"
+              },
+              {
+                "start": "2025-01-01 00:03:00",
+                "end": "2025-01-01 00:05:30",
+                "regional_rhythm_label": "频发早搏样表现",
+                "rr_pattern": "主带周围密集上下喷射状离群点，RR 范围 450-1000 ms，成簇分布",
+                "label_reason": "离群点成簇出现，短-长 RR 交替明显，早搏负荷显著高于其余时段",
+                "boundary_confidence": "中"
+              },
+              {
+                "start": "2025-01-01 00:05:30",
+                "end": "2025-01-01 00:29:59.056",
+                "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+                "rr_pattern": "恢复稳定单一主带，RR≈780-820 ms，00:14 及 00:28 各见 2-4 个孤立离群点",
+                "label_reason": "窦性主带重新建立并持续稳定，仅偶见孤立散在早搏样离群点",
+                "boundary_confidence": "中"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态：全图可见一条非常稳定、连续、紧密的窦性主带，RR 值集中在 780-820 ms 区间，覆盖约 90% 以上时间。仅在三个局部出现离群点簇：(a) 起始 00:00-00:01 有 1-2 个高 RR 点（约 1000-1200 ms）；(b) 00:03-00:05 有一个明显的散点簇，RR 范围约 450-1000 ms，呈上下喷射状分布，持续约 1.5-2 分钟；(c) 00:14:15 附近有 3-4 个离散点（约 580-1000 ms）；(d) 00:28:00 附近有 2 个孤立散点。其余 00:05-00:28 长达约 23 分钟为极其干净的单一主带，几乎无离群点。2. 不规则机制：整体 IQR=12 ms，niqr=0.0148，事件密度极低（短 RR 9 个，长 RR 1 个， abrupt change 37 次），Lorenz SD1/SD2=1.15，提示轻度呼吸性窦性心律不齐的椭圆形态，非房颤样弥散。离群点呈孤立/短簇分布，符合早搏样结构。3. 边界评估：存在两个可辨识的宏观状态切换——00:03-00:05 的成簇离群点段 vs 前后长达数十分钟的干净窦性段。该早搏簇密度明显高于其余时段的孤立散点，构成持续的非房颤状态边界，应沿真实转换点切分。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律主导候选，伴散在早搏样离群点",
+          "candidate_findings": [
+            "00:03-00:05 成簇早搏样离群点",
+            "00:00 起始短暂 RR 偏长",
+            "00:14 及 00:28 孤立离群点"
+          ],
+          "primary_hypothesis": "全程窦性心律主导，中间夹杂一个约 1.5-2 分钟的成簇早搏段，其余为干净窦性段伴极少量散在早搏",
+          "hypothesis_confidence": 0.85,
+          "rhythm_description": "稳定窦性主带（RR≈800 ms，IQR=12 ms）占绝对主导；00:03-00:05 出现成簇短-长 RR 离群点，密度显著高于其余时段，形成频发早搏样表现；其余时段仅见零星孤立离群点，符合窦性心律主导伴散在早搏",
+          "hypothesis_version": 1,
+          "ate_context": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root/ate_context.json",
+          "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "稳定连续窦性主带",
+            "evidence_type": "rr_trend_visual",
+            "time_range": [
+              "2025-01-01 00:05:00",
+              "2025-01-01 00:28:00"
+            ],
+            "source_tool": "root RR trend",
+            "description": "RR 点紧密聚集在 780-820 ms 水平带，几乎无离群点，持续约 23 分钟",
+            "confidence": 0.95
+          },
+          {
+            "finding": "成簇早搏样离群点",
+            "evidence_type": "rr_trend_visual",
+            "time_range": [
+              "2025-01-01 00:03:00",
+              "2025-01-01 00:05:00"
+            ],
+            "source_tool": "root RR trend",
+            "description": "RR 点呈上下喷射状分布，范围 450-1000 ms，形成明显离群点簇，与前后干净主带形成对比",
+            "confidence": 0.85
+          },
+          {
+            "finding": "低事件密度支持窦性主导",
+            "evidence_type": "statistics",
+            "time_range": [
+              "2025-01-01 00:00:01.632",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "node_statistics",
+            "description": "IQR=12 ms，niqr=0.0148，短 RR 仅 9 个，长 RR 仅 1 个，整体节律高度规则",
+            "confidence": 0.9
+          },
+          {
+            "finding": "Lorenz 椭圆提示呼吸性窦性心律不齐",
+            "evidence_type": "lorenz_plot",
+            "time_range": [
+              "2025-01-01 00:00:01.632",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "node_statistics",
+            "description": "SD1/SD2=1.15，SD1=40.76 ms，SD2=35.45 ms，呈轻度椭圆，符合窦性心律伴呼吸变异，非房颤样弥散",
+            "confidence": 0.85
+          }
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.632",
+              "2025-01-01 00:29:59.056"
+            ],
+            "parameters": {},
+            "output_id": "figure_00001",
+            "timestamp": "2026-12-29T15:22:03",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 1,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [
+            "figure_00001",
+            "tool_output_00002",
+            "llm_raw_response_00005"
+          ],
+          "revision_history": []
+        },
+        "context_log": [],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    },
+    {
+      "node_id": "root_01",
+      "parent_id": "root",
+      "prev_sibling_id": null,
+      "children": [],
+      "depth": 1,
+      "start_time": "2025-01-01 00:00:01.632",
+      "end_time": "2025-01-01 00:03:00",
+      "start_ms": 0,
+      "end_ms": 178368,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "中",
+      "decision_reason": "Node duration 2.97 min is at or below min_node_minutes; stop ATE recursion and hand off to Leaf.",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.632",
+          "end_time": "2025-01-01 00:03:00",
+          "start_ms": 0,
+          "end_ms": 178368,
+          "duration_ms": 178368,
+          "depth": 1
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "rr_count": 229,
+              "rr_min_ms": 616,
+              "rr_max_ms": 1236,
+              "rr_mean_ms": 779.9,
+              "rr_median_ms": 792,
+              "q25_ms": 756,
+              "q75_ms": 808,
+              "iqr_ms": 52,
+              "niqr": 0.0657,
+              "rmssd_ms": 64.78,
+              "irregularity_index": 0.0818
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "hr_count": 229,
+              "hr_min_bpm": 48.54,
+              "hr_max_bpm": 97.4,
+              "hr_mean_bpm": 77.38,
+              "hr_median_bpm": 75.76,
+              "hr_q25_bpm": 74.26,
+              "hr_q75_bpm": 79.37
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 229,
+              "beat_count": 229,
+              "valid_beat_count": 229,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "duration_minutes": 2.97,
+              "rr_count": 229,
+              "short_rr_count": 0,
+              "long_rr_count": 1,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 5,
+              "short_rr_per_min": 0,
+              "long_rr_per_min": 0.3364,
+              "abrupt_change_per_min": 1.6819
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "rr_pair_count": 228,
+              "sd1_ms": 45.81,
+              "sd2_ms": 73.24,
+              "sd1_sd2_ratio": 0.6254
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.632",
+                "end": "2025-01-01 00:03:00",
+                "rr_count": 229,
+                "sufficient": true,
+                "center_ms": 792.0,
+                "width_ms": 52.0,
+                "outlier_ratio": 0.10043668122270742,
+                "inner_slope_ms_per_min": 17.339447211847475
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.632",
+                "end": "2025-01-01 00:03:00",
+                "rr_count": 148,
+                "sufficient": true,
+                "center_ms": 800.0,
+                "width_ms": 21.0,
+                "outlier_ratio": 0.14864864864864866,
+                "inner_slope_ms_per_min": -13.063232624472063
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.632",
+                "end": "2025-01-01 00:03:00",
+                "rr_count": 73,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 60.0,
+                "outlier_ratio": 0.0821917808219178,
+                "inner_slope_ms_per_min": -86.54097537577012
+              }
+            ],
+            "raw_tool_output_ids": [],
+            "figure_ids": []
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律",
+          "candidate_findings": [],
+          "primary_hypothesis": "",
+          "hypothesis_confidence": null,
+          "rhythm_description": "短时间节点不继续 ATE 递归，等待 Leaf 阶段逐搏验证。",
+          "hypothesis_version": 1,
+          "regional_rhythm_label": "窦性心律"
+        },
+        "supporting_evidence": [],
+        "artifact_refs": [],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 0,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [],
+          "revision_history": []
+        },
+        "context_log": [
+          {
+            "type": "parent_split",
+            "parent_id": "root",
+            "context_policy": "Parent split context is a provisional visual hypothesis only. Do not inherit the parent label; re-evaluate this interval from the current node RR figure.",
+            "parent_provisional_split_reason": "起始干净窦性段，主带紧密连续，仅极个别孤立离群点，与后续成簇早搏段形成持续状态差异",
+            "parent_provisional_regional_rhythm_label": "窦性心律",
+            "planned_siblings": {
+              "preceding": null,
+              "following": {
+                "start": "2025-01-01 00:03:00",
+                "end": "2025-01-01 00:05:30",
+                "regional_rhythm_label": "频发早搏样表现",
+                "split_reason": "成簇短-长 RR 离群点密集出现，早搏负荷显著升高，与前后干净窦性段形成清晰视觉切换"
+              }
+            }
+          }
+        ],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    },
+    {
+      "node_id": "root_02",
+      "parent_id": "root",
+      "prev_sibling_id": "root_01",
+      "children": [],
+      "depth": 1,
+      "start_time": "2025-01-01 00:03:00",
+      "end_time": "2025-01-01 00:05:30",
+      "start_ms": 178368,
+      "end_ms": 328368,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "中",
+      "decision_reason": "Node duration 2.50 min is at or below min_node_minutes; stop ATE recursion and hand off to Leaf.",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:03:00",
+          "end_time": "2025-01-01 00:05:30",
+          "start_ms": 178368,
+          "end_ms": 328368,
+          "duration_ms": 150000,
+          "depth": 1
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "rr_count": 188,
+              "rr_min_ms": 464,
+              "rr_max_ms": 1028,
+              "rr_mean_ms": 798.79,
+              "rr_median_ms": 804,
+              "q25_ms": 792,
+              "q75_ms": 808,
+              "iqr_ms": 16,
+              "niqr": 0.0199,
+              "rmssd_ms": 165.91,
+              "irregularity_index": 0.2064
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "hr_count": 188,
+              "hr_min_bpm": 58.37,
+              "hr_max_bpm": 129.31,
+              "hr_mean_bpm": 76.33,
+              "hr_median_bpm": 74.63,
+              "hr_q25_bpm": 74.26,
+              "hr_q75_bpm": 75.76
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 188,
+              "beat_count": 188,
+              "valid_beat_count": 188,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "duration_minutes": 2.5,
+              "rr_count": 188,
+              "short_rr_count": 7,
+              "long_rr_count": 0,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 25,
+              "short_rr_per_min": 2.8,
+              "long_rr_per_min": 0,
+              "abrupt_change_per_min": 10
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "rr_pair_count": 187,
+              "sd1_ms": 117.31,
+              "sd2_ms": 69.33,
+              "sd1_sd2_ratio": 1.6921
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:03:00",
+                "end": "2025-01-01 00:05:30",
+                "rr_count": 188,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.2553191489361702,
+                "inner_slope_ms_per_min": 9.99482565750674
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:04:00",
+                "end": "2025-01-01 00:05:30",
+                "rr_count": 112,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.03571428571428571,
+                "inner_slope_ms_per_min": 3.0218660164877456
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:05:00",
+                "end": "2025-01-01 00:05:30",
+                "rr_count": 37,
+                "sufficient": true,
+                "center_ms": 800.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 32.965016546375395
+              }
+            ],
+            "raw_tool_output_ids": [],
+            "figure_ids": []
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "频发早搏样表现",
+          "candidate_findings": [],
+          "primary_hypothesis": "",
+          "hypothesis_confidence": null,
+          "rhythm_description": "短时间节点不继续 ATE 递归，等待 Leaf 阶段逐搏验证。",
+          "hypothesis_version": 1,
+          "regional_rhythm_label": "频发早搏样表现"
+        },
+        "supporting_evidence": [],
+        "artifact_refs": [],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 0,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [],
+          "revision_history": []
+        },
+        "context_log": [
+          {
+            "type": "parent_split",
+            "parent_id": "root",
+            "context_policy": "Parent split context is a provisional visual hypothesis only. Do not inherit the parent label; re-evaluate this interval from the current node RR figure.",
+            "parent_provisional_split_reason": "成簇短-长 RR 离群点密集出现，早搏负荷显著升高，与前后干净窦性段形成清晰视觉切换",
+            "parent_provisional_regional_rhythm_label": "频发早搏样表现",
+            "planned_siblings": {
+              "preceding": {
+                "start": "2025-01-01 00:00:01.632",
+                "end": "2025-01-01 00:03:00",
+                "regional_rhythm_label": "窦性心律",
+                "split_reason": "起始干净窦性段，主带紧密连续，仅极个别孤立离群点，与后续成簇早搏段形成持续状态差异"
+              },
+              "following": {
+                "start": "2025-01-01 00:05:30",
+                "end": "2025-01-01 00:29:59.056",
+                "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+                "split_reason": "恢复稳定窦性主带并持续至结束，仅偶见孤立散在早搏样离群点，与中段频发早搏段状态不同"
+              }
+            }
+          }
+        ],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    },
+    {
+      "node_id": "root_03",
+      "parent_id": "root",
+      "prev_sibling_id": "root_02",
+      "children": [],
+      "depth": 1,
+      "start_time": "2025-01-01 00:05:30",
+      "end_time": "2025-01-01 00:29:59.056",
+      "start_ms": 328368,
+      "end_ms": 1797424,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "高",
+      "decision_reason": "父节点为当前child暂定为'窦性心律主导候选，伴散在早搏样离群点'。当前节点RR trend验证：全段由稳定窦性主带绝对主导，仅见两处极短 duration（约20秒簇+2个孤立点）的早搏样离群事件，占时<5%。无持续频发早搏段，无房颤样绝对不齐，无干净窦性段与早搏活跃段之间的持续状态切换。IQR=8ms、niqr=0.0099、事件密度极低，统计与视觉一致。24.5分钟节点虽非极短，但内部无持续宏观节律状态差异，偶发孤立离群点不改变区域级标签。因此确认为同质叶节点，无需切分。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:05:30",
+          "end_time": "2025-01-01 00:29:59.056",
+          "start_ms": 328368,
+          "end_ms": 1797424,
+          "duration_ms": 1469056,
+          "depth": 1
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "rr_count": 1811,
+              "rr_min_ms": 576,
+              "rr_max_ms": 1028,
+              "rr_mean_ms": 811.41,
+              "rr_median_ms": 812,
+              "q25_ms": 808,
+              "q75_ms": 816,
+              "iqr_ms": 8,
+              "niqr": 0.0099,
+              "rmssd_ms": 26.76,
+              "irregularity_index": 0.033
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "hr_count": 1811,
+              "hr_min_bpm": 58.37,
+              "hr_max_bpm": 104.17,
+              "hr_mean_bpm": 73.97,
+              "hr_median_bpm": 73.89,
+              "hr_q25_bpm": 73.53,
+              "hr_q75_bpm": 74.26
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 1811,
+              "beat_count": 1811,
+              "valid_beat_count": 1811,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "duration_minutes": 24.48,
+              "rr_count": 1811,
+              "short_rr_count": 2,
+              "long_rr_count": 0,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 7,
+              "short_rr_per_min": 0.0817,
+              "long_rr_per_min": 0,
+              "abrupt_change_per_min": 0.2859
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "rr_pair_count": 1810,
+              "sd1_ms": 18.92,
+              "sd2_ms": 11.03,
+              "sd1_sd2_ratio": 1.7149
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:05:30",
+                "end": "2025-01-01 00:10:30",
+                "rr_count": 373,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.9202518700199516
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:06:30",
+                "end": "2025-01-01 00:11:30",
+                "rr_count": 372,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 2.3809149055377503
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:07:30",
+                "end": "2025-01-01 00:12:30",
+                "rr_count": 372,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 2.8446396329440975
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:08:30",
+                "end": "2025-01-01 00:13:30",
+                "rr_count": 371,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0026954177897574125,
+                "inner_slope_ms_per_min": 0.9640347974512155
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:09:30",
+                "end": "2025-01-01 00:14:30",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.15405405405405406,
+                "inner_slope_ms_per_min": -0.7204167843303345
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:10:30",
+                "end": "2025-01-01 00:15:30",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02702702702702703,
+                "inner_slope_ms_per_min": -0.56616240197467
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:11:30",
+                "end": "2025-01-01 00:16:30",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02972972972972973,
+                "inner_slope_ms_per_min": 1.7357813485270353
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:12:30",
+                "end": "2025-01-01 00:17:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.024390243902439025,
+                "inner_slope_ms_per_min": 3.0458521190033334
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:13:30",
+                "end": "2025-01-01 00:18:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.03804347826086957,
+                "inner_slope_ms_per_min": 2.507694057691808
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:14:30",
+                "end": "2025-01-01 00:19:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.002717391304347826,
+                "inner_slope_ms_per_min": 0.37138444795677766
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:15:30",
+                "end": "2025-01-01 00:20:30",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0027247956403269754,
+                "inner_slope_ms_per_min": -0.915741824216863
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:16:30",
+                "end": "2025-01-01 00:21:30",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0027247956403269754,
+                "inner_slope_ms_per_min": -0.6131560127620744
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:17:30",
+                "end": "2025-01-01 00:22:30",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.22808894014652487
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:18:30",
+                "end": "2025-01-01 00:23:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.3496861501753044
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:19:30",
+                "end": "2025-01-01 00:24:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -1.0693693525703603
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:20:30",
+                "end": "2025-01-01 00:25:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.7372313355990175
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:21:30",
+                "end": "2025-01-01 00:26:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.40346774412071434
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:22:30",
+                "end": "2025-01-01 00:27:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.5349353987520059
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:23:30",
+                "end": "2025-01-01 00:28:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.005420054200542005,
+                "inner_slope_ms_per_min": -1.1538404621876925
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:24:30",
+                "end": "2025-01-01 00:29:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.005420054200542005,
+                "inner_slope_ms_per_min": -1.7967478454160928
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:25:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 333,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.006006006006006006,
+                "inner_slope_ms_per_min": -2.394651619213855
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:26:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 259,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.011583011583011582,
+                "inner_slope_ms_per_min": -1.6826799505836882
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:27:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 185,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.016216216216216217,
+                "inner_slope_ms_per_min": -2.174877054746875
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:28:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 111,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -10.322111313958185
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:29:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 37,
+                "sufficient": true,
+                "center_ms": 800.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.13845958240578132
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00011"
+            ],
+            "figure_ids": [
+              "figure_00010"
+            ]
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:05:30",
+            "end": "2025-01-01 00:29:59.056",
+            "artifact_id": "figure_00014",
+            "figure": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_000530_20250101_002959_rr_trend.png",
+            "image_path": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_000530_20250101_002959_rr_trend.png",
+            "rr_count": 1811
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:13:00",
+            "end": "2025-01-01 00:16:00",
+            "artifact_id": "figure_00015",
+            "figure": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_001300_20250101_001600_rr_trend.png",
+            "image_path": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_001300_20250101_001600_rr_trend.png",
+            "rr_count": 222
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:26:00",
+            "end": "2025-01-01 00:29:59.056",
+            "artifact_id": "figure_00016",
+            "figure": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_002600_20250101_002959_rr_trend.png",
+            "image_path": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_002600_20250101_002959_rr_trend.png",
+            "rr_count": 296
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:05:30",
+                "end": "2025-01-01 00:29:59.056",
+                "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+                "rr_pattern": "稳定连续的窦性主带（RR≈800ms，IQR=8ms）贯穿全程，占时>95%；偶见两处孤立/短簇早搏样离群点（约00:14:10-00:14:30短-长序列簇，约00:27:50孤立散点），呈提前搏动+代偿间歇模式；无房颤样弥散，无持续频发早搏段",
+                "label_reason": "稳定窦性主带绝对主导，离群点为稀疏附加事件，不构成持续状态切换，符合窦性心律主导伴散在早搏样离群点定义",
+                "boundary_confidence": "高"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态、时间占比及边界：全段24.5分钟（00:05:30-00:29:59）由一条稳定、连续、紧密的窦性主带主导，RR≈800ms，几乎贯穿全程。主带在00:13:00-00:16:00放大图中可见约00:14:10-00:14:30处出现一簇约4-5个离群点（短RR约580-650ms + 长RR约980-1020ms），呈短-长序列模式，持续约20秒；在00:26:00-00:29:59放大图中约00:27:50处见2个孤立散点（短RR约680ms + 长RR约920ms）。其余时间主带干净紧密，无明显离群点。离群事件总计占时不足1分钟，占全段<5%。2. 不规则机制与工具图证据：离群点呈典型的早搏样短-长耦联模式（提前搏动+代偿间歇），非房颤样连续弥散。Lorenz SD1/SD2=1.71，SD1>SD2提示存在一定心率变异性，但结合RR trend可见这是窦性心律的呼吸性变异而非绝对不齐。IQR仅8ms，niqr=0.0099，整体节律高度规则。short_rr_per_min=0.08，abrupt_change_per_min=0.29，均处于极低水平。3. 强弱边界及切分依据：00:14附近的一簇离群点虽呈短-长序列，但仅持续约20秒，属于偶发孤立事件簇，不构成持续数十分钟以上的频发早搏段；00:28附近仅2个孤立散点。全段无房颤样绝对不齐，无持续频发早搏段，无干净窦性段与早搏活跃段之间的持续状态切换。因此无需切分，整体为同质状态。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律主导候选，伴散在早搏样离群点",
+          "candidate_findings": [
+            "偶发早搏样离群点簇（约00:14:10-00:14:30，短-长序列模式，约4-5个搏动）",
+            "孤立早搏样散点（约00:27:50，2个搏动）"
+          ],
+          "primary_hypothesis": "稳定窦性心律为背景，偶见散在早搏样离群点，不构成频发早搏",
+          "hypothesis_confidence": 0.92,
+          "rhythm_description": "全程由稳定连续的窦性主带（RR≈800ms，IQR=8ms）绝对主导，占时>95%。约00:14:10-00:14:30出现一簇约20秒的短-长序列离群点（短RR 580-650ms，长RR 980-1020ms），符合偶发早搏样事件；约00:27:50见2个孤立散点。无房颤样连续弥散，无持续频发早搏段，无节律状态转换。整体为窦性心律主导伴散在早搏样离群点。",
+          "hypothesis_version": 1,
+          "ate_context": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/ate_context.json",
+          "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "稳定窦性主带占绝对主导",
+            "evidence_type": "RR趋势图观察",
+            "time_range": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "全段RR趋势显示连续紧密的单一主带，RR≈800ms，基线平稳，无漂移",
+            "confidence": 0.95
+          },
+          {
+            "finding": "偶发早搏样离群点簇",
+            "evidence_type": "RR趋势图局部放大",
+            "time_range": [
+              "2025-01-01 00:13:00",
+              "2025-01-01 00:16:00"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "约00:14:10-00:14:30出现一簇4-5个短-长序列离群点，短RR约580-650ms，长RR约980-1020ms，持续约20秒，呈典型早搏样耦联模式",
+            "confidence": 0.88
+          },
+          {
+            "finding": "孤立早搏样散点",
+            "evidence_type": "RR趋势图局部放大",
+            "time_range": [
+              "2025-01-01 00:26:00",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "约00:27:50处见2个孤立散点（短RR约680ms+长RR约920ms），周围主带恢复稳定",
+            "confidence": 0.85
+          },
+          {
+            "finding": "高度规则的RR分布",
+            "evidence_type": "统计分析",
+            "time_range": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "node_statistics",
+            "description": "IQR=8ms，niqr=0.0099，rmssd=26.76ms，irregularity_index=0.033，提示整体节律高度规则，变异性主要来自窦性呼吸性波动",
+            "confidence": 0.93
+          },
+          {
+            "finding": "极低事件密度",
+            "evidence_type": "事件密度统计",
+            "time_range": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "node_statistics",
+            "description": "short_rr_per_min=0.08，abrupt_change_per_min=0.29，long_rr=0，事件密度极低，不支持频发早搏或房颤样绝对不齐",
+            "confidence": 0.92
+          }
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "parameters": {},
+            "output_id": "figure_00010",
+            "timestamp": "2026-12-29T15:23:00",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "parameters": {},
+            "output_id": "figure_00014",
+            "timestamp": "2026-12-29T15:23:06",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:13:00",
+              "2025-01-01 00:16:00"
+            ],
+            "parameters": {},
+            "output_id": "figure_00015",
+            "timestamp": "2026-12-29T15:23:12",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:26:00",
+              "2025-01-01 00:29:59.056"
+            ],
+            "parameters": {},
+            "output_id": "figure_00016",
+            "timestamp": "2026-12-29T15:23:12",
+            "reason_for_call": "LLM requested interval figure"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 1,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [
+            "figure_00010",
+            "tool_output_00011",
+            "llm_raw_response_00017"
+          ],
+          "revision_history": []
+        },
+        "context_log": [
+          {
+            "type": "parent_split",
+            "parent_id": "root",
+            "context_policy": "Parent split context is a provisional visual hypothesis only. Do not inherit the parent label; re-evaluate this interval from the current node RR figure.",
+            "parent_provisional_split_reason": "恢复稳定窦性主带并持续至结束，仅偶见孤立散在早搏样离群点，与中段频发早搏段状态不同",
+            "parent_provisional_regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+            "planned_siblings": {
+              "preceding": {
+                "start": "2025-01-01 00:03:00",
+                "end": "2025-01-01 00:05:30",
+                "regional_rhythm_label": "频发早搏样表现",
+                "split_reason": "成簇短-长 RR 离群点密集出现，早搏负荷显著升高，与前后干净窦性段形成清晰视觉切换"
+              },
+              "following": null
+            }
+          }
+        ],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    }
+  ],
+  "leaf_nodes": [
+    {
+      "node_id": "root_01",
+      "parent_id": "root",
+      "prev_sibling_id": null,
+      "children": [],
+      "depth": 1,
+      "start_time": "2025-01-01 00:00:01.632",
+      "end_time": "2025-01-01 00:03:00",
+      "start_ms": 0,
+      "end_ms": 178368,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "中",
+      "decision_reason": "Node duration 2.97 min is at or below min_node_minutes; stop ATE recursion and hand off to Leaf.",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.632",
+          "end_time": "2025-01-01 00:03:00",
+          "start_ms": 0,
+          "end_ms": 178368,
+          "duration_ms": 178368,
+          "depth": 1
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "rr_count": 229,
+              "rr_min_ms": 616,
+              "rr_max_ms": 1236,
+              "rr_mean_ms": 779.9,
+              "rr_median_ms": 792,
+              "q25_ms": 756,
+              "q75_ms": 808,
+              "iqr_ms": 52,
+              "niqr": 0.0657,
+              "rmssd_ms": 64.78,
+              "irregularity_index": 0.0818
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "hr_count": 229,
+              "hr_min_bpm": 48.54,
+              "hr_max_bpm": 97.4,
+              "hr_mean_bpm": 77.38,
+              "hr_median_bpm": 75.76,
+              "hr_q25_bpm": 74.26,
+              "hr_q75_bpm": 79.37
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 229,
+              "beat_count": 229,
+              "valid_beat_count": 229,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "duration_minutes": 2.97,
+              "rr_count": 229,
+              "short_rr_count": 0,
+              "long_rr_count": 1,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 5,
+              "short_rr_per_min": 0,
+              "long_rr_per_min": 0.3364,
+              "abrupt_change_per_min": 1.6819
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.632",
+              "end": "2025-01-01 00:03:00",
+              "rr_pair_count": 228,
+              "sd1_ms": 45.81,
+              "sd2_ms": 73.24,
+              "sd1_sd2_ratio": 0.6254
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.632",
+                "end": "2025-01-01 00:03:00",
+                "rr_count": 229,
+                "sufficient": true,
+                "center_ms": 792.0,
+                "width_ms": 52.0,
+                "outlier_ratio": 0.10043668122270742,
+                "inner_slope_ms_per_min": 17.339447211847475
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.632",
+                "end": "2025-01-01 00:03:00",
+                "rr_count": 148,
+                "sufficient": true,
+                "center_ms": 800.0,
+                "width_ms": 21.0,
+                "outlier_ratio": 0.14864864864864866,
+                "inner_slope_ms_per_min": -13.063232624472063
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.632",
+                "end": "2025-01-01 00:03:00",
+                "rr_count": 73,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 60.0,
+                "outlier_ratio": 0.0821917808219178,
+                "inner_slope_ms_per_min": -86.54097537577012
+              }
+            ],
+            "raw_tool_output_ids": [],
+            "figure_ids": []
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律",
+          "candidate_findings": [],
+          "primary_hypothesis": "",
+          "hypothesis_confidence": null,
+          "rhythm_description": "短时间节点不继续 ATE 递归，等待 Leaf 阶段逐搏验证。",
+          "hypothesis_version": 1,
+          "regional_rhythm_label": "窦性心律"
+        },
+        "supporting_evidence": [],
+        "artifact_refs": [],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 0,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [],
+          "revision_history": []
+        },
+        "context_log": [
+          {
+            "type": "parent_split",
+            "parent_id": "root",
+            "context_policy": "Parent split context is a provisional visual hypothesis only. Do not inherit the parent label; re-evaluate this interval from the current node RR figure.",
+            "parent_provisional_split_reason": "起始干净窦性段，主带紧密连续，仅极个别孤立离群点，与后续成簇早搏段形成持续状态差异",
+            "parent_provisional_regional_rhythm_label": "窦性心律",
+            "planned_siblings": {
+              "preceding": null,
+              "following": {
+                "start": "2025-01-01 00:03:00",
+                "end": "2025-01-01 00:05:30",
+                "regional_rhythm_label": "频发早搏样表现",
+                "split_reason": "成簇短-长 RR 离群点密集出现，早搏负荷显著升高，与前后干净窦性段形成清晰视觉切换"
+              }
+            }
+          }
+        ],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    },
+    {
+      "node_id": "root_02",
+      "parent_id": "root",
+      "prev_sibling_id": "root_01",
+      "children": [],
+      "depth": 1,
+      "start_time": "2025-01-01 00:03:00",
+      "end_time": "2025-01-01 00:05:30",
+      "start_ms": 178368,
+      "end_ms": 328368,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "中",
+      "decision_reason": "Node duration 2.50 min is at or below min_node_minutes; stop ATE recursion and hand off to Leaf.",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:03:00",
+          "end_time": "2025-01-01 00:05:30",
+          "start_ms": 178368,
+          "end_ms": 328368,
+          "duration_ms": 150000,
+          "depth": 1
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "rr_count": 188,
+              "rr_min_ms": 464,
+              "rr_max_ms": 1028,
+              "rr_mean_ms": 798.79,
+              "rr_median_ms": 804,
+              "q25_ms": 792,
+              "q75_ms": 808,
+              "iqr_ms": 16,
+              "niqr": 0.0199,
+              "rmssd_ms": 165.91,
+              "irregularity_index": 0.2064
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "hr_count": 188,
+              "hr_min_bpm": 58.37,
+              "hr_max_bpm": 129.31,
+              "hr_mean_bpm": 76.33,
+              "hr_median_bpm": 74.63,
+              "hr_q25_bpm": 74.26,
+              "hr_q75_bpm": 75.76
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 188,
+              "beat_count": 188,
+              "valid_beat_count": 188,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "duration_minutes": 2.5,
+              "rr_count": 188,
+              "short_rr_count": 7,
+              "long_rr_count": 0,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 25,
+              "short_rr_per_min": 2.8,
+              "long_rr_per_min": 0,
+              "abrupt_change_per_min": 10
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:03:00",
+              "end": "2025-01-01 00:05:30",
+              "rr_pair_count": 187,
+              "sd1_ms": 117.31,
+              "sd2_ms": 69.33,
+              "sd1_sd2_ratio": 1.6921
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:03:00",
+                "end": "2025-01-01 00:05:30",
+                "rr_count": 188,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 16.0,
+                "outlier_ratio": 0.2553191489361702,
+                "inner_slope_ms_per_min": 9.99482565750674
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:04:00",
+                "end": "2025-01-01 00:05:30",
+                "rr_count": 112,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.03571428571428571,
+                "inner_slope_ms_per_min": 3.0218660164877456
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:05:00",
+                "end": "2025-01-01 00:05:30",
+                "rr_count": 37,
+                "sufficient": true,
+                "center_ms": 800.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 32.965016546375395
+              }
+            ],
+            "raw_tool_output_ids": [],
+            "figure_ids": []
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "频发早搏样表现",
+          "candidate_findings": [],
+          "primary_hypothesis": "",
+          "hypothesis_confidence": null,
+          "rhythm_description": "短时间节点不继续 ATE 递归，等待 Leaf 阶段逐搏验证。",
+          "hypothesis_version": 1,
+          "regional_rhythm_label": "频发早搏样表现"
+        },
+        "supporting_evidence": [],
+        "artifact_refs": [],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 0,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [],
+          "revision_history": []
+        },
+        "context_log": [
+          {
+            "type": "parent_split",
+            "parent_id": "root",
+            "context_policy": "Parent split context is a provisional visual hypothesis only. Do not inherit the parent label; re-evaluate this interval from the current node RR figure.",
+            "parent_provisional_split_reason": "成簇短-长 RR 离群点密集出现，早搏负荷显著升高，与前后干净窦性段形成清晰视觉切换",
+            "parent_provisional_regional_rhythm_label": "频发早搏样表现",
+            "planned_siblings": {
+              "preceding": {
+                "start": "2025-01-01 00:00:01.632",
+                "end": "2025-01-01 00:03:00",
+                "regional_rhythm_label": "窦性心律",
+                "split_reason": "起始干净窦性段，主带紧密连续，仅极个别孤立离群点，与后续成簇早搏段形成持续状态差异"
+              },
+              "following": {
+                "start": "2025-01-01 00:05:30",
+                "end": "2025-01-01 00:29:59.056",
+                "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+                "split_reason": "恢复稳定窦性主带并持续至结束，仅偶见孤立散在早搏样离群点，与中段频发早搏段状态不同"
+              }
+            }
+          }
+        ],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    },
+    {
+      "node_id": "root_03",
+      "parent_id": "root",
+      "prev_sibling_id": "root_02",
+      "children": [],
+      "depth": 1,
+      "start_time": "2025-01-01 00:05:30",
+      "end_time": "2025-01-01 00:29:59.056",
+      "start_ms": 328368,
+      "end_ms": 1797424,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "高",
+      "decision_reason": "父节点为当前child暂定为'窦性心律主导候选，伴散在早搏样离群点'。当前节点RR trend验证：全段由稳定窦性主带绝对主导，仅见两处极短 duration（约20秒簇+2个孤立点）的早搏样离群事件，占时<5%。无持续频发早搏段，无房颤样绝对不齐，无干净窦性段与早搏活跃段之间的持续状态切换。IQR=8ms、niqr=0.0099、事件密度极低，统计与视觉一致。24.5分钟节点虽非极短，但内部无持续宏观节律状态差异，偶发孤立离群点不改变区域级标签。因此确认为同质叶节点，无需切分。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:05:30",
+          "end_time": "2025-01-01 00:29:59.056",
+          "start_ms": 328368,
+          "end_ms": 1797424,
+          "duration_ms": 1469056,
+          "depth": 1
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "rr_count": 1811,
+              "rr_min_ms": 576,
+              "rr_max_ms": 1028,
+              "rr_mean_ms": 811.41,
+              "rr_median_ms": 812,
+              "q25_ms": 808,
+              "q75_ms": 816,
+              "iqr_ms": 8,
+              "niqr": 0.0099,
+              "rmssd_ms": 26.76,
+              "irregularity_index": 0.033
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "hr_count": 1811,
+              "hr_min_bpm": 58.37,
+              "hr_max_bpm": 104.17,
+              "hr_mean_bpm": 73.97,
+              "hr_median_bpm": 73.89,
+              "hr_q25_bpm": 73.53,
+              "hr_q75_bpm": 74.26
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 1811,
+              "beat_count": 1811,
+              "valid_beat_count": 1811,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "duration_minutes": 24.48,
+              "rr_count": 1811,
+              "short_rr_count": 2,
+              "long_rr_count": 0,
+              "very_long_rr_count": 0,
+              "abrupt_rr_change_count": 7,
+              "short_rr_per_min": 0.0817,
+              "long_rr_per_min": 0,
+              "abrupt_change_per_min": 0.2859
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:05:30",
+              "end": "2025-01-01 00:29:59.056",
+              "rr_pair_count": 1810,
+              "sd1_ms": 18.92,
+              "sd2_ms": 11.03,
+              "sd1_sd2_ratio": 1.7149
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:05:30",
+                "end": "2025-01-01 00:10:30",
+                "rr_count": 373,
+                "sufficient": true,
+                "center_ms": 804.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.9202518700199516
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:06:30",
+                "end": "2025-01-01 00:11:30",
+                "rr_count": 372,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 2.3809149055377503
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:07:30",
+                "end": "2025-01-01 00:12:30",
+                "rr_count": 372,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 2.8446396329440975
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:08:30",
+                "end": "2025-01-01 00:13:30",
+                "rr_count": 371,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0026954177897574125,
+                "inner_slope_ms_per_min": 0.9640347974512155
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:09:30",
+                "end": "2025-01-01 00:14:30",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.15405405405405406,
+                "inner_slope_ms_per_min": -0.7204167843303345
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:10:30",
+                "end": "2025-01-01 00:15:30",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02702702702702703,
+                "inner_slope_ms_per_min": -0.56616240197467
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:11:30",
+                "end": "2025-01-01 00:16:30",
+                "rr_count": 370,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.02972972972972973,
+                "inner_slope_ms_per_min": 1.7357813485270353
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:12:30",
+                "end": "2025-01-01 00:17:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.024390243902439025,
+                "inner_slope_ms_per_min": 3.0458521190033334
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:13:30",
+                "end": "2025-01-01 00:18:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.03804347826086957,
+                "inner_slope_ms_per_min": 2.507694057691808
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:14:30",
+                "end": "2025-01-01 00:19:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.002717391304347826,
+                "inner_slope_ms_per_min": 0.37138444795677766
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:15:30",
+                "end": "2025-01-01 00:20:30",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0027247956403269754,
+                "inner_slope_ms_per_min": -0.915741824216863
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:16:30",
+                "end": "2025-01-01 00:21:30",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0027247956403269754,
+                "inner_slope_ms_per_min": -0.6131560127620744
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:17:30",
+                "end": "2025-01-01 00:22:30",
+                "rr_count": 367,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.22808894014652487
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:18:30",
+                "end": "2025-01-01 00:23:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 0.3496861501753044
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:19:30",
+                "end": "2025-01-01 00:24:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -1.0693693525703603
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:20:30",
+                "end": "2025-01-01 00:25:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.7372313355990175
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:21:30",
+                "end": "2025-01-01 00:26:30",
+                "rr_count": 368,
+                "sufficient": true,
+                "center_ms": 816.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.40346774412071434
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:22:30",
+                "end": "2025-01-01 00:27:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.5349353987520059
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:23:30",
+                "end": "2025-01-01 00:28:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.005420054200542005,
+                "inner_slope_ms_per_min": -1.1538404621876925
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:24:30",
+                "end": "2025-01-01 00:29:30",
+                "rr_count": 369,
+                "sufficient": true,
+                "center_ms": 812.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.005420054200542005,
+                "inner_slope_ms_per_min": -1.7967478454160928
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:25:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 333,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 12.0,
+                "outlier_ratio": 0.006006006006006006,
+                "inner_slope_ms_per_min": -2.394651619213855
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:26:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 259,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.011583011583011582,
+                "inner_slope_ms_per_min": -1.6826799505836882
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:27:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 185,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.016216216216216217,
+                "inner_slope_ms_per_min": -2.174877054746875
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:28:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 111,
+                "sufficient": true,
+                "center_ms": 808.0,
+                "width_ms": 8.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -10.322111313958185
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:29:30",
+                "end": "2025-01-01 00:29:59.056",
+                "rr_count": 37,
+                "sufficient": true,
+                "center_ms": 800.0,
+                "width_ms": 4.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.13845958240578132
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00011"
+            ],
+            "figure_ids": [
+              "figure_00010"
+            ]
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:05:30",
+            "end": "2025-01-01 00:29:59.056",
+            "artifact_id": "figure_00014",
+            "figure": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_000530_20250101_002959_rr_trend.png",
+            "image_path": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_000530_20250101_002959_rr_trend.png",
+            "rr_count": 1811
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:13:00",
+            "end": "2025-01-01 00:16:00",
+            "artifact_id": "figure_00015",
+            "figure": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_001300_20250101_001600_rr_trend.png",
+            "image_path": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_001300_20250101_001600_rr_trend.png",
+            "rr_count": 222
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:26:00",
+            "end": "2025-01-01 00:29:59.056",
+            "artifact_id": "figure_00016",
+            "figure": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_002600_20250101_002959_rr_trend.png",
+            "image_path": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/figures/get_rr_trend_20250101_002600_20250101_002959_rr_trend.png",
+            "rr_count": 296
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:05:30",
+                "end": "2025-01-01 00:29:59.056",
+                "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+                "rr_pattern": "稳定连续的窦性主带（RR≈800ms，IQR=8ms）贯穿全程，占时>95%；偶见两处孤立/短簇早搏样离群点（约00:14:10-00:14:30短-长序列簇，约00:27:50孤立散点），呈提前搏动+代偿间歇模式；无房颤样弥散，无持续频发早搏段",
+                "label_reason": "稳定窦性主带绝对主导，离群点为稀疏附加事件，不构成持续状态切换，符合窦性心律主导伴散在早搏样离群点定义",
+                "boundary_confidence": "高"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态、时间占比及边界：全段24.5分钟（00:05:30-00:29:59）由一条稳定、连续、紧密的窦性主带主导，RR≈800ms，几乎贯穿全程。主带在00:13:00-00:16:00放大图中可见约00:14:10-00:14:30处出现一簇约4-5个离群点（短RR约580-650ms + 长RR约980-1020ms），呈短-长序列模式，持续约20秒；在00:26:00-00:29:59放大图中约00:27:50处见2个孤立散点（短RR约680ms + 长RR约920ms）。其余时间主带干净紧密，无明显离群点。离群事件总计占时不足1分钟，占全段<5%。2. 不规则机制与工具图证据：离群点呈典型的早搏样短-长耦联模式（提前搏动+代偿间歇），非房颤样连续弥散。Lorenz SD1/SD2=1.71，SD1>SD2提示存在一定心率变异性，但结合RR trend可见这是窦性心律的呼吸性变异而非绝对不齐。IQR仅8ms，niqr=0.0099，整体节律高度规则。short_rr_per_min=0.08，abrupt_change_per_min=0.29，均处于极低水平。3. 强弱边界及切分依据：00:14附近的一簇离群点虽呈短-长序列，但仅持续约20秒，属于偶发孤立事件簇，不构成持续数十分钟以上的频发早搏段；00:28附近仅2个孤立散点。全段无房颤样绝对不齐，无持续频发早搏段，无干净窦性段与早搏活跃段之间的持续状态切换。因此无需切分，整体为同质状态。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "窦性心律主导候选，伴散在早搏样离群点",
+          "candidate_findings": [
+            "偶发早搏样离群点簇（约00:14:10-00:14:30，短-长序列模式，约4-5个搏动）",
+            "孤立早搏样散点（约00:27:50，2个搏动）"
+          ],
+          "primary_hypothesis": "稳定窦性心律为背景，偶见散在早搏样离群点，不构成频发早搏",
+          "hypothesis_confidence": 0.92,
+          "rhythm_description": "全程由稳定连续的窦性主带（RR≈800ms，IQR=8ms）绝对主导，占时>95%。约00:14:10-00:14:30出现一簇约20秒的短-长序列离群点（短RR 580-650ms，长RR 980-1020ms），符合偶发早搏样事件；约00:27:50见2个孤立散点。无房颤样连续弥散，无持续频发早搏段，无节律状态转换。整体为窦性心律主导伴散在早搏样离群点。",
+          "hypothesis_version": 1,
+          "ate_context": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository/nodes/root_03/ate_context.json",
+          "regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "稳定窦性主带占绝对主导",
+            "evidence_type": "RR趋势图观察",
+            "time_range": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "全段RR趋势显示连续紧密的单一主带，RR≈800ms，基线平稳，无漂移",
+            "confidence": 0.95
+          },
+          {
+            "finding": "偶发早搏样离群点簇",
+            "evidence_type": "RR趋势图局部放大",
+            "time_range": [
+              "2025-01-01 00:13:00",
+              "2025-01-01 00:16:00"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "约00:14:10-00:14:30出现一簇4-5个短-长序列离群点，短RR约580-650ms，长RR约980-1020ms，持续约20秒，呈典型早搏样耦联模式",
+            "confidence": 0.88
+          },
+          {
+            "finding": "孤立早搏样散点",
+            "evidence_type": "RR趋势图局部放大",
+            "time_range": [
+              "2025-01-01 00:26:00",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "约00:27:50处见2个孤立散点（短RR约680ms+长RR约920ms），周围主带恢复稳定",
+            "confidence": 0.85
+          },
+          {
+            "finding": "高度规则的RR分布",
+            "evidence_type": "统计分析",
+            "time_range": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "node_statistics",
+            "description": "IQR=8ms，niqr=0.0099，rmssd=26.76ms，irregularity_index=0.033，提示整体节律高度规则，变异性主要来自窦性呼吸性波动",
+            "confidence": 0.93
+          },
+          {
+            "finding": "极低事件密度",
+            "evidence_type": "事件密度统计",
+            "time_range": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "source_tool": "node_statistics",
+            "description": "short_rr_per_min=0.08，abrupt_change_per_min=0.29，long_rr=0，事件密度极低，不支持频发早搏或房颤样绝对不齐",
+            "confidence": 0.92
+          }
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "parameters": {},
+            "output_id": "figure_00010",
+            "timestamp": "2026-12-29T15:23:00",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:05:30",
+              "2025-01-01 00:29:59.056"
+            ],
+            "parameters": {},
+            "output_id": "figure_00014",
+            "timestamp": "2026-12-29T15:23:06",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:13:00",
+              "2025-01-01 00:16:00"
+            ],
+            "parameters": {},
+            "output_id": "figure_00015",
+            "timestamp": "2026-12-29T15:23:12",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:26:00",
+              "2025-01-01 00:29:59.056"
+            ],
+            "parameters": {},
+            "output_id": "figure_00016",
+            "timestamp": "2026-12-29T15:23:12",
+            "reason_for_call": "LLM requested interval figure"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 1,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [
+            "figure_00010",
+            "tool_output_00011",
+            "llm_raw_response_00017"
+          ],
+          "revision_history": []
+        },
+        "context_log": [
+          {
+            "type": "parent_split",
+            "parent_id": "root",
+            "context_policy": "Parent split context is a provisional visual hypothesis only. Do not inherit the parent label; re-evaluate this interval from the current node RR figure.",
+            "parent_provisional_split_reason": "恢复稳定窦性主带并持续至结束，仅偶见孤立散在早搏样离群点，与中段频发早搏段状态不同",
+            "parent_provisional_regional_rhythm_label": "窦性心律主导候选，伴散在早搏样离群点",
+            "planned_siblings": {
+              "preceding": {
+                "start": "2025-01-01 00:03:00",
+                "end": "2025-01-01 00:05:30",
+                "regional_rhythm_label": "频发早搏样表现",
+                "split_reason": "成簇短-长 RR 离群点密集出现，早搏负荷显著升高，与前后干净窦性段形成清晰视觉切换"
+              },
+              "following": null
+            }
+          }
+        ],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    }
+  ],
+  "uncertain_nodes": [],
+  "segmented_figure": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/het_rr_trend.png",
+  "outputs": {
+    "het_tree": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/het_tree.json",
+    "het_leaves": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/het_leaves.json",
+    "het_uncertain_nodes": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/het_uncertain_nodes.json",
+    "data_repository_index": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/data_repository_index.json",
+    "report": "V56/data_staging/runs/icentia11k/p00009_s00/exploration/report.md"
+  },
+  "analysis_limitations": []
+}

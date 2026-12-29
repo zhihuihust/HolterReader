@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "holter-reader"
+version = "1.0.0"
+description = "Agentic long-horizon evidence reasoning for automated Holter ECG analysis"
+requires-python = ">=3.10"
+readme = "README.md"
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "neurokit2>=0.2",
+    "openai>=1.0",
+    "Pillow>=9.2",
+    "Jinja2>=3.1",
+    "reportlab>=4.0",
+    "wfdb>=4.1",
+]
+
+[project.urls]
+Repository = "https://github.com/hustselab511/HolterReader"
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+holter-reader = "run_holter_reader:main"
+holter-preprocess = "holter_reader.preprocessing.cli:main"
+holter-ate = "holter_reader.exploration.cli:main"
+holter-leaf-resolution = "holter_reader.leaf_resolution.batch:main"
+holter-aggregation = "holter_reader.aggregation.aggregator:main"
+holter-report = "holter_reader.reporting.pipeline:main"
+
+[tool.setuptools]
+py-modules = ["run_holter_reader", "run_preprocess", "run_ate", "run_leaf_resolution", "run_aggregation", "run_report"]
+
+[tool.setuptools.packages.find]
+include = ["holter_reader*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

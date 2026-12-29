@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 1684,
+  "prediction_count": 1957,
+  "matched_count": 1682,
+  "unmatched_truth_count": 2,
+  "unmatched_prediction_count": 275,
+  "abstained_u": 0,
+  "u_count": 0,
+  "tolerance_ms": 80.0,
+  "supported_matched": 1664,
+  "accuracy": 0.9933894230769231,
+  "per_class": {
+    "N": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "S": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    },
+    "V": {
+      "support": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Af": {
+      "support": 1659,
+      "precision": 0.996984318455971,
+      "recall": 0.9963833634719711,
+      "f1": 0.9966837503768465
+    }
+  },
+  "case_id": "p00119_s00",
+  "dataset": "icentia11k",
+  "clinical_profile": "Sustained AF/AFL",
+  "het_stats": {
+    "nodes": 1,
+    "leaves": 1,
+    "max_depth": 0
+  }
+}

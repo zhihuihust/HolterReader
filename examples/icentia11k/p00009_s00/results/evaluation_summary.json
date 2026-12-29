@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 2227,
+  "prediction_count": 2228,
+  "matched_count": 2226,
+  "unmatched_truth_count": 1,
+  "unmatched_prediction_count": 2,
+  "abstained_u": 4,
+  "u_count": 4,
+  "tolerance_ms": 80.0,
+  "supported_matched": 2217,
+  "accuracy": 0.9963915200721696,
+  "per_class": {
+    "N": {
+      "support": 2186,
+      "precision": 0.9981735159817352,
+      "recall": 1.0,
+      "f1": 0.9990859232175503
+    },
+    "S": {
+      "support": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "V": {
+      "support": 29,
+      "precision": 1.0,
+      "recall": 0.7931034482758621,
+      "f1": 0.8846153846153846
+    },
+    "Af": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "case_id": "p00009_s00",
+  "dataset": "icentia11k",
+  "clinical_profile": "Sinus + Frequent PVCs (3 leaves)",
+  "het_stats": {
+    "nodes": 4,
+    "leaves": 3,
+    "max_depth": 1
+  }
+}

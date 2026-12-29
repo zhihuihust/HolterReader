@@ -1,0 +1,256 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>动态心电图报告</title>
+<style>
+body { margin: 0; background: #eee; font-family: "Arial Unicode MS", "PingFang SC", sans-serif; color: #111; }
+.page { width: 210mm; min-height: 297mm; margin: 12px auto; background: white; padding: 14mm; box-sizing: border-box; page-break-after: always; }
+.title { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+.center-title { text-align: center; font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.box { border: 2px solid #777; padding: 8px 14px; margin-bottom: 8px; }
+.label { margin-right: 0.7em; }
+.patient-grid .label { display: inline-block; min-width: 9em; }
+.patient-grid { display: grid; grid-template-columns: 1fr 1fr; font-size: 13px; line-height: 1.65; }
+.stat-title { text-align: center; font-size: 18px; font-weight: 700; margin: 8px 0 4px; }
+.stat-box { border: 2px solid #777; font-size: 13px; line-height: 1.65; }
+.stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 8px 14px; }
+.stat-two { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #999; padding: 8px 14px; gap: 28px; }
+.stat-one { border-top: 1px solid #999; padding: 8px 14px; }
+.conclusion-box { min-height: 76mm; }
+.sign-row { display: flex; justify-content: center; gap: 70px; margin-top: 20mm; }
+.line { display: inline-block; border-bottom: 1px solid #111; width: 160px; }
+.meta { font-size: 13px; line-height: 1.7; border-bottom: 1px solid #111; padding-bottom: 8px; }
+.summary-line { margin: 14px 0; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #111; border-right: 0; border-bottom: 0; margin: 10px 0 18px; }
+.cell { min-height: 44px; border-right: 1px solid #111; border-bottom: 1px solid #111; padding: 6px; font-size: 12px; }
+.cell b { display: block; font-size: 12px; }
+.section { font-weight: 700; font-size: 18px; margin: 16px 0 8px; }
+.diagnosis { white-space: pre-wrap; font-size: 14px; line-height: 1.75; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { border: 1px solid #111; padding: 5px 6px; text-align: left; }
+.strip { margin: 12px 0 24px; }
+.strip img { width: 100%; border: 1px solid #111; display: block; }
+.strip-title { font-size: 13px; margin-bottom: 6px; }
+.footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #111; display: flex; justify-content: space-between; font-size: 12px; }
+@media print { body { background: white; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+<section class="page">
+  
+  <div class="center-title">病人信息</div>
+  <div class="box patient-grid">
+    <div>
+      <span class="label">姓名</span>Case_01<br>
+      <span class="label">性别</span>男<br>
+      <span class="label">年龄</span>未提供<br>
+      <span class="label">病人编号</span>CASE-01
+    </div>
+    <div>
+      <span class="label">病床号</span>未提供<br>
+      <span class="label">分析通道</span>未提供<br>
+      <span class="label">记录时间</span>2025-01-02 11:44:05<br>
+      <span class="label">导入时间</span>未提供
+    </div>
+  </div>
+  <div class="stat-title">统计报告</div>
+  <div class="stat-box">
+    <div class="stat-row"><div>总心搏数：95916</div><div>记录时长：21小时20分钟</div><div>通道数：3</div></div>
+    <div class="stat-two">
+      <div>
+        <b>心率</b><br>
+        <span class="label">最慢</span>50次/分 发生于2025-01-03 05:43:55<br>
+        <span class="label">最快</span>161次/分 发生于2025-01-03 07:34:29<br>
+        <span class="label">平均</span>75次/分
+      </div>
+      <div>
+        <b>心动过速 / 过缓事件</b><br>
+        心动过缓总持续时间：00时08分58秒<br>
+        心动过速总持续时间：00时29分27秒<br>
+        最长心动过缓心搏数：50次心搏，持续00时00分49秒，发生于2025-01-02 21:24:47<br>
+        最长心动过速心搏数：644次心搏，持续00时05分44秒，发生于2025-01-02 13:30:13
+      </div>
+    </div>
+    <div class="stat-one">
+      <b>房颤/房扑事件</b><br>
+      <span class="label">总计</span>1阵事件，共18432次心搏，平均心室率82次/分，总持续时间03时44分54秒<br>
+      <span class="label">最长</span>18432次心搏，平均心室率82次/分，持续时间03时44分54秒，发生于01-03 03:56:30<br>
+      <b>停搏（长RR间期）</b><br>
+      <span class="label">总计</span>7次
+    </div>
+    <div class="stat-two">
+      <div>
+        <b>室性早搏</b><br>
+        <span class="label">单发</span>0<br>
+        <span class="label">成对</span>0<br>
+        <span class="label">室速</span>0<br><br>
+        <span class="label">二联律</span>0<br>
+        <span class="label">三联律</span>0<br>
+        <span class="label">总计</span>0（0.00%）
+      </div>
+      <div>
+        <b>房性早搏</b><br>
+        <span class="label">单发</span>939<br>
+        <span class="label">成对</span>13<br>
+        <span class="label">房速</span>6<br>
+        <span class="label">最长</span>4次心搏，发生于01-03 07:41:43<br>
+        <span class="label">最快</span>140次/分，发生于01-03 07:41:25<br>
+        <span class="label">二联律</span>46<br>
+        <span class="label">三联律</span>24<br>
+        <span class="label">总计</span>986（1.00%）
+      </div>
+    </div>
+    <div class="stat-one conclusion-box">
+      <b>结论</b><br>
+      <div class="diagnosis">1、记录时间：2025-01-02 11:44:05到2025-01-03 09:04:22。窦性心律（全程心室率范围50-161次/分，平均75次/分，其中窦性的心率范围37-174次/分，平均73次/分）。
+
+2、按逐拍标签写心房颤动，共1阵，平均心室率82次/分，总持续时间03:44:54，节律负荷17.57%，最长一次持续03:44:54，起始于2025-01-03 03:56:30。
+
+3、频发房性早搏共986次，占总心搏的1.0%。其中单发房早939次，呈二联律46阵，呈三联律24阵；成对房早13次；短阵房性心动过速6阵。最长一阵连续4个房波，心房频率平均132次/分（发生于2025-01-03 07:41:43）；最快一阵房速的心房频率140次/分，持续3个心房波（发生于2025-01-03 07:41:25）。
+
+4、长R-R间期/停搏：7次，最长R-R间期00:00:03，发生于2025-01-02 11:44:19至2025-01-02 11:44:23。
+
+分析受限区间（待复核）：2025-01-02 22:00:00 至 2025-01-02 23:30:00（叶节点提前结束，仍有未分类心搏）。</div>
+      <div class="sign-row"><span>签名 <span class="line"></span></span><span>日期 <span class="line"></span></span></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:12px;margin-top:8px;">第1页</div>
+</section>
+
+<section class="page">
+  <div class="title">小时统计</div>
+  <table>
+    <thead><tr><th>时间</th><th>总心搏</th><th>最慢</th><th>平均</th><th>最快</th><th>N</th><th>Af</th><th>S</th><th>V</th><th>U</th></tr></thead>
+    <tbody>
+    
+      <tr><td>01-02 11:00</td><td>1343</td><td>17</td><td>85</td><td>179</td><td>1343</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-02 12:00</td><td>4763</td><td>28</td><td>81</td><td>194</td><td>4751</td><td>0</td><td>0</td><td>0</td><td>12</td></tr>
+    
+      <tr><td>01-02 13:00</td><td>5432</td><td>30</td><td>92</td><td>154</td><td>5128</td><td>0</td><td>0</td><td>0</td><td>304</td></tr>
+    
+      <tr><td>01-02 14:00</td><td>4946</td><td>69</td><td>83</td><td>136</td><td>4945</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    
+      <tr><td>01-02 15:00</td><td>4629</td><td>58</td><td>78</td><td>185</td><td>4627</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+    
+      <tr><td>01-02 16:00</td><td>4277</td><td>53</td><td>72</td><td>138</td><td>4277</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-02 17:00</td><td>4377</td><td>20</td><td>74</td><td>197</td><td>4375</td><td>0</td><td>0</td><td>0</td><td>2</td></tr>
+    
+      <tr><td>01-02 18:00</td><td>4341</td><td>37</td><td>73</td><td>197</td><td>4340</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    
+      <tr><td>01-02 19:00</td><td>4417</td><td>21</td><td>74</td><td>197</td><td>4416</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    
+      <tr><td>01-02 20:00</td><td>4256</td><td>53</td><td>72</td><td>185</td><td>4256</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-02 21:00</td><td>3798</td><td>52</td><td>64</td><td>185</td><td>3797</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    
+      <tr><td>01-02 22:00</td><td>3966</td><td>31</td><td>67</td><td>194</td><td>3912</td><td>0</td><td>14</td><td>0</td><td>40</td></tr>
+    
+      <tr><td>01-02 23:00</td><td>4000</td><td>40</td><td>68</td><td>185</td><td>3923</td><td>0</td><td>36</td><td>0</td><td>41</td></tr>
+    
+      <tr><td>01-03 00:00</td><td>4193</td><td>61</td><td>70</td><td>90</td><td>4193</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-03 01:00</td><td>4073</td><td>44</td><td>69</td><td>128</td><td>3992</td><td>0</td><td>81</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-03 02:00</td><td>4110</td><td>45</td><td>70</td><td>136</td><td>3934</td><td>0</td><td>172</td><td>0</td><td>4</td></tr>
+    
+      <tr><td>01-03 03:00</td><td>4246</td><td>40</td><td>77</td><td>179</td><td>3305</td><td>284</td><td>652</td><td>0</td><td>5</td></tr>
+    
+      <tr><td>01-03 04:00</td><td>4794</td><td>32</td><td>86</td><td>190</td><td>0</td><td>4794</td><td>0</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-03 05:00</td><td>4854</td><td>29</td><td>87</td><td>194</td><td>0</td><td>4854</td><td>0</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-03 06:00</td><td>4739</td><td>36</td><td>84</td><td>194</td><td>0</td><td>4739</td><td>0</td><td>0</td><td>0</td></tr>
+    
+      <tr><td>01-03 07:00</td><td>5293</td><td>23</td><td>94</td><td>194</td><td>1497</td><td>3761</td><td>31</td><td>0</td><td>4</td></tr>
+    
+      <tr><td>01-03 08:00</td><td>4658</td><td>62</td><td>79</td><td>158</td><td>4640</td><td>0</td><td>0</td><td>0</td><td>18</td></tr>
+    
+      <tr><td>01-03 09:00</td><td>411</td><td>62</td><td>95</td><td>188</td><td>397</td><td>0</td><td>0</td><td>0</td><td>14</td></tr>
+    
+    </tbody>
+  </table>
+  <div class="footer"><span>姓名:Case_01 病人编号:CASE-01</span><span>第2页</span></div>
+</section>
+
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">代表性窦律strip　2025-01-02 11:44:10</div>
+    <img src="assets/strips_zh/strip_dominant_sinus_001.png" alt="strip_dominant_sinus_001">
+  </div>
+  
+  <div class="strip">
+    <div class="strip-title">全程最慢心率strip　2025-01-03 05:43:51</div>
+    <img src="assets/strips_zh/strip_hr_slowest_001.png" alt="strip_hr_slowest_001">
+  </div>
+  
+  <div class="footer"><span>姓名:Case_01 病人编号:CASE-01</span><span>strip</span></div>
+</section>
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">全程最快心率strip　2025-01-03 07:34:25</div>
+    <img src="assets/strips_zh/strip_hr_fastest_001.png" alt="strip_hr_fastest_001">
+  </div>
+  
+  <div class="strip">
+    <div class="strip-title">代表性主要异常节律strip　2025-01-03 05:48:53</div>
+    <img src="assets/strips_zh/strip_dominant_abnormal_001.png" alt="strip_dominant_abnormal_001">
+  </div>
+  
+  <div class="footer"><span>姓名:Case_01 病人编号:CASE-01</span><span>strip</span></div>
+</section>
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">房颤发作中段RR不齐和P/F波签核　2025-01-03 05:48:53</div>
+    <img src="assets/strips_zh/strip_af_episode_001.png" alt="strip_af_episode_001">
+  </div>
+  
+  <div class="strip">
+    <div class="strip-title">代表性房早strip　2025-01-02 22:46:26</div>
+    <img src="assets/strips_zh/strip_sve_representative_001.png" alt="strip_sve_representative_001">
+  </div>
+  
+  <div class="footer"><span>姓名:Case_01 病人编号:CASE-01</span><span>strip</span></div>
+</section>
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">最长短阵房速strip签核　2025-01-03 07:41:40</div>
+    <img src="assets/strips_zh/strip_sve_longest_run_001.png" alt="strip_sve_longest_run_001">
+  </div>
+  
+  <div class="strip">
+    <div class="strip-title">最快短阵房速strip签核　2025-01-03 07:41:22</div>
+    <img src="assets/strips_zh/strip_sve_fastest_run_001.png" alt="strip_sve_fastest_run_001">
+  </div>
+  
+  <div class="footer"><span>姓名:Case_01 病人编号:CASE-01</span><span>strip</span></div>
+</section>
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">长RR/停搏前后strip签核，排除漏检QRS或导联脱落　2025-01-02 11:44:15</div>
+    <img src="assets/strips_zh/strip_long_rr_001.png" alt="strip_long_rr_001">
+  </div>
+  
+  <div class="footer"><span>姓名:Case_01 病人编号:CASE-01</span><span>strip</span></div>
+</section>
+
+</body>
+</html>

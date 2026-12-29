@@ -1,0 +1,153 @@
+{
+  "schema_version": "holter_reader_report_v1",
+  "report_text": "1、记录时长21:20:17，总心搏95916次。全程平均心率75次/分，最慢心率50次/分（发生于2025-01-03T05:43:55）。窦性心律平均心率73次/分，窦性心律最慢心率37次/分（发生于2025-01-02T17:01:37）。\n\n2、逐拍标签提示心房颤动1阵，平均心室率82次/分，总持续时间03:44:54，节律负荷17.57%，最长一次持续03:44:54，起始于2025-01-03T03:56:30。发作边界待复核。\n\n3、房性早搏共986次，占总心搏的1.0%。其中单发房早939次，呈二联律46阵，呈三联律24阵；成对房早13次；短阵房性心动过速6阵。最长一阵连续4个房波，心房频率平均132次/分（发生于2025-01-03T07:41:43）；最快一阵房速的心房频率140次/分，持续3个心房波（发生于2025-01-03T07:41:25）。\n\n分析受限区间（待复核）：2025-01-02 22:00:00 至 2025-01-02 23:30:00（叶节点提前结束，仍有未分类心搏）。",
+  "included_sections": [
+    "dominant_rhythm",
+    "atrial_fibrillation",
+    "atrial_premature_beats"
+  ],
+  "excluded_sections": {
+    "long_rr_or_pause": {
+      "reason": "当前7.5秒窗口内CH1导联在窗口后半段（约11:44:19后）出现基线漂移并演变为近似等电位线，CH2导联同期可见显著低频漂移及形态异常宽大畸形波群，CH3导联同样存在基线不稳定。关键问题在于：窗口中央至右侧区域存在一段长间歇，但无法区分是真实心脏停搏/长RR还是导联脱落导致的信号丢失。CH1的等电位线表现符合导联脱落特征，而非明确的无电活动直线；同时CH2的宽大波群可能是伪差或干扰，不能确认为真实QRS漏检或逸搏。由于基线伪差严重且存在导联脱落样改变，无法从波形本身确认真实长RR/停搏事件，也不能可靠排除漏检QRS或导联脱落，不满足签核通过标准。"
+    }
+  },
+  "display_strips": {
+    "dominant_rhythm": [
+      "strip_dominant_sinus_001",
+      "strip_hr_slowest_001",
+      "strip_dominant_abnormal_001"
+    ],
+    "atrial_fibrillation": [
+      "strip_af_episode_001"
+    ],
+    "atrial_premature_beats": [
+      "strip_sve_representative_001",
+      "strip_sve_longest_run_001",
+      "strip_sve_fastest_run_001"
+    ]
+  },
+  "needs_human_review": true,
+  "root_id": "root",
+  "findings": [
+    {
+      "finding_id": "dominant_rhythm",
+      "conclusion": "主导节律",
+      "quantitative_evidence": {
+        "recording": {
+          "total_beat_count": 95916,
+          "excluded_artifact_beat_count": 0,
+          "ecg_channel_count": 3,
+          "start_time": "2025-01-02T11:44:05",
+          "last_beat_time": "2025-01-03T09:04:21",
+          "end_time": "2025-01-03T09:04:22",
+          "duration_hms": "21:20:17"
+        },
+        "heart_rate": {
+          "global": {
+            "window_count": 95908,
+            "average_hr_bpm": 75,
+            "slowest": {
+              "hr_bpm": 50,
+              "time": "2025-01-03T05:43:55"
+            }
+          },
+          "sinus": {
+            "window_count": 74197,
+            "average_hr_bpm": 73,
+            "slowest": {
+              "hr_bpm": 37,
+              "time": "2025-01-02T17:01:37"
+            }
+          }
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:dominant_rhythm"
+      ],
+      "needs_human_review": true,
+      "boundary_verification": {}
+    },
+    {
+      "finding_id": "atrial_fibrillation",
+      "conclusion": "心房颤动",
+      "quantitative_evidence": {
+        "af_afl": {
+          "event_count": 1,
+          "total_beat_count": 18432,
+          "average_hr_bpm": 82,
+          "total_duration_hms": "03:44:54",
+          "burden_percent": 17.57,
+          "longest_event": {
+            "duration_hms": "03:44:54",
+            "beat_count": 18432,
+            "average_hr_bpm": 82,
+            "start_time": "2025-01-03T03:56:30",
+            "end_time": "2025-01-03T07:41:24"
+          }
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:atrial_fibrillation"
+      ],
+      "needs_human_review": true,
+      "boundary_verification": {
+        "af_onset": false,
+        "af_episode": true,
+        "af_offset": false
+      }
+    },
+    {
+      "finding_id": "atrial_premature_beats",
+      "conclusion": "房性早搏",
+      "quantitative_evidence": {
+        "atrial": {
+          "total_beat_count": 986,
+          "beat_percentage": 1.0,
+          "single_count": 939,
+          "pair_count": 13,
+          "run_count": 6,
+          "short_run_count": 6,
+          "sustained_run_count": 0,
+          "longest_run": {
+            "beat_count": 4,
+            "duration_hms": "00:00:01",
+            "average_hr_bpm": 132,
+            "start_time": "2025-01-03T07:41:43",
+            "end_time": "2025-01-03T07:41:45"
+          },
+          "fastest_run": {
+            "beat_count": 3,
+            "duration_hms": "00:00:01",
+            "average_hr_bpm": 140,
+            "start_time": "2025-01-03T07:41:25",
+            "end_time": "2025-01-03T07:41:27"
+          },
+          "bigeminy_event_count": 46,
+          "trigeminy_event_count": 24
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:atrial_premature_beats"
+      ],
+      "needs_human_review": true,
+      "boundary_verification": {}
+    }
+  ],
+  "analysis_limitations": [
+    {
+      "node_id": "root_02_01",
+      "start_time": "2025-01-02 22:00:00",
+      "end_time": "2025-01-02 23:30:00",
+      "reason": "叶节点提前结束，仍有未分类心搏",
+      "unknown_beat_count": 81
+    }
+  ],
+  "root_evidence": {
+    "aggregated_het": "data_staging/runs/case_01_v56/aggregation/aggregated_het.json",
+    "statistics_json": "data_staging/runs/case_01_v56/aggregation/data_repository/nodes/root/aggregation/event_stats/summary.json",
+    "event_sources_json": "data_staging/runs/case_01_v56/aggregation/data_repository/nodes/root/aggregation/event_sources.json"
+  }
+}

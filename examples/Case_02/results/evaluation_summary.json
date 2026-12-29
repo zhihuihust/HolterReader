@@ -1,0 +1,39 @@
+{
+  "case_id": "Case_02",
+  "clinical_profile": "Multi-Episode Frequent Unifocal PVC (7 Bursts, Trigeminy/Bigeminy)",
+  "het_stats": {
+    "nodes": 28,
+    "leaves": 16,
+    "max_depth": 4
+  },
+  "matched_beats": 84848,
+  "accuracy_pct": 99.79,
+  "wrong_labeled_beats": 139,
+  "unknown_u_beats": 39,
+  "per_class_pct": {
+    "N": {
+      "tp": 80254,
+      "fn": 121,
+      "fp": 17,
+      "precision": 99.98,
+      "recall": 99.85,
+      "f1": 99.91
+    },
+    "S": {
+      "tp": 1,
+      "fn": 11,
+      "fp": 121,
+      "precision": 0.82,
+      "recall": 8.33,
+      "f1": 1.49
+    },
+    "V": {
+      "tp": 4415,
+      "fn": 34,
+      "fp": 1,
+      "precision": 99.98,
+      "recall": 99.24,
+      "f1": 99.61
+    }
+  }
+}

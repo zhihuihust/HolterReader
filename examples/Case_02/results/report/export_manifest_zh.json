@@ -1,0 +1,8 @@
+{
+  "schema_version": "holter_reader_report_export_v1",
+  "language": "zh",
+  "html": "examples/Case_02/results/report/report_zh.html",
+  "pdf": "examples/Case_02/results/report/report_zh.pdf",
+  "page_count": 6,
+  "strip_count": 7
+}

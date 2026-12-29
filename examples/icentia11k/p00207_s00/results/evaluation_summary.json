@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 2836,
+  "prediction_count": 2837,
+  "matched_count": 2836,
+  "unmatched_truth_count": 0,
+  "unmatched_prediction_count": 1,
+  "abstained_u": 1,
+  "u_count": 1,
+  "tolerance_ms": 80.0,
+  "supported_matched": 2836,
+  "accuracy": 0.9918899858956276,
+  "per_class": {
+    "N": {
+      "support": 2813,
+      "precision": 0.9922398589065256,
+      "recall": 1.0,
+      "f1": 0.9961048158640227
+    },
+    "S": {
+      "support": 9,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "V": {
+      "support": 14,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Af": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "case_id": "p00207_s00",
+  "dataset": "icentia11k",
+  "clinical_profile": "Sinus + Rare Ectopy",
+  "het_stats": {
+    "nodes": 1,
+    "leaves": 1,
+    "max_depth": 0
+  }
+}

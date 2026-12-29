@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 2335,
+  "prediction_count": 2336,
+  "matched_count": 2333,
+  "unmatched_truth_count": 2,
+  "unmatched_prediction_count": 3,
+  "abstained_u": 0,
+  "u_count": 0,
+  "tolerance_ms": 80.0,
+  "supported_matched": 2311,
+  "accuracy": 0.9987018606663782,
+  "per_class": {
+    "N": {
+      "support": 2308,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "S": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    },
+    "V": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Af": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "case_id": "p00016_s00",
+  "dataset": "icentia11k",
+  "clinical_profile": "Sinus + Rare PVCs",
+  "het_stats": {
+    "nodes": 1,
+    "leaves": 1,
+    "max_depth": 0
+  }
+}

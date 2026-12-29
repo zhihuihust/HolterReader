@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 2330,
+  "prediction_count": 2326,
+  "matched_count": 2325,
+  "unmatched_truth_count": 5,
+  "unmatched_prediction_count": 1,
+  "abstained_u": 0,
+  "u_count": 0,
+  "tolerance_ms": 80.0,
+  "supported_matched": 2303,
+  "accuracy": 1.0,
+  "per_class": {
+    "N": {
+      "support": 2303,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    "S": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    },
+    "V": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    },
+    "Af": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    }
+  },
+  "case_id": "p00026_s00",
+  "dataset": "icentia11k",
+  "clinical_profile": "Stable Sinus Rhythm",
+  "het_stats": {
+    "nodes": 1,
+    "leaves": 1,
+    "max_depth": 0
+  }
+}

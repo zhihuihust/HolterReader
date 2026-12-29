@@ -1,0 +1,148 @@
+{
+  "schema_version": "holter_v55_structured_report_v1",
+  "report_text": "1、记录时间：2025-05-17 08:31:45到2025-05-18 08:07:02。窦性心律（全程心室率范围45-136次/分，平均60次/分，其中窦性的心率范围37-117次/分，平均59次/分）。总心搏85131次。\n\n2、偶见房性早搏共124次，占总心搏的0.1%。其中单发房早89次，呈二联律0阵，呈三联律0阵；成对房早8次；短阵房性心动过速1阵。最长一阵连续19个房波，心房频率平均88次/分（发生于2025-05-18T03:30:10）；最快一阵房速的心房频率88次/分，持续19个心房波（发生于2025-05-18T03:30:10）。\n\n3、频发单源性室性早搏共4417次，占总心搏的5.2%。其中单发室早4417次，呈二联律20阵，呈三联律105阵；成对室早0次；短阵室性心动过速0阵。",
+  "included_sections": [
+    "dominant_rhythm",
+    "atrial_premature_beats",
+    "ventricular_premature_beats"
+  ],
+  "excluded_sections": {
+    "long_rr_or_pause": {
+      "reason": "窗口中央区域（约第3-5秒）出现大量密集、高频、低幅颤动样波形，CH1和CH2导联尤为显著，振幅约1-3mm，频率极快且不规则，形态不符合典型心房颤动f波或心室颤动VF波特征，更似肌电干扰、电极接触不良或运动伪差。该伪差段前后可见相对正常的窦性节律QRS波（宽约2小格，形态正常），但伪差段内无法辨识真实QRS波、P波或基线，无法判断是否存在真实长RR间期或停搏。伪差段后QRS波恢复，但伪差段本身掩盖了关键诊断信息，无法排除漏检QRS或确认真实停搏。需平移窗口查看伪差前后更清晰时段以确认长RR事件真实性。"
+    }
+  },
+  "display_strips": {
+    "dominant_rhythm": [
+      "strip_dominant_sinus_001",
+      "strip_hr_slowest_001",
+      "strip_hr_fastest_001"
+    ],
+    "atrial_premature_beats": [
+      "strip_sve_representative_001",
+      "strip_sve_longest_run_001",
+      "strip_sve_fastest_run_001"
+    ],
+    "ventricular_premature_beats": [
+      "strip_ve_representative_001"
+    ]
+  },
+  "needs_human_review": true,
+  "root_id": "root",
+  "findings": [
+    {
+      "finding_id": "dominant_rhythm",
+      "conclusion": "窦性心律",
+      "quantitative_evidence": {
+        "recording": {
+          "total_beat_count": 85131,
+          "excluded_artifact_beat_count": 0,
+          "ecg_channel_count": 3,
+          "start_time": "2025-05-17T08:31:45",
+          "last_beat_time": "2025-05-18T08:07:02",
+          "end_time": "2025-05-18T08:07:04",
+          "duration_hms": "23:35:19"
+        },
+        "heart_rate": {
+          "global": {
+            "window_count": 85123,
+            "average_hr_bpm": 60,
+            "fastest": {
+              "hr_bpm": 136,
+              "time": "2025-05-17T12:10:45"
+            },
+            "slowest": {
+              "hr_bpm": 45,
+              "time": "2025-05-18T04:58:31"
+            }
+          },
+          "sinus": {
+            "window_count": 69998,
+            "average_hr_bpm": 59,
+            "fastest": {
+              "hr_bpm": 117,
+              "time": "2025-05-17T21:56:27"
+            },
+            "slowest": {
+              "hr_bpm": 37,
+              "time": "2025-05-17T21:15:48"
+            }
+          }
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:dominant_rhythm"
+      ],
+      "needs_human_review": false,
+      "boundary_verification": {}
+    },
+    {
+      "finding_id": "ventricular_premature_beats",
+      "conclusion": "频发室性早搏",
+      "quantitative_evidence": {
+        "ventricular": {
+          "total_beat_count": 4417,
+          "beat_percentage": 5.2,
+          "single_count": 4417,
+          "pair_count": 0,
+          "run_count": 0,
+          "short_run_count": 0,
+          "sustained_run_count": 0,
+          "longest_run": null,
+          "fastest_run": null,
+          "bigeminy_event_count": 20,
+          "trigeminy_event_count": 105
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:ventricular_premature_beats"
+      ],
+      "needs_human_review": false,
+      "boundary_verification": {}
+    },
+    {
+      "finding_id": "atrial_premature_beats",
+      "conclusion": "散在房性早搏，伴短阵房性心动过速1阵（待复核）",
+      "quantitative_evidence": {
+        "atrial": {
+          "total_beat_count": 124,
+          "beat_percentage": 0.1,
+          "single_count": 89,
+          "pair_count": 8,
+          "run_count": 1,
+          "short_run_count": 1,
+          "sustained_run_count": 0,
+          "longest_run": {
+            "beat_count": 19,
+            "duration_hms": "00:00:13",
+            "average_hr_bpm": 88,
+            "start_time": "2025-05-18T03:30:10",
+            "end_time": "2025-05-18T03:30:23"
+          },
+          "fastest_run": {
+            "beat_count": 19,
+            "duration_hms": "00:00:13",
+            "average_hr_bpm": 88,
+            "start_time": "2025-05-18T03:30:10",
+            "end_time": "2025-05-18T03:30:23"
+          },
+          "bigeminy_event_count": 0,
+          "trigeminy_event_count": 0
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:atrial_premature_beats"
+      ],
+      "needs_human_review": true,
+      "boundary_verification": {}
+    }
+  ],
+  "analysis_limitations": [],
+  "root_evidence": {
+    "synthesis_tree": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/synthesis_tree.json",
+    "statistics_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/summary.json",
+    "event_sources_json": "V55/out/Case_02_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_sources.json"
+  }
+}

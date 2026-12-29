@@ -1,0 +1,39 @@
+{
+  "case_id": "Case_03",
+  "clinical_profile": "Diurnal Intermittent + Sustained Nocturnal Heavy PVC (Bigeminy/Trigeminy)",
+  "het_stats": {
+    "nodes": 20,
+    "leaves": 13,
+    "max_depth": 5
+  },
+  "matched_beats": 122898,
+  "accuracy_pct": 98.59,
+  "wrong_labeled_beats": 524,
+  "unknown_u_beats": 1214,
+  "per_class_pct": {
+    "N": {
+      "tp": 107528,
+      "fn": 1184,
+      "fp": 8,
+      "precision": 99.99,
+      "recall": 98.91,
+      "f1": 99.45
+    },
+    "S": {
+      "tp": 0,
+      "fn": 1,
+      "fp": 516,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "V": {
+      "tp": 13632,
+      "fn": 531,
+      "fp": 0,
+      "precision": 100.0,
+      "recall": 96.25,
+      "f1": 98.09
+    }
+  }
+}

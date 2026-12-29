@@ -1,0 +1,166 @@
+{
+  "schema_version": "holter_v55_structured_report_v1",
+  "report_text": "1、记录时间：2025-05-12 08:10:54到2025-05-13 08:10:54。窦性心律（全程心室率范围57-132次/分，平均85次/分，其中窦性的心率范围48-134次/分，平均87次/分）。总心搏123006次。\n\n2、偶见房性早搏共517次，占总心搏的0.4%。其中单发房早461次，呈二联律2阵，呈三联律0阵；成对房早0次；短阵房性心动过速4阵。最长一阵连续23个房波，心房频率平均123次/分（发生于2025-05-12T21:50:49）；最快一阵房速的心房频率123次/分，持续23个心房波（发生于2025-05-12T21:50:49）。\n\n3、频发室性早搏共13632次，占总心搏的11.1%。其中单发室早13632次，呈二联律178阵，呈三联律107阵；成对室早0次；短阵室性心动过速0阵。\n\n4、长R-R间期/停搏：1次，最长R-R间期00:00:02，发生于2025-05-12T11:30:39至2025-05-12T11:30:42。",
+  "included_sections": [
+    "dominant_rhythm",
+    "atrial_premature_beats",
+    "ventricular_premature_beats",
+    "long_rr_or_pause"
+  ],
+  "excluded_sections": {},
+  "display_strips": {
+    "dominant_rhythm": [
+      "strip_dominant_sinus_001",
+      "strip_hr_slowest_001",
+      "strip_hr_fastest_001"
+    ],
+    "atrial_premature_beats": [
+      "strip_sve_representative_001",
+      "strip_sve_longest_run_001",
+      "strip_sve_fastest_run_001"
+    ],
+    "ventricular_premature_beats": [
+      "strip_ve_representative_001"
+    ],
+    "long_rr_or_pause": [
+      "strip_long_rr_001"
+    ]
+  },
+  "needs_human_review": true,
+  "root_id": "root",
+  "findings": [
+    {
+      "finding_id": "dominant_rhythm",
+      "conclusion": "窦性心律",
+      "quantitative_evidence": {
+        "recording": {
+          "total_beat_count": 123006,
+          "excluded_artifact_beat_count": 0,
+          "ecg_channel_count": 3,
+          "start_time": "2025-05-12T08:10:54",
+          "last_beat_time": "2025-05-13T08:10:53",
+          "end_time": "2025-05-13T08:10:54",
+          "duration_hms": "24:00:00"
+        },
+        "heart_rate": {
+          "global": {
+            "window_count": 122998,
+            "average_hr_bpm": 85,
+            "fastest": {
+              "hr_bpm": 132,
+              "time": "2025-05-13T07:09:10"
+            },
+            "slowest": {
+              "hr_bpm": 57,
+              "time": "2025-05-13T03:39:45"
+            }
+          },
+          "sinus": {
+            "window_count": 87040,
+            "average_hr_bpm": 87,
+            "fastest": {
+              "hr_bpm": 134,
+              "time": "2025-05-13T07:09:10"
+            },
+            "slowest": {
+              "hr_bpm": 48,
+              "time": "2025-05-12T11:30:41"
+            }
+          }
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:dominant_rhythm"
+      ],
+      "needs_human_review": false,
+      "boundary_verification": {}
+    },
+    {
+      "finding_id": "ventricular_premature_beats",
+      "conclusion": "频发室性早搏",
+      "quantitative_evidence": {
+        "ventricular": {
+          "total_beat_count": 13632,
+          "beat_percentage": 11.1,
+          "single_count": 13632,
+          "pair_count": 0,
+          "run_count": 0,
+          "short_run_count": 0,
+          "sustained_run_count": 0,
+          "longest_run": null,
+          "fastest_run": null,
+          "bigeminy_event_count": 178,
+          "trigeminy_event_count": 107
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:ventricular_premature_beats"
+      ],
+      "needs_human_review": false,
+      "boundary_verification": {}
+    },
+    {
+      "finding_id": "atrial_premature_beats",
+      "conclusion": "偶见房性早搏，伴短阵房性心动过速，待复核",
+      "quantitative_evidence": {
+        "atrial": {
+          "total_beat_count": 517,
+          "beat_percentage": 0.4,
+          "single_count": 461,
+          "pair_count": 0,
+          "run_count": 4,
+          "short_run_count": 4,
+          "sustained_run_count": 0,
+          "longest_run": {
+            "beat_count": 23,
+            "duration_hms": "00:00:11",
+            "average_hr_bpm": 123,
+            "start_time": "2025-05-12T21:50:49",
+            "end_time": "2025-05-12T21:51:00"
+          },
+          "fastest_run": {
+            "beat_count": 23,
+            "duration_hms": "00:00:11",
+            "average_hr_bpm": 123,
+            "start_time": "2025-05-12T21:50:49",
+            "end_time": "2025-05-12T21:51:00"
+          },
+          "bigeminy_event_count": 2,
+          "trigeminy_event_count": 0
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:atrial_premature_beats"
+      ],
+      "needs_human_review": true,
+      "boundary_verification": {}
+    },
+    {
+      "finding_id": "long_rr_or_pause",
+      "conclusion": "长R-R间期，待复核",
+      "quantitative_evidence": {
+        "event_count": 1,
+        "longest_pause": {
+          "rr_hms": "00:00:02",
+          "start_time": "2025-05-12T11:30:39",
+          "end_time": "2025-05-12T11:30:42"
+        }
+      },
+      "temporal_evidence": [],
+      "evidence_references": [
+        "statistics:root:long_rr_or_pause"
+      ],
+      "needs_human_review": true,
+      "boundary_verification": {}
+    }
+  ],
+  "analysis_limitations": [],
+  "root_evidence": {
+    "synthesis_tree": "V55/out/Case_03_v55_e2e_v2_20261229/synthesis/synthesis_tree.json",
+    "statistics_json": "V55/out/Case_03_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_stats/summary.json",
+    "event_sources_json": "V55/out/Case_03_v55_e2e_v2_20261229/synthesis/raw_data_store/nodes/root/synthesis/event_sources.json"
+  }
+}

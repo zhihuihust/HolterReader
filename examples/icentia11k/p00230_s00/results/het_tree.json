@@ -1,0 +1,2147 @@
+{
+  "schema": "holter_reader_het_v1",
+  "beats_csv": "preprocess_beats.csv",
+  "edf_path": "p00230_s00.hea",
+  "dataset_summary": {
+    "row_count": 6620,
+    "valid_rr_count": 6619,
+    "start_time": "2025-01-01 00:00:01.256",
+    "end_time": "2025-01-01 01:09:53.736",
+    "duration_minutes": 69.87,
+    "rr_min_ms": 304.0,
+    "rr_max_ms": 2912.0,
+    "rr_mean_ms": 633.5
+  },
+  "config": {
+    "ate_mode": "single_session",
+    "plot_language": "en",
+    "ate_workers": 1,
+    "resume": true,
+    "max_depth": 5,
+    "min_node_minutes": 5.0,
+    "no_ate": false,
+    "no_tcp": false,
+    "max_interaction_rounds": 20,
+    "consolidate_leaves": true,
+    "leaf_max_rounds": 50,
+    "evidence_config": {
+      "window_minutes": 5,
+      "step_minutes": 1,
+      "min_persistent_minutes": 10,
+      "min_rr_count": 20,
+      "cluster_gap_minutes": 8,
+      "center_shift_ms": 120.0,
+      "width_shift_ms": 80.0,
+      "trend_shift_ms": 160.0,
+      "outlier_ratio_shift": 0.08,
+      "strong_single_multiplier": 1.8
+    }
+  },
+  "node_count": 1,
+  "merged_leaf_count": 0,
+  "nodes": [
+    {
+      "node_id": "root",
+      "parent_id": null,
+      "prev_sibling_id": null,
+      "children": [],
+      "depth": 0,
+      "start_time": "2025-01-01 00:00:01.256",
+      "end_time": "2025-01-01 01:09:53.736",
+      "start_ms": 0,
+      "end_ms": 4192480,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "高",
+      "decision_reason": "全段约70分钟RR趋势视觉形态高度一致，均为连续弥散的房颤样RR绝对不齐表现。三段放大图（00:00-00:20、00:20-00:45、00:45-01:09）均未见窦性主带恢复、频发早搏成簇或早搏密度显著变化。Lorenz图呈各向同性弥散云团（SD1/SD2≈1），不支持早搏样固定耦联或窦性主导结构。信号质量完好（valid_ratio=1）。无强边界或持续非房颤状态切换证据，因此确认为同质叶节点，无需切分。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.256",
+          "end_time": "2025-01-01 01:09:53.736",
+          "start_ms": 0,
+          "end_ms": 4192480,
+          "duration_ms": 4192480,
+          "depth": 0
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "rr_count": 6619,
+              "rr_min_ms": 304,
+              "rr_max_ms": 2912,
+              "rr_mean_ms": 633.5,
+              "rr_median_ms": 624,
+              "q25_ms": 484,
+              "q75_ms": 740,
+              "iqr_ms": 256,
+              "niqr": 0.4103,
+              "rmssd_ms": 261.55,
+              "irregularity_index": 0.4191
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "hr_count": 6619,
+              "hr_min_bpm": 20.6,
+              "hr_max_bpm": 197.37,
+              "hr_mean_bpm": 102.47,
+              "hr_median_bpm": 96.15,
+              "hr_q25_bpm": 81.08,
+              "hr_q75_bpm": 123.97
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 6619,
+              "beat_count": 6619,
+              "valid_beat_count": 6619,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "duration_minutes": 69.87,
+              "rr_count": 6619,
+              "short_rr_count": 2888,
+              "long_rr_count": 61,
+              "very_long_rr_count": 7,
+              "abrupt_rr_change_count": 2018,
+              "short_rr_per_min": 41.3311,
+              "long_rr_per_min": 0.873,
+              "abrupt_change_per_min": 28.8803
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "rr_pair_count": 6618,
+              "sd1_ms": 184.94,
+              "sd2_ms": 192.66,
+              "sd1_sd2_ratio": 0.9599
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.256",
+                "end": "2025-01-01 00:05:01.256",
+                "rr_count": 524,
+                "sufficient": true,
+                "center_ms": 516.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.02862595419847328,
+                "inner_slope_ms_per_min": -1.2318906403288108
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.256",
+                "end": "2025-01-01 00:06:01.256",
+                "rr_count": 528,
+                "sufficient": true,
+                "center_ms": 512.0,
+                "width_ms": 233.0,
+                "outlier_ratio": 0.028409090909090908,
+                "inner_slope_ms_per_min": 15.614137254846499
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.256",
+                "end": "2025-01-01 00:07:01.256",
+                "rr_count": 517,
+                "sufficient": true,
+                "center_ms": 524.0,
+                "width_ms": 244.0,
+                "outlier_ratio": 0.025145067698259187,
+                "inner_slope_ms_per_min": 7.19691838626902
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:03:01.256",
+                "end": "2025-01-01 00:08:01.256",
+                "rr_count": 505,
+                "sufficient": true,
+                "center_ms": 572.0,
+                "width_ms": 260.0,
+                "outlier_ratio": 0.011881188118811881,
+                "inner_slope_ms_per_min": 5.1332679648605515
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:04:01.256",
+                "end": "2025-01-01 00:09:01.256",
+                "rr_count": 498,
+                "sufficient": true,
+                "center_ms": 590.0,
+                "width_ms": 276.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 12.557100472048228
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:05:01.256",
+                "end": "2025-01-01 00:10:01.256",
+                "rr_count": 497,
+                "sufficient": true,
+                "center_ms": 592.0,
+                "width_ms": 268.0,
+                "outlier_ratio": 0.002012072434607646,
+                "inner_slope_ms_per_min": 4.695990823118502
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:06:01.256",
+                "end": "2025-01-01 00:11:01.256",
+                "rr_count": 496,
+                "sufficient": true,
+                "center_ms": 592.0,
+                "width_ms": 273.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.6986478207963179
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:07:01.256",
+                "end": "2025-01-01 00:12:01.256",
+                "rr_count": 491,
+                "sufficient": true,
+                "center_ms": 600.0,
+                "width_ms": 264.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -6.321304534299055
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:08:01.256",
+                "end": "2025-01-01 00:13:01.256",
+                "rr_count": 483,
+                "sufficient": true,
+                "center_ms": 608.0,
+                "width_ms": 258.0,
+                "outlier_ratio": 0.006211180124223602,
+                "inner_slope_ms_per_min": 7.978797829262184
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:09:01.256",
+                "end": "2025-01-01 00:14:01.256",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.01263157894736842,
+                "inner_slope_ms_per_min": 28.179481027119017
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:10:01.256",
+                "end": "2025-01-01 00:15:01.256",
+                "rr_count": 470,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 255.0,
+                "outlier_ratio": 0.01702127659574468,
+                "inner_slope_ms_per_min": 11.272971984744277
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:11:01.256",
+                "end": "2025-01-01 00:16:01.256",
+                "rr_count": 463,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 256.0,
+                "outlier_ratio": 0.01511879049676026,
+                "inner_slope_ms_per_min": 1.7644725158876073
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:12:01.256",
+                "end": "2025-01-01 00:17:01.256",
+                "rr_count": 456,
+                "sufficient": true,
+                "center_ms": 648.0,
+                "width_ms": 260.0,
+                "outlier_ratio": 0.019736842105263157,
+                "inner_slope_ms_per_min": -9.602214012163774
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:13:01.256",
+                "end": "2025-01-01 00:18:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 646.0,
+                "width_ms": 261.0,
+                "outlier_ratio": 0.017391304347826087,
+                "inner_slope_ms_per_min": -3.7885893064766356
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:14:01.256",
+                "end": "2025-01-01 00:19:01.256",
+                "rr_count": 469,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.01279317697228145,
+                "inner_slope_ms_per_min": 2.2153080600520587
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:15:01.256",
+                "end": "2025-01-01 00:20:01.256",
+                "rr_count": 469,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.010660980810234541,
+                "inner_slope_ms_per_min": -7.526773811362864
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:16:01.256",
+                "end": "2025-01-01 00:21:01.256",
+                "rr_count": 471,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 224.0,
+                "outlier_ratio": 0.012738853503184714,
+                "inner_slope_ms_per_min": -5.177823292489505
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:17:01.256",
+                "end": "2025-01-01 00:22:01.256",
+                "rr_count": 464,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 249.0,
+                "outlier_ratio": 0.01939655172413793,
+                "inner_slope_ms_per_min": 14.998483674517608
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:18:01.256",
+                "end": "2025-01-01 00:23:01.256",
+                "rr_count": 461,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.021691973969631236,
+                "inner_slope_ms_per_min": 16.101236904282896
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:19:01.256",
+                "end": "2025-01-01 00:24:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 246.0,
+                "outlier_ratio": 0.02608695652173913,
+                "inner_slope_ms_per_min": 6.625773869326673
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:20:01.256",
+                "end": "2025-01-01 00:25:01.256",
+                "rr_count": 454,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 237.0,
+                "outlier_ratio": 0.02643171806167401,
+                "inner_slope_ms_per_min": -1.5168384988133803
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:21:01.256",
+                "end": "2025-01-01 00:26:01.256",
+                "rr_count": 453,
+                "sufficient": true,
+                "center_ms": 652.0,
+                "width_ms": 256.0,
+                "outlier_ratio": 0.02207505518763797,
+                "inner_slope_ms_per_min": -13.130697589174202
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:22:01.256",
+                "end": "2025-01-01 00:27:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 656.0,
+                "width_ms": 205.0,
+                "outlier_ratio": 0.015217391304347827,
+                "inner_slope_ms_per_min": -0.6922964023264802
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:23:01.256",
+                "end": "2025-01-01 00:28:01.256",
+                "rr_count": 463,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 200.0,
+                "outlier_ratio": 0.01511879049676026,
+                "inner_slope_ms_per_min": 3.2064835085136782
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:24:01.256",
+                "end": "2025-01-01 00:29:01.256",
+                "rr_count": 458,
+                "sufficient": true,
+                "center_ms": 668.0,
+                "width_ms": 194.0,
+                "outlier_ratio": 0.015283842794759825,
+                "inner_slope_ms_per_min": 3.0706662046984774
+              },
+              {
+                "index": 25,
+                "start": "2025-01-01 00:25:01.256",
+                "end": "2025-01-01 00:30:01.256",
+                "rr_count": 456,
+                "sufficient": true,
+                "center_ms": 666.0,
+                "width_ms": 201.0,
+                "outlier_ratio": 0.015350877192982455,
+                "inner_slope_ms_per_min": 7.500998006034787
+              },
+              {
+                "index": 26,
+                "start": "2025-01-01 00:26:01.256",
+                "end": "2025-01-01 00:31:01.256",
+                "rr_count": 453,
+                "sufficient": true,
+                "center_ms": 664.0,
+                "width_ms": 200.0,
+                "outlier_ratio": 0.019867549668874173,
+                "inner_slope_ms_per_min": 2.1832346042664055
+              },
+              {
+                "index": 27,
+                "start": "2025-01-01 00:27:01.256",
+                "end": "2025-01-01 00:32:01.256",
+                "rr_count": 452,
+                "sufficient": true,
+                "center_ms": 662.0,
+                "width_ms": 220.0,
+                "outlier_ratio": 0.015486725663716814,
+                "inner_slope_ms_per_min": 2.3804675083018814
+              },
+              {
+                "index": 28,
+                "start": "2025-01-01 00:28:01.256",
+                "end": "2025-01-01 00:33:01.256",
+                "rr_count": 450,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 219.0,
+                "outlier_ratio": 0.013333333333333334,
+                "inner_slope_ms_per_min": -4.251797613039872
+              },
+              {
+                "index": 29,
+                "start": "2025-01-01 00:29:01.256",
+                "end": "2025-01-01 00:34:01.256",
+                "rr_count": 449,
+                "sufficient": true,
+                "center_ms": 664.0,
+                "width_ms": 212.0,
+                "outlier_ratio": 0.013363028953229399,
+                "inner_slope_ms_per_min": 1.9101583506021116
+              },
+              {
+                "index": 30,
+                "start": "2025-01-01 00:30:01.256",
+                "end": "2025-01-01 00:35:01.256",
+                "rr_count": 451,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 214.0,
+                "outlier_ratio": 0.013303769401330377,
+                "inner_slope_ms_per_min": 1.3112758574597752
+              },
+              {
+                "index": 31,
+                "start": "2025-01-01 00:31:01.256",
+                "end": "2025-01-01 00:36:01.256",
+                "rr_count": 449,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 180.0,
+                "outlier_ratio": 0.0334075723830735,
+                "inner_slope_ms_per_min": 1.0552300089816464
+              },
+              {
+                "index": 32,
+                "start": "2025-01-01 00:32:01.256",
+                "end": "2025-01-01 00:37:01.256",
+                "rr_count": 445,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 212.0,
+                "outlier_ratio": 0.02247191011235955,
+                "inner_slope_ms_per_min": 4.936489518161324
+              },
+              {
+                "index": 33,
+                "start": "2025-01-01 00:33:01.256",
+                "end": "2025-01-01 00:38:01.256",
+                "rr_count": 444,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 213.0,
+                "outlier_ratio": 0.024774774774774775,
+                "inner_slope_ms_per_min": -1.8632896579852474
+              },
+              {
+                "index": 34,
+                "start": "2025-01-01 00:34:01.256",
+                "end": "2025-01-01 00:39:01.256",
+                "rr_count": 445,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 232.0,
+                "outlier_ratio": 0.02247191011235955,
+                "inner_slope_ms_per_min": 1.3545711922709094
+              },
+              {
+                "index": 35,
+                "start": "2025-01-01 00:35:01.256",
+                "end": "2025-01-01 00:40:01.256",
+                "rr_count": 443,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 234.0,
+                "outlier_ratio": 0.02708803611738149,
+                "inner_slope_ms_per_min": -3.7362755875482367
+              },
+              {
+                "index": 36,
+                "start": "2025-01-01 00:36:01.256",
+                "end": "2025-01-01 00:41:01.256",
+                "rr_count": 446,
+                "sufficient": true,
+                "center_ms": 654.0,
+                "width_ms": 244.0,
+                "outlier_ratio": 0.02242152466367713,
+                "inner_slope_ms_per_min": -9.434332375444903
+              },
+              {
+                "index": 37,
+                "start": "2025-01-01 00:37:01.256",
+                "end": "2025-01-01 00:42:01.256",
+                "rr_count": 451,
+                "sufficient": true,
+                "center_ms": 656.0,
+                "width_ms": 230.0,
+                "outlier_ratio": 0.015521064301552107,
+                "inner_slope_ms_per_min": -1.9497797501130878
+              },
+              {
+                "index": 38,
+                "start": "2025-01-01 00:38:01.256",
+                "end": "2025-01-01 00:43:01.256",
+                "rr_count": 451,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 234.0,
+                "outlier_ratio": 0.011086474501108648,
+                "inner_slope_ms_per_min": -2.906245789105388
+              },
+              {
+                "index": 39,
+                "start": "2025-01-01 00:39:01.256",
+                "end": "2025-01-01 00:44:01.256",
+                "rr_count": 449,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.015590200445434299,
+                "inner_slope_ms_per_min": 3.1640161439259678
+              },
+              {
+                "index": 40,
+                "start": "2025-01-01 00:40:01.256",
+                "end": "2025-01-01 00:45:01.256",
+                "rr_count": 444,
+                "sufficient": true,
+                "center_ms": 666.0,
+                "width_ms": 257.0,
+                "outlier_ratio": 0.018018018018018018,
+                "inner_slope_ms_per_min": 18.731145586198238
+              },
+              {
+                "index": 41,
+                "start": "2025-01-01 00:41:01.256",
+                "end": "2025-01-01 00:46:01.256",
+                "rr_count": 440,
+                "sufficient": true,
+                "center_ms": 668.0,
+                "width_ms": 273.0,
+                "outlier_ratio": 0.020454545454545454,
+                "inner_slope_ms_per_min": 9.816623294373143
+              },
+              {
+                "index": 42,
+                "start": "2025-01-01 00:42:01.256",
+                "end": "2025-01-01 00:47:01.256",
+                "rr_count": 445,
+                "sufficient": true,
+                "center_ms": 664.0,
+                "width_ms": 272.0,
+                "outlier_ratio": 0.020224719101123594,
+                "inner_slope_ms_per_min": -6.326873983909933
+              },
+              {
+                "index": 43,
+                "start": "2025-01-01 00:43:01.256",
+                "end": "2025-01-01 00:48:01.256",
+                "rr_count": 453,
+                "sufficient": true,
+                "center_ms": 656.0,
+                "width_ms": 264.0,
+                "outlier_ratio": 0.024282560706401765,
+                "inner_slope_ms_per_min": -21.29834877278812
+              },
+              {
+                "index": 44,
+                "start": "2025-01-01 00:44:01.256",
+                "end": "2025-01-01 00:49:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 257.0,
+                "outlier_ratio": 0.02608695652173913,
+                "inner_slope_ms_per_min": -21.967728033584624
+              },
+              {
+                "index": 45,
+                "start": "2025-01-01 00:45:01.256",
+                "end": "2025-01-01 00:50:01.256",
+                "rr_count": 470,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 246.0,
+                "outlier_ratio": 0.023404255319148935,
+                "inner_slope_ms_per_min": -6.14153798853758
+              },
+              {
+                "index": 46,
+                "start": "2025-01-01 00:46:01.256",
+                "end": "2025-01-01 00:51:01.256",
+                "rr_count": 482,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 239.0,
+                "outlier_ratio": 0.012448132780082987,
+                "inner_slope_ms_per_min": -2.9840079983005108
+              },
+              {
+                "index": 47,
+                "start": "2025-01-01 00:47:01.256",
+                "end": "2025-01-01 00:52:01.256",
+                "rr_count": 484,
+                "sufficient": true,
+                "center_ms": 614.0,
+                "width_ms": 232.0,
+                "outlier_ratio": 0.012396694214876033,
+                "inner_slope_ms_per_min": -1.1093528796933783
+              },
+              {
+                "index": 48,
+                "start": "2025-01-01 00:48:01.256",
+                "end": "2025-01-01 00:53:01.256",
+                "rr_count": 488,
+                "sufficient": true,
+                "center_ms": 604.0,
+                "width_ms": 229.0,
+                "outlier_ratio": 0.014344262295081968,
+                "inner_slope_ms_per_min": -8.731761954351121
+              },
+              {
+                "index": 49,
+                "start": "2025-01-01 00:49:01.256",
+                "end": "2025-01-01 00:54:01.256",
+                "rr_count": 492,
+                "sufficient": true,
+                "center_ms": 606.0,
+                "width_ms": 232.0,
+                "outlier_ratio": 0.008130081300813009,
+                "inner_slope_ms_per_min": -4.272551681777085
+              },
+              {
+                "index": 50,
+                "start": "2025-01-01 00:50:01.256",
+                "end": "2025-01-01 00:55:01.256",
+                "rr_count": 499,
+                "sufficient": true,
+                "center_ms": 596.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.002004008016032064,
+                "inner_slope_ms_per_min": -1.05381113785674
+              },
+              {
+                "index": 51,
+                "start": "2025-01-01 00:51:01.256",
+                "end": "2025-01-01 00:56:01.256",
+                "rr_count": 498,
+                "sufficient": true,
+                "center_ms": 612.0,
+                "width_ms": 228.0,
+                "outlier_ratio": 0.004016064257028112,
+                "inner_slope_ms_per_min": -2.8668011653337073
+              },
+              {
+                "index": 52,
+                "start": "2025-01-01 00:52:01.256",
+                "end": "2025-01-01 00:57:01.256",
+                "rr_count": 496,
+                "sufficient": true,
+                "center_ms": 608.0,
+                "width_ms": 225.0,
+                "outlier_ratio": 0.008064516129032258,
+                "inner_slope_ms_per_min": 5.38124673197507
+              },
+              {
+                "index": 53,
+                "start": "2025-01-01 00:53:01.256",
+                "end": "2025-01-01 00:58:01.256",
+                "rr_count": 495,
+                "sufficient": true,
+                "center_ms": 604.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.00808080808080808,
+                "inner_slope_ms_per_min": -1.0139913806694412
+              },
+              {
+                "index": 54,
+                "start": "2025-01-01 00:54:01.256",
+                "end": "2025-01-01 00:59:01.256",
+                "rr_count": 488,
+                "sufficient": true,
+                "center_ms": 612.0,
+                "width_ms": 241.0,
+                "outlier_ratio": 0.014344262295081968,
+                "inner_slope_ms_per_min": 11.016444078100422
+              },
+              {
+                "index": 55,
+                "start": "2025-01-01 00:55:01.256",
+                "end": "2025-01-01 01:00:01.256",
+                "rr_count": 482,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.01867219917012448,
+                "inner_slope_ms_per_min": 9.477232609571796
+              },
+              {
+                "index": 56,
+                "start": "2025-01-01 00:56:01.256",
+                "end": "2025-01-01 01:01:01.256",
+                "rr_count": 483,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 264.0,
+                "outlier_ratio": 0.012422360248447204,
+                "inner_slope_ms_per_min": -0.2623271037051211
+              },
+              {
+                "index": 57,
+                "start": "2025-01-01 00:57:01.256",
+                "end": "2025-01-01 01:02:01.256",
+                "rr_count": 480,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 276.0,
+                "outlier_ratio": 0.010416666666666666,
+                "inner_slope_ms_per_min": 4.039027283141464
+              },
+              {
+                "index": 58,
+                "start": "2025-01-01 00:58:01.256",
+                "end": "2025-01-01 01:03:01.256",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 280.0,
+                "outlier_ratio": 0.01059322033898305,
+                "inner_slope_ms_per_min": -0.5242255031129551
+              },
+              {
+                "index": 59,
+                "start": "2025-01-01 00:59:01.256",
+                "end": "2025-01-01 01:04:01.256",
+                "rr_count": 479,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 282.0,
+                "outlier_ratio": 0.006263048016701462,
+                "inner_slope_ms_per_min": 1.7067953588719387
+              },
+              {
+                "index": 60,
+                "start": "2025-01-01 01:00:01.256",
+                "end": "2025-01-01 01:05:01.256",
+                "rr_count": 478,
+                "sufficient": true,
+                "center_ms": 618.0,
+                "width_ms": 284.0,
+                "outlier_ratio": 0.008368200836820083,
+                "inner_slope_ms_per_min": 5.4826779047378595
+              },
+              {
+                "index": 61,
+                "start": "2025-01-01 01:01:01.256",
+                "end": "2025-01-01 01:06:01.256",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 272.0,
+                "outlier_ratio": 0.008403361344537815,
+                "inner_slope_ms_per_min": -4.952747228801208
+              },
+              {
+                "index": 62,
+                "start": "2025-01-01 01:02:01.256",
+                "end": "2025-01-01 01:07:01.256",
+                "rr_count": 478,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 263.0,
+                "outlier_ratio": 0.010460251046025104,
+                "inner_slope_ms_per_min": -1.2344404351163458
+              },
+              {
+                "index": 63,
+                "start": "2025-01-01 01:03:01.256",
+                "end": "2025-01-01 01:08:01.256",
+                "rr_count": 485,
+                "sufficient": true,
+                "center_ms": 612.0,
+                "width_ms": 256.0,
+                "outlier_ratio": 0.010309278350515464,
+                "inner_slope_ms_per_min": -2.9178729602301186
+              },
+              {
+                "index": 64,
+                "start": "2025-01-01 01:04:01.256",
+                "end": "2025-01-01 01:09:01.256",
+                "rr_count": 490,
+                "sufficient": true,
+                "center_ms": 608.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.01020408163265306,
+                "inner_slope_ms_per_min": -11.999056666152246
+              },
+              {
+                "index": 65,
+                "start": "2025-01-01 01:05:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 482,
+                "sufficient": true,
+                "center_ms": 604.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.008298755186721992,
+                "inner_slope_ms_per_min": -4.116017763656308
+              },
+              {
+                "index": 66,
+                "start": "2025-01-01 01:06:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 384,
+                "sufficient": true,
+                "center_ms": 596.0,
+                "width_ms": 257.0,
+                "outlier_ratio": 0.010416666666666666,
+                "inner_slope_ms_per_min": -4.833210354792379
+              },
+              {
+                "index": 67,
+                "start": "2025-01-01 01:07:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 289,
+                "sufficient": true,
+                "center_ms": 576.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.006920415224913495,
+                "inner_slope_ms_per_min": 11.627035056155062
+              },
+              {
+                "index": 68,
+                "start": "2025-01-01 01:08:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 189,
+                "sufficient": true,
+                "center_ms": 572.0,
+                "width_ms": 240.0,
+                "outlier_ratio": 0.005291005291005291,
+                "inner_slope_ms_per_min": 36.75740525120875
+              },
+              {
+                "index": 69,
+                "start": "2025-01-01 01:09:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 86,
+                "sufficient": true,
+                "center_ms": 590.0,
+                "width_ms": 254.0,
+                "outlier_ratio": 0.011627906976744186,
+                "inner_slope_ms_per_min": 15.544489794993286
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00002"
+            ],
+            "figure_ids": [
+              "figure_00001"
+            ]
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:00:01.256",
+            "end": "2025-01-01 00:20:00",
+            "artifact_id": "figure_00005",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_rr_trend_20250101_000001_20250101_002000_rr_trend.png",
+            "image_path": "get_rr_trend_20250101_000001_20250101_002000_rr_trend.png",
+            "rr_count": 1959
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:20:00",
+            "end": "2025-01-01 00:45:00",
+            "artifact_id": "figure_00006",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_rr_trend_20250101_002000_20250101_004500_rr_trend.png",
+            "image_path": "get_rr_trend_20250101_002000_20250101_004500_rr_trend.png",
+            "rr_count": 2247
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:45:00",
+            "end": "2025-01-01 01:09:53.736",
+            "artifact_id": "figure_00007",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_rr_trend_20250101_004500_20250101_010953_rr_trend.png",
+            "image_path": "get_rr_trend_20250101_004500_20250101_010953_rr_trend.png",
+            "rr_count": 2413
+          },
+          {
+            "ok": true,
+            "tool": "get_lorenz_plot",
+            "start": "2025-01-01 00:00:01.256",
+            "end": "2025-01-01 01:09:53.736",
+            "artifact_id": "figure_00008",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_lorenz_plot_20250101_000001_20250101_010953_lorenz.png",
+            "image_path": "get_lorenz_plot_20250101_000001_20250101_010953_lorenz.png",
+            "rr_count": 6619
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:00:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "regional_rhythm_label": "房颤样 RR 绝对不齐表现",
+                "rr_pattern": "全程连续弥散云团，RR范围300-2000ms，无稳定窦性主带，各子段同质",
+                "label_reason": "全段RR趋势及Lorenz图均支持持续房颤样RR绝对不齐，无节律转换边界",
+                "boundary_confidence": "高"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态、时间占比及边界：全段约70分钟RR趋势显示，RR值在约300-2000ms范围内广泛弥散分布，无明显连续、稳定、可追踪的单一窦性主带。前20分钟（00:00-00:20）、中间25分钟（00:20-00:45）及后25分钟（00:45-01:09）三段放大图均呈现相似的宽散分布模式：RR点在400-1000ms区间密集，同时伴大量向上延伸至1200-2000ms的离散点，整体呈连续无规则的弥散云团状。各子段之间未见清晰的节律状态转换边界，全程维持相似的弥散特征。\n\n2. 不规则机制与工具图证据：Lorenz图（RRn/RRn+1）显示为沿对角线方向的宽大弥散云团，SD1=184.94ms，SD2=192.66ms，SD1/SD2=0.96≈1，提示各向同性弥散，无明确分离的簇、固定耦联臂或短长序列结构。这与房颤样RR绝对不齐的Lorenz特征一致。统计上，RMSSD=261.55ms，irregularity_index=0.419，short_rr_per_min=41.3，abrupt_change_per_min=28.9，均支持高频度、无规律的RR变异。全程6619个RR中无无效搏动，信号质量完好。\n\n3. 强弱边界及切分依据：全段视觉形态高度一致，均为连续弥散的房颤样RR绝对不齐表现，未见窦性主带恢复段、频发早搏成簇段或早搏密度显著起伏区。无强边界（房颤-非房颤转换）或持续非房颤状态切换的证据。因此无需切分。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "房颤样 RR 绝对不齐表现",
+          "candidate_findings": [],
+          "primary_hypothesis": "全程持续房颤样RR绝对不齐，无窦性主带恢复",
+          "hypothesis_confidence": 0.9,
+          "rhythm_description": "全段约70分钟表现为连续、宽散的RR绝对不齐，RR范围300-2000ms，无稳定可追踪的窦性主带。Lorenz图呈各向同性弥散云团（SD1/SD2≈1），无固定耦联或分簇结构。事件密度高（short RR 41.3/min，abrupt change 28.9/min），符合房颤样RR绝对不齐特征。",
+          "hypothesis_version": 1,
+          "ate_context": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/ate_context.json",
+          "regional_rhythm_label": "房颤样 RR 绝对不齐表现"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "全程RR趋势呈连续弥散云团，无窦性主带",
+            "evidence_type": "visual_pattern",
+            "time_range": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "全段及三段放大图均显示RR点在400-1000ms密集区广泛弥散，伴大量向上离散点，无连续主带",
+            "confidence": 0.9
+          },
+          {
+            "finding": "Lorenz图各向同性弥散，无分簇或固定耦联",
+            "evidence_type": "lorenz_geometry",
+            "time_range": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "source_tool": "get_lorenz_plot",
+            "description": "SD1=184.94ms, SD2=192.66ms, SD1/SD2=0.96，呈沿对角线宽大云团，不支持早搏样固定耦联或窦性主带",
+            "confidence": 0.9
+          },
+          {
+            "finding": "高频率RR变异与短RR事件",
+            "evidence_type": "event_density",
+            "time_range": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "source_tool": "node_statistics",
+            "description": "short_rr_per_min=41.3, abrupt_change_per_min=28.9, RMSSD=261.55ms, irregularity_index=0.419，支持绝对不齐机制",
+            "confidence": 0.85
+          }
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "parameters": {},
+            "output_id": "figure_00001",
+            "timestamp": "2026-12-29T20:37:41",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 00:20:00"
+            ],
+            "parameters": {},
+            "output_id": "figure_00005",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:20:00",
+              "2025-01-01 00:45:00"
+            ],
+            "parameters": {},
+            "output_id": "figure_00006",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:45:00",
+              "2025-01-01 01:09:53.736"
+            ],
+            "parameters": {},
+            "output_id": "figure_00007",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_lorenz_plot",
+            "input_interval": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "parameters": {},
+            "output_id": "figure_00008",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 1,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [
+            "figure_00001",
+            "tool_output_00002",
+            "llm_raw_response_00009"
+          ],
+          "revision_history": []
+        },
+        "context_log": [],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    }
+  ],
+  "leaf_nodes": [
+    {
+      "node_id": "root",
+      "parent_id": null,
+      "prev_sibling_id": null,
+      "children": [],
+      "depth": 0,
+      "start_time": "2025-01-01 00:00:01.256",
+      "end_time": "2025-01-01 01:09:53.736",
+      "start_ms": 0,
+      "end_ms": 4192480,
+      "mode": "leaf_resolution",
+      "node_type": "leaf",
+      "state": "open",
+      "decision": "CONFIRM_LEAF",
+      "confidence": "高",
+      "decision_reason": "全段约70分钟RR趋势视觉形态高度一致，均为连续弥散的房颤样RR绝对不齐表现。三段放大图（00:00-00:20、00:20-00:45、00:45-01:09）均未见窦性主带恢复、频发早搏成簇或早搏密度显著变化。Lorenz图呈各向同性弥散云团（SD1/SD2≈1），不支持早搏样固定耦联或窦性主导结构。信号质量完好（valid_ratio=1）。无强边界或持续非房颤状态切换证据，因此确认为同质叶节点，无需切分。",
+      "memory": {
+        "interval": {
+          "start_time": "2025-01-01 00:00:01.256",
+          "end_time": "2025-01-01 01:09:53.736",
+          "start_ms": 0,
+          "end_ms": 4192480,
+          "duration_ms": 4192480,
+          "depth": 0
+        },
+        "observations": [
+          {
+            "rr_summary": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "rr_count": 6619,
+              "rr_min_ms": 304,
+              "rr_max_ms": 2912,
+              "rr_mean_ms": 633.5,
+              "rr_median_ms": 624,
+              "q25_ms": 484,
+              "q75_ms": 740,
+              "iqr_ms": 256,
+              "niqr": 0.4103,
+              "rmssd_ms": 261.55,
+              "irregularity_index": 0.4191
+            },
+            "hr_summary": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "hr_count": 6619,
+              "hr_min_bpm": 20.6,
+              "hr_max_bpm": 197.37,
+              "hr_mean_bpm": 102.47,
+              "hr_median_bpm": 96.15,
+              "hr_q25_bpm": 81.08,
+              "hr_q75_bpm": 123.97
+            },
+            "sqi_summary": {
+              "source": "preprocess_valid_flag",
+              "rr_count": 6619,
+              "beat_count": 6619,
+              "valid_beat_count": 6619,
+              "invalid_beat_count": 0,
+              "valid_ratio": 1
+            },
+            "preliminary_label_distribution": {},
+            "event_density_summary": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "duration_minutes": 69.87,
+              "rr_count": 6619,
+              "short_rr_count": 2888,
+              "long_rr_count": 61,
+              "very_long_rr_count": 7,
+              "abrupt_rr_change_count": 2018,
+              "short_rr_per_min": 41.3311,
+              "long_rr_per_min": 0.873,
+              "abrupt_change_per_min": 28.8803
+            },
+            "lorenz_features": {
+              "start": "2025-01-01 00:00:01.256",
+              "end": "2025-01-01 01:09:53.736",
+              "rr_pair_count": 6618,
+              "sd1_ms": 184.94,
+              "sd2_ms": 192.66,
+              "sd1_sd2_ratio": 0.9599
+            },
+            "candidate_boundaries": [],
+            "candidate_evidences": [],
+            "evidence_windows": [
+              {
+                "index": 0,
+                "start": "2025-01-01 00:00:01.256",
+                "end": "2025-01-01 00:05:01.256",
+                "rr_count": 524,
+                "sufficient": true,
+                "center_ms": 516.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.02862595419847328,
+                "inner_slope_ms_per_min": -1.2318906403288108
+              },
+              {
+                "index": 1,
+                "start": "2025-01-01 00:01:01.256",
+                "end": "2025-01-01 00:06:01.256",
+                "rr_count": 528,
+                "sufficient": true,
+                "center_ms": 512.0,
+                "width_ms": 233.0,
+                "outlier_ratio": 0.028409090909090908,
+                "inner_slope_ms_per_min": 15.614137254846499
+              },
+              {
+                "index": 2,
+                "start": "2025-01-01 00:02:01.256",
+                "end": "2025-01-01 00:07:01.256",
+                "rr_count": 517,
+                "sufficient": true,
+                "center_ms": 524.0,
+                "width_ms": 244.0,
+                "outlier_ratio": 0.025145067698259187,
+                "inner_slope_ms_per_min": 7.19691838626902
+              },
+              {
+                "index": 3,
+                "start": "2025-01-01 00:03:01.256",
+                "end": "2025-01-01 00:08:01.256",
+                "rr_count": 505,
+                "sufficient": true,
+                "center_ms": 572.0,
+                "width_ms": 260.0,
+                "outlier_ratio": 0.011881188118811881,
+                "inner_slope_ms_per_min": 5.1332679648605515
+              },
+              {
+                "index": 4,
+                "start": "2025-01-01 00:04:01.256",
+                "end": "2025-01-01 00:09:01.256",
+                "rr_count": 498,
+                "sufficient": true,
+                "center_ms": 590.0,
+                "width_ms": 276.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": 12.557100472048228
+              },
+              {
+                "index": 5,
+                "start": "2025-01-01 00:05:01.256",
+                "end": "2025-01-01 00:10:01.256",
+                "rr_count": 497,
+                "sufficient": true,
+                "center_ms": 592.0,
+                "width_ms": 268.0,
+                "outlier_ratio": 0.002012072434607646,
+                "inner_slope_ms_per_min": 4.695990823118502
+              },
+              {
+                "index": 6,
+                "start": "2025-01-01 00:06:01.256",
+                "end": "2025-01-01 00:11:01.256",
+                "rr_count": 496,
+                "sufficient": true,
+                "center_ms": 592.0,
+                "width_ms": 273.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -0.6986478207963179
+              },
+              {
+                "index": 7,
+                "start": "2025-01-01 00:07:01.256",
+                "end": "2025-01-01 00:12:01.256",
+                "rr_count": 491,
+                "sufficient": true,
+                "center_ms": 600.0,
+                "width_ms": 264.0,
+                "outlier_ratio": 0.0,
+                "inner_slope_ms_per_min": -6.321304534299055
+              },
+              {
+                "index": 8,
+                "start": "2025-01-01 00:08:01.256",
+                "end": "2025-01-01 00:13:01.256",
+                "rr_count": 483,
+                "sufficient": true,
+                "center_ms": 608.0,
+                "width_ms": 258.0,
+                "outlier_ratio": 0.006211180124223602,
+                "inner_slope_ms_per_min": 7.978797829262184
+              },
+              {
+                "index": 9,
+                "start": "2025-01-01 00:09:01.256",
+                "end": "2025-01-01 00:14:01.256",
+                "rr_count": 475,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.01263157894736842,
+                "inner_slope_ms_per_min": 28.179481027119017
+              },
+              {
+                "index": 10,
+                "start": "2025-01-01 00:10:01.256",
+                "end": "2025-01-01 00:15:01.256",
+                "rr_count": 470,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 255.0,
+                "outlier_ratio": 0.01702127659574468,
+                "inner_slope_ms_per_min": 11.272971984744277
+              },
+              {
+                "index": 11,
+                "start": "2025-01-01 00:11:01.256",
+                "end": "2025-01-01 00:16:01.256",
+                "rr_count": 463,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 256.0,
+                "outlier_ratio": 0.01511879049676026,
+                "inner_slope_ms_per_min": 1.7644725158876073
+              },
+              {
+                "index": 12,
+                "start": "2025-01-01 00:12:01.256",
+                "end": "2025-01-01 00:17:01.256",
+                "rr_count": 456,
+                "sufficient": true,
+                "center_ms": 648.0,
+                "width_ms": 260.0,
+                "outlier_ratio": 0.019736842105263157,
+                "inner_slope_ms_per_min": -9.602214012163774
+              },
+              {
+                "index": 13,
+                "start": "2025-01-01 00:13:01.256",
+                "end": "2025-01-01 00:18:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 646.0,
+                "width_ms": 261.0,
+                "outlier_ratio": 0.017391304347826087,
+                "inner_slope_ms_per_min": -3.7885893064766356
+              },
+              {
+                "index": 14,
+                "start": "2025-01-01 00:14:01.256",
+                "end": "2025-01-01 00:19:01.256",
+                "rr_count": 469,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.01279317697228145,
+                "inner_slope_ms_per_min": 2.2153080600520587
+              },
+              {
+                "index": 15,
+                "start": "2025-01-01 00:15:01.256",
+                "end": "2025-01-01 00:20:01.256",
+                "rr_count": 469,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.010660980810234541,
+                "inner_slope_ms_per_min": -7.526773811362864
+              },
+              {
+                "index": 16,
+                "start": "2025-01-01 00:16:01.256",
+                "end": "2025-01-01 00:21:01.256",
+                "rr_count": 471,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 224.0,
+                "outlier_ratio": 0.012738853503184714,
+                "inner_slope_ms_per_min": -5.177823292489505
+              },
+              {
+                "index": 17,
+                "start": "2025-01-01 00:17:01.256",
+                "end": "2025-01-01 00:22:01.256",
+                "rr_count": 464,
+                "sufficient": true,
+                "center_ms": 628.0,
+                "width_ms": 249.0,
+                "outlier_ratio": 0.01939655172413793,
+                "inner_slope_ms_per_min": 14.998483674517608
+              },
+              {
+                "index": 18,
+                "start": "2025-01-01 00:18:01.256",
+                "end": "2025-01-01 00:23:01.256",
+                "rr_count": 461,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.021691973969631236,
+                "inner_slope_ms_per_min": 16.101236904282896
+              },
+              {
+                "index": 19,
+                "start": "2025-01-01 00:19:01.256",
+                "end": "2025-01-01 00:24:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 632.0,
+                "width_ms": 246.0,
+                "outlier_ratio": 0.02608695652173913,
+                "inner_slope_ms_per_min": 6.625773869326673
+              },
+              {
+                "index": 20,
+                "start": "2025-01-01 00:20:01.256",
+                "end": "2025-01-01 00:25:01.256",
+                "rr_count": 454,
+                "sufficient": true,
+                "center_ms": 644.0,
+                "width_ms": 237.0,
+                "outlier_ratio": 0.02643171806167401,
+                "inner_slope_ms_per_min": -1.5168384988133803
+              },
+              {
+                "index": 21,
+                "start": "2025-01-01 00:21:01.256",
+                "end": "2025-01-01 00:26:01.256",
+                "rr_count": 453,
+                "sufficient": true,
+                "center_ms": 652.0,
+                "width_ms": 256.0,
+                "outlier_ratio": 0.02207505518763797,
+                "inner_slope_ms_per_min": -13.130697589174202
+              },
+              {
+                "index": 22,
+                "start": "2025-01-01 00:22:01.256",
+                "end": "2025-01-01 00:27:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 656.0,
+                "width_ms": 205.0,
+                "outlier_ratio": 0.015217391304347827,
+                "inner_slope_ms_per_min": -0.6922964023264802
+              },
+              {
+                "index": 23,
+                "start": "2025-01-01 00:23:01.256",
+                "end": "2025-01-01 00:28:01.256",
+                "rr_count": 463,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 200.0,
+                "outlier_ratio": 0.01511879049676026,
+                "inner_slope_ms_per_min": 3.2064835085136782
+              },
+              {
+                "index": 24,
+                "start": "2025-01-01 00:24:01.256",
+                "end": "2025-01-01 00:29:01.256",
+                "rr_count": 458,
+                "sufficient": true,
+                "center_ms": 668.0,
+                "width_ms": 194.0,
+                "outlier_ratio": 0.015283842794759825,
+                "inner_slope_ms_per_min": 3.0706662046984774
+              },
+              {
+                "index": 25,
+                "start": "2025-01-01 00:25:01.256",
+                "end": "2025-01-01 00:30:01.256",
+                "rr_count": 456,
+                "sufficient": true,
+                "center_ms": 666.0,
+                "width_ms": 201.0,
+                "outlier_ratio": 0.015350877192982455,
+                "inner_slope_ms_per_min": 7.500998006034787
+              },
+              {
+                "index": 26,
+                "start": "2025-01-01 00:26:01.256",
+                "end": "2025-01-01 00:31:01.256",
+                "rr_count": 453,
+                "sufficient": true,
+                "center_ms": 664.0,
+                "width_ms": 200.0,
+                "outlier_ratio": 0.019867549668874173,
+                "inner_slope_ms_per_min": 2.1832346042664055
+              },
+              {
+                "index": 27,
+                "start": "2025-01-01 00:27:01.256",
+                "end": "2025-01-01 00:32:01.256",
+                "rr_count": 452,
+                "sufficient": true,
+                "center_ms": 662.0,
+                "width_ms": 220.0,
+                "outlier_ratio": 0.015486725663716814,
+                "inner_slope_ms_per_min": 2.3804675083018814
+              },
+              {
+                "index": 28,
+                "start": "2025-01-01 00:28:01.256",
+                "end": "2025-01-01 00:33:01.256",
+                "rr_count": 450,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 219.0,
+                "outlier_ratio": 0.013333333333333334,
+                "inner_slope_ms_per_min": -4.251797613039872
+              },
+              {
+                "index": 29,
+                "start": "2025-01-01 00:29:01.256",
+                "end": "2025-01-01 00:34:01.256",
+                "rr_count": 449,
+                "sufficient": true,
+                "center_ms": 664.0,
+                "width_ms": 212.0,
+                "outlier_ratio": 0.013363028953229399,
+                "inner_slope_ms_per_min": 1.9101583506021116
+              },
+              {
+                "index": 30,
+                "start": "2025-01-01 00:30:01.256",
+                "end": "2025-01-01 00:35:01.256",
+                "rr_count": 451,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 214.0,
+                "outlier_ratio": 0.013303769401330377,
+                "inner_slope_ms_per_min": 1.3112758574597752
+              },
+              {
+                "index": 31,
+                "start": "2025-01-01 00:31:01.256",
+                "end": "2025-01-01 00:36:01.256",
+                "rr_count": 449,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 180.0,
+                "outlier_ratio": 0.0334075723830735,
+                "inner_slope_ms_per_min": 1.0552300089816464
+              },
+              {
+                "index": 32,
+                "start": "2025-01-01 00:32:01.256",
+                "end": "2025-01-01 00:37:01.256",
+                "rr_count": 445,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 212.0,
+                "outlier_ratio": 0.02247191011235955,
+                "inner_slope_ms_per_min": 4.936489518161324
+              },
+              {
+                "index": 33,
+                "start": "2025-01-01 00:33:01.256",
+                "end": "2025-01-01 00:38:01.256",
+                "rr_count": 444,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 213.0,
+                "outlier_ratio": 0.024774774774774775,
+                "inner_slope_ms_per_min": -1.8632896579852474
+              },
+              {
+                "index": 34,
+                "start": "2025-01-01 00:34:01.256",
+                "end": "2025-01-01 00:39:01.256",
+                "rr_count": 445,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 232.0,
+                "outlier_ratio": 0.02247191011235955,
+                "inner_slope_ms_per_min": 1.3545711922709094
+              },
+              {
+                "index": 35,
+                "start": "2025-01-01 00:35:01.256",
+                "end": "2025-01-01 00:40:01.256",
+                "rr_count": 443,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 234.0,
+                "outlier_ratio": 0.02708803611738149,
+                "inner_slope_ms_per_min": -3.7362755875482367
+              },
+              {
+                "index": 36,
+                "start": "2025-01-01 00:36:01.256",
+                "end": "2025-01-01 00:41:01.256",
+                "rr_count": 446,
+                "sufficient": true,
+                "center_ms": 654.0,
+                "width_ms": 244.0,
+                "outlier_ratio": 0.02242152466367713,
+                "inner_slope_ms_per_min": -9.434332375444903
+              },
+              {
+                "index": 37,
+                "start": "2025-01-01 00:37:01.256",
+                "end": "2025-01-01 00:42:01.256",
+                "rr_count": 451,
+                "sufficient": true,
+                "center_ms": 656.0,
+                "width_ms": 230.0,
+                "outlier_ratio": 0.015521064301552107,
+                "inner_slope_ms_per_min": -1.9497797501130878
+              },
+              {
+                "index": 38,
+                "start": "2025-01-01 00:38:01.256",
+                "end": "2025-01-01 00:43:01.256",
+                "rr_count": 451,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 234.0,
+                "outlier_ratio": 0.011086474501108648,
+                "inner_slope_ms_per_min": -2.906245789105388
+              },
+              {
+                "index": 39,
+                "start": "2025-01-01 00:39:01.256",
+                "end": "2025-01-01 00:44:01.256",
+                "rr_count": 449,
+                "sufficient": true,
+                "center_ms": 660.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.015590200445434299,
+                "inner_slope_ms_per_min": 3.1640161439259678
+              },
+              {
+                "index": 40,
+                "start": "2025-01-01 00:40:01.256",
+                "end": "2025-01-01 00:45:01.256",
+                "rr_count": 444,
+                "sufficient": true,
+                "center_ms": 666.0,
+                "width_ms": 257.0,
+                "outlier_ratio": 0.018018018018018018,
+                "inner_slope_ms_per_min": 18.731145586198238
+              },
+              {
+                "index": 41,
+                "start": "2025-01-01 00:41:01.256",
+                "end": "2025-01-01 00:46:01.256",
+                "rr_count": 440,
+                "sufficient": true,
+                "center_ms": 668.0,
+                "width_ms": 273.0,
+                "outlier_ratio": 0.020454545454545454,
+                "inner_slope_ms_per_min": 9.816623294373143
+              },
+              {
+                "index": 42,
+                "start": "2025-01-01 00:42:01.256",
+                "end": "2025-01-01 00:47:01.256",
+                "rr_count": 445,
+                "sufficient": true,
+                "center_ms": 664.0,
+                "width_ms": 272.0,
+                "outlier_ratio": 0.020224719101123594,
+                "inner_slope_ms_per_min": -6.326873983909933
+              },
+              {
+                "index": 43,
+                "start": "2025-01-01 00:43:01.256",
+                "end": "2025-01-01 00:48:01.256",
+                "rr_count": 453,
+                "sufficient": true,
+                "center_ms": 656.0,
+                "width_ms": 264.0,
+                "outlier_ratio": 0.024282560706401765,
+                "inner_slope_ms_per_min": -21.29834877278812
+              },
+              {
+                "index": 44,
+                "start": "2025-01-01 00:44:01.256",
+                "end": "2025-01-01 00:49:01.256",
+                "rr_count": 460,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 257.0,
+                "outlier_ratio": 0.02608695652173913,
+                "inner_slope_ms_per_min": -21.967728033584624
+              },
+              {
+                "index": 45,
+                "start": "2025-01-01 00:45:01.256",
+                "end": "2025-01-01 00:50:01.256",
+                "rr_count": 470,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 246.0,
+                "outlier_ratio": 0.023404255319148935,
+                "inner_slope_ms_per_min": -6.14153798853758
+              },
+              {
+                "index": 46,
+                "start": "2025-01-01 00:46:01.256",
+                "end": "2025-01-01 00:51:01.256",
+                "rr_count": 482,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 239.0,
+                "outlier_ratio": 0.012448132780082987,
+                "inner_slope_ms_per_min": -2.9840079983005108
+              },
+              {
+                "index": 47,
+                "start": "2025-01-01 00:47:01.256",
+                "end": "2025-01-01 00:52:01.256",
+                "rr_count": 484,
+                "sufficient": true,
+                "center_ms": 614.0,
+                "width_ms": 232.0,
+                "outlier_ratio": 0.012396694214876033,
+                "inner_slope_ms_per_min": -1.1093528796933783
+              },
+              {
+                "index": 48,
+                "start": "2025-01-01 00:48:01.256",
+                "end": "2025-01-01 00:53:01.256",
+                "rr_count": 488,
+                "sufficient": true,
+                "center_ms": 604.0,
+                "width_ms": 229.0,
+                "outlier_ratio": 0.014344262295081968,
+                "inner_slope_ms_per_min": -8.731761954351121
+              },
+              {
+                "index": 49,
+                "start": "2025-01-01 00:49:01.256",
+                "end": "2025-01-01 00:54:01.256",
+                "rr_count": 492,
+                "sufficient": true,
+                "center_ms": 606.0,
+                "width_ms": 232.0,
+                "outlier_ratio": 0.008130081300813009,
+                "inner_slope_ms_per_min": -4.272551681777085
+              },
+              {
+                "index": 50,
+                "start": "2025-01-01 00:50:01.256",
+                "end": "2025-01-01 00:55:01.256",
+                "rr_count": 499,
+                "sufficient": true,
+                "center_ms": 596.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.002004008016032064,
+                "inner_slope_ms_per_min": -1.05381113785674
+              },
+              {
+                "index": 51,
+                "start": "2025-01-01 00:51:01.256",
+                "end": "2025-01-01 00:56:01.256",
+                "rr_count": 498,
+                "sufficient": true,
+                "center_ms": 612.0,
+                "width_ms": 228.0,
+                "outlier_ratio": 0.004016064257028112,
+                "inner_slope_ms_per_min": -2.8668011653337073
+              },
+              {
+                "index": 52,
+                "start": "2025-01-01 00:52:01.256",
+                "end": "2025-01-01 00:57:01.256",
+                "rr_count": 496,
+                "sufficient": true,
+                "center_ms": 608.0,
+                "width_ms": 225.0,
+                "outlier_ratio": 0.008064516129032258,
+                "inner_slope_ms_per_min": 5.38124673197507
+              },
+              {
+                "index": 53,
+                "start": "2025-01-01 00:53:01.256",
+                "end": "2025-01-01 00:58:01.256",
+                "rr_count": 495,
+                "sufficient": true,
+                "center_ms": 604.0,
+                "width_ms": 236.0,
+                "outlier_ratio": 0.00808080808080808,
+                "inner_slope_ms_per_min": -1.0139913806694412
+              },
+              {
+                "index": 54,
+                "start": "2025-01-01 00:54:01.256",
+                "end": "2025-01-01 00:59:01.256",
+                "rr_count": 488,
+                "sufficient": true,
+                "center_ms": 612.0,
+                "width_ms": 241.0,
+                "outlier_ratio": 0.014344262295081968,
+                "inner_slope_ms_per_min": 11.016444078100422
+              },
+              {
+                "index": 55,
+                "start": "2025-01-01 00:55:01.256",
+                "end": "2025-01-01 01:00:01.256",
+                "rr_count": 482,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.01867219917012448,
+                "inner_slope_ms_per_min": 9.477232609571796
+              },
+              {
+                "index": 56,
+                "start": "2025-01-01 00:56:01.256",
+                "end": "2025-01-01 01:01:01.256",
+                "rr_count": 483,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 264.0,
+                "outlier_ratio": 0.012422360248447204,
+                "inner_slope_ms_per_min": -0.2623271037051211
+              },
+              {
+                "index": 57,
+                "start": "2025-01-01 00:57:01.256",
+                "end": "2025-01-01 01:02:01.256",
+                "rr_count": 480,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 276.0,
+                "outlier_ratio": 0.010416666666666666,
+                "inner_slope_ms_per_min": 4.039027283141464
+              },
+              {
+                "index": 58,
+                "start": "2025-01-01 00:58:01.256",
+                "end": "2025-01-01 01:03:01.256",
+                "rr_count": 472,
+                "sufficient": true,
+                "center_ms": 636.0,
+                "width_ms": 280.0,
+                "outlier_ratio": 0.01059322033898305,
+                "inner_slope_ms_per_min": -0.5242255031129551
+              },
+              {
+                "index": 59,
+                "start": "2025-01-01 00:59:01.256",
+                "end": "2025-01-01 01:04:01.256",
+                "rr_count": 479,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 282.0,
+                "outlier_ratio": 0.006263048016701462,
+                "inner_slope_ms_per_min": 1.7067953588719387
+              },
+              {
+                "index": 60,
+                "start": "2025-01-01 01:00:01.256",
+                "end": "2025-01-01 01:05:01.256",
+                "rr_count": 478,
+                "sufficient": true,
+                "center_ms": 618.0,
+                "width_ms": 284.0,
+                "outlier_ratio": 0.008368200836820083,
+                "inner_slope_ms_per_min": 5.4826779047378595
+              },
+              {
+                "index": 61,
+                "start": "2025-01-01 01:01:01.256",
+                "end": "2025-01-01 01:06:01.256",
+                "rr_count": 476,
+                "sufficient": true,
+                "center_ms": 624.0,
+                "width_ms": 272.0,
+                "outlier_ratio": 0.008403361344537815,
+                "inner_slope_ms_per_min": -4.952747228801208
+              },
+              {
+                "index": 62,
+                "start": "2025-01-01 01:02:01.256",
+                "end": "2025-01-01 01:07:01.256",
+                "rr_count": 478,
+                "sufficient": true,
+                "center_ms": 616.0,
+                "width_ms": 263.0,
+                "outlier_ratio": 0.010460251046025104,
+                "inner_slope_ms_per_min": -1.2344404351163458
+              },
+              {
+                "index": 63,
+                "start": "2025-01-01 01:03:01.256",
+                "end": "2025-01-01 01:08:01.256",
+                "rr_count": 485,
+                "sufficient": true,
+                "center_ms": 612.0,
+                "width_ms": 256.0,
+                "outlier_ratio": 0.010309278350515464,
+                "inner_slope_ms_per_min": -2.9178729602301186
+              },
+              {
+                "index": 64,
+                "start": "2025-01-01 01:04:01.256",
+                "end": "2025-01-01 01:09:01.256",
+                "rr_count": 490,
+                "sufficient": true,
+                "center_ms": 608.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.01020408163265306,
+                "inner_slope_ms_per_min": -11.999056666152246
+              },
+              {
+                "index": 65,
+                "start": "2025-01-01 01:05:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 482,
+                "sufficient": true,
+                "center_ms": 604.0,
+                "width_ms": 248.0,
+                "outlier_ratio": 0.008298755186721992,
+                "inner_slope_ms_per_min": -4.116017763656308
+              },
+              {
+                "index": 66,
+                "start": "2025-01-01 01:06:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 384,
+                "sufficient": true,
+                "center_ms": 596.0,
+                "width_ms": 257.0,
+                "outlier_ratio": 0.010416666666666666,
+                "inner_slope_ms_per_min": -4.833210354792379
+              },
+              {
+                "index": 67,
+                "start": "2025-01-01 01:07:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 289,
+                "sufficient": true,
+                "center_ms": 576.0,
+                "width_ms": 252.0,
+                "outlier_ratio": 0.006920415224913495,
+                "inner_slope_ms_per_min": 11.627035056155062
+              },
+              {
+                "index": 68,
+                "start": "2025-01-01 01:08:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 189,
+                "sufficient": true,
+                "center_ms": 572.0,
+                "width_ms": 240.0,
+                "outlier_ratio": 0.005291005291005291,
+                "inner_slope_ms_per_min": 36.75740525120875
+              },
+              {
+                "index": 69,
+                "start": "2025-01-01 01:09:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "rr_count": 86,
+                "sufficient": true,
+                "center_ms": 590.0,
+                "width_ms": 254.0,
+                "outlier_ratio": 0.011627906976744186,
+                "inner_slope_ms_per_min": 15.544489794993286
+              }
+            ],
+            "raw_tool_output_ids": [
+              "tool_output_00002"
+            ],
+            "figure_ids": [
+              "figure_00001"
+            ]
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:00:01.256",
+            "end": "2025-01-01 00:20:00",
+            "artifact_id": "figure_00005",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_rr_trend_20250101_000001_20250101_002000_rr_trend.png",
+            "image_path": "get_rr_trend_20250101_000001_20250101_002000_rr_trend.png",
+            "rr_count": 1959
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:20:00",
+            "end": "2025-01-01 00:45:00",
+            "artifact_id": "figure_00006",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_rr_trend_20250101_002000_20250101_004500_rr_trend.png",
+            "image_path": "get_rr_trend_20250101_002000_20250101_004500_rr_trend.png",
+            "rr_count": 2247
+          },
+          {
+            "ok": true,
+            "tool": "get_rr_trend",
+            "start": "2025-01-01 00:45:00",
+            "end": "2025-01-01 01:09:53.736",
+            "artifact_id": "figure_00007",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_rr_trend_20250101_004500_20250101_010953_rr_trend.png",
+            "image_path": "get_rr_trend_20250101_004500_20250101_010953_rr_trend.png",
+            "rr_count": 2413
+          },
+          {
+            "ok": true,
+            "tool": "get_lorenz_plot",
+            "start": "2025-01-01 00:00:01.256",
+            "end": "2025-01-01 01:09:53.736",
+            "artifact_id": "figure_00008",
+            "figure": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/figures/get_lorenz_plot_20250101_000001_20250101_010953_lorenz.png",
+            "image_path": "get_lorenz_plot_20250101_000001_20250101_010953_lorenz.png",
+            "rr_count": 6619
+          },
+          {
+            "type": "llm_visual_regimes",
+            "visual_regimes": [
+              {
+                "start": "2025-01-01 00:00:01.256",
+                "end": "2025-01-01 01:09:53.736",
+                "regional_rhythm_label": "房颤样 RR 绝对不齐表现",
+                "rr_pattern": "全程连续弥散云团，RR范围300-2000ms，无稳定窦性主带，各子段同质",
+                "label_reason": "全段RR趋势及Lorenz图均支持持续房颤样RR绝对不齐，无节律转换边界",
+                "boundary_confidence": "高"
+              }
+            ]
+          },
+          {
+            "type": "llm_visual_observation",
+            "visual_observation": "1. 主导形态、时间占比及边界：全段约70分钟RR趋势显示，RR值在约300-2000ms范围内广泛弥散分布，无明显连续、稳定、可追踪的单一窦性主带。前20分钟（00:00-00:20）、中间25分钟（00:20-00:45）及后25分钟（00:45-01:09）三段放大图均呈现相似的宽散分布模式：RR点在400-1000ms区间密集，同时伴大量向上延伸至1200-2000ms的离散点，整体呈连续无规则的弥散云团状。各子段之间未见清晰的节律状态转换边界，全程维持相似的弥散特征。\n\n2. 不规则机制与工具图证据：Lorenz图（RRn/RRn+1）显示为沿对角线方向的宽大弥散云团，SD1=184.94ms，SD2=192.66ms，SD1/SD2=0.96≈1，提示各向同性弥散，无明确分离的簇、固定耦联臂或短长序列结构。这与房颤样RR绝对不齐的Lorenz特征一致。统计上，RMSSD=261.55ms，irregularity_index=0.419，short_rr_per_min=41.3，abrupt_change_per_min=28.9，均支持高频度、无规律的RR变异。全程6619个RR中无无效搏动，信号质量完好。\n\n3. 强弱边界及切分依据：全段视觉形态高度一致，均为连续弥散的房颤样RR绝对不齐表现，未见窦性主带恢复段、频发早搏成簇段或早搏密度显著起伏区。无强边界（房颤-非房颤转换）或持续非房颤状态切换的证据。因此无需切分。"
+          }
+        ],
+        "regional_summary": {
+          "dominant_rhythm": "房颤样 RR 绝对不齐表现",
+          "candidate_findings": [],
+          "primary_hypothesis": "全程持续房颤样RR绝对不齐，无窦性主带恢复",
+          "hypothesis_confidence": 0.9,
+          "rhythm_description": "全段约70分钟表现为连续、宽散的RR绝对不齐，RR范围300-2000ms，无稳定可追踪的窦性主带。Lorenz图呈各向同性弥散云团（SD1/SD2≈1），无固定耦联或分簇结构。事件密度高（short RR 41.3/min，abrupt change 28.9/min），符合房颤样RR绝对不齐特征。",
+          "hypothesis_version": 1,
+          "ate_context": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository/nodes/root/ate_context.json",
+          "regional_rhythm_label": "房颤样 RR 绝对不齐表现"
+        },
+        "supporting_evidence": [
+          {
+            "finding": "全程RR趋势呈连续弥散云团，无窦性主带",
+            "evidence_type": "visual_pattern",
+            "time_range": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "source_tool": "get_rr_trend",
+            "description": "全段及三段放大图均显示RR点在400-1000ms密集区广泛弥散，伴大量向上离散点，无连续主带",
+            "confidence": 0.9
+          },
+          {
+            "finding": "Lorenz图各向同性弥散，无分簇或固定耦联",
+            "evidence_type": "lorenz_geometry",
+            "time_range": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "source_tool": "get_lorenz_plot",
+            "description": "SD1=184.94ms, SD2=192.66ms, SD1/SD2=0.96，呈沿对角线宽大云团，不支持早搏样固定耦联或窦性主带",
+            "confidence": 0.9
+          },
+          {
+            "finding": "高频率RR变异与短RR事件",
+            "evidence_type": "event_density",
+            "time_range": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "source_tool": "node_statistics",
+            "description": "short_rr_per_min=41.3, abrupt_change_per_min=28.9, RMSSD=261.55ms, irregularity_index=0.419，支持绝对不齐机制",
+            "confidence": 0.85
+          }
+        ],
+        "artifact_refs": [
+          {
+            "tool_name": "node_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "parameters": {},
+            "output_id": "figure_00001",
+            "timestamp": "2026-12-29T20:37:41",
+            "reason_for_call": "Mandatory ATE node RR trend figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 00:20:00"
+            ],
+            "parameters": {},
+            "output_id": "figure_00005",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:20:00",
+              "2025-01-01 00:45:00"
+            ],
+            "parameters": {},
+            "output_id": "figure_00006",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_rr_trend",
+            "input_interval": [
+              "2025-01-01 00:45:00",
+              "2025-01-01 01:09:53.736"
+            ],
+            "parameters": {},
+            "output_id": "figure_00007",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          },
+          {
+            "tool_name": "get_lorenz_plot",
+            "input_interval": [
+              "2025-01-01 00:00:01.256",
+              "2025-01-01 01:09:53.736"
+            ],
+            "parameters": {},
+            "output_id": "figure_00008",
+            "timestamp": "2026-12-29T20:37:49",
+            "reason_for_call": "LLM requested interval figure"
+          }
+        ],
+        "unresolved_questions": [],
+        "provenance": {
+          "version": 1,
+          "created_by": "ate",
+          "last_updated_by": "ate",
+          "dirty": false,
+          "depends_on": [
+            "figure_00001",
+            "tool_output_00002",
+            "llm_raw_response_00009"
+          ],
+          "revision_history": []
+        },
+        "context_log": [],
+        "clinical_evidence": {
+          "classifications": [],
+          "events": []
+        }
+      },
+      "revision_history": []
+    }
+  ],
+  "uncertain_nodes": [],
+  "segmented_figure": "results/het_rr_trend.png",
+  "outputs": {
+    "het_tree": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/het_tree.json",
+    "het_leaves": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/het_leaves.json",
+    "het_uncertain_nodes": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/het_uncertain_nodes.json",
+    "data_repository_index": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/data_repository_index.json",
+    "report": "data_staging/runs/icentia11k_extra/p00230_s00/exploration/report.md"
+  },
+  "analysis_limitations": [],
+  "recording": "record.hea"
+}

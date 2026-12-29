@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 104658,
+  "prediction_count": 105467,
+  "matched_count": 104595,
+  "unmatched_truth_count": 63,
+  "unmatched_prediction_count": 872,
+  "abstained_u": 108,
+  "u_count": 177,
+  "tolerance_ms": 80.0,
+  "supported_matched": 104595,
+  "accuracy": 0.9519766719250442,
+  "per_class": {
+    "N": {
+      "support": 94790,
+      "precision": 0.9535839416795404,
+      "recall": 0.9963287266589302,
+      "f1": 0.974487821739781
+    },
+    "S": {
+      "support": 4504,
+      "precision": 0.9786096256684492,
+      "recall": 0.04063055062166963,
+      "f1": 0.07802174376465572
+    },
+    "V": {
+      "support": 3,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Af": {
+      "support": 5298,
+      "precision": 0.9408520349942944,
+      "recall": 0.9337485843714609,
+      "f1": 0.9372868510799546
+    }
+  },
+  "case_id": "ltafdb_06",
+  "dataset": "ltafdb",
+  "clinical_profile": "Paroxysmal AF + PACs + Sinus (25.3h, 5 leaves)",
+  "het_stats": {
+    "nodes": 10,
+    "leaves": 5,
+    "max_depth": 3
+  }
+}

@@ -1,0 +1,240 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Holter ECG Report</title>
+<style>
+body { margin: 0; background: #eee; font-family: "Arial Unicode MS", "PingFang SC", sans-serif; color: #111; }
+.page { width: 210mm; min-height: 297mm; margin: 12px auto; background: white; padding: 14mm; box-sizing: border-box; page-break-after: always; }
+.title { font-size: 26px; font-weight: 700; margin-bottom: 10px; }
+.center-title { text-align: center; font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+.box { border: 2px solid #777; padding: 8px 14px; margin-bottom: 8px; }
+.label { margin-right: 0.7em; }
+.patient-grid .label { display: inline-block; min-width: 9em; }
+.patient-grid { display: grid; grid-template-columns: 1fr 1fr; font-size: 13px; line-height: 1.65; }
+.stat-title { text-align: center; font-size: 18px; font-weight: 700; margin: 8px 0 4px; }
+.stat-box { border: 2px solid #777; font-size: 13px; line-height: 1.65; }
+.stat-row { display: grid; grid-template-columns: 1fr 1fr 1fr; padding: 8px 14px; }
+.stat-two { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid #999; padding: 8px 14px; gap: 28px; }
+.stat-one { border-top: 1px solid #999; padding: 8px 14px; }
+.conclusion-box { min-height: 76mm; }
+.sign-row { display: flex; justify-content: center; gap: 70px; margin-top: 20mm; }
+.line { display: inline-block; border-bottom: 1px solid #111; width: 160px; }
+.meta { font-size: 13px; line-height: 1.7; border-bottom: 1px solid #111; padding-bottom: 8px; }
+.summary-line { margin: 14px 0; font-size: 14px; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #111; border-right: 0; border-bottom: 0; margin: 10px 0 18px; }
+.cell { min-height: 44px; border-right: 1px solid #111; border-bottom: 1px solid #111; padding: 6px; font-size: 12px; }
+.cell b { display: block; font-size: 12px; }
+.section { font-weight: 700; font-size: 18px; margin: 16px 0 8px; }
+.diagnosis { white-space: pre-wrap; font-size: 14px; line-height: 1.75; }
+table { border-collapse: collapse; width: 100%; font-size: 12px; }
+th, td { border: 1px solid #111; padding: 5px 6px; text-align: left; }
+.strip { margin: 12px 0 24px; }
+.strip img { width: 100%; border: 1px solid #111; display: block; }
+.strip-title { font-size: 13px; margin-bottom: 6px; }
+.footer { margin-top: 14px; padding-top: 8px; border-top: 1px solid #111; display: flex; justify-content: space-between; font-size: 12px; }
+@media print { body { background: white; } .page { margin: 0; } }
+</style>
+</head>
+<body>
+<section class="page">
+  <div class="title">Holter ECG Report</div>
+  <div class="center-title">Patient Information</div>
+  <div class="box patient-grid">
+    <div>
+      <span class="label">Name</span>Case_02<br>
+      <span class="label">Sex</span>Male<br>
+      <span class="label">Age</span>Not provided<br>
+      <span class="label">Patient ID</span>CASE-02
+    </div>
+    <div>
+      <span class="label">Bed</span>Not provided<br>
+      <span class="label">Analysis Channels</span>Not provided<br>
+      <span class="label">Recording Time</span>2025-05-17 08:31:45<br>
+      <span class="label">Import Time</span>Not provided
+    </div>
+  </div>
+  <div class="stat-title">Recording Summary</div>
+  <div class="stat-box">
+    <div class="stat-row"><div>Total Beats: 85131</div><div>Duration: 23:35:19</div><div>Channels: 3</div></div>
+    <div class="stat-two">
+      <div>
+        <b>Heart Rate</b><br>
+        <span class="label">Minimum</span>45 bpm at 2025-05-18 04:58:31<br>
+        <span class="label">Maximum</span>136 bpm at 2025-05-17 12:10:45<br>
+        <span class="label">Mean</span>60 bpm
+      </div>
+      <div>
+        <b>Tachycardia / Bradycardia</b><br>
+        Total bradycardia duration: 06:57:05<br>
+        Total tachycardia duration: 00:00:12<br>
+        Longest bradycardia episode: 535 beats, 00:10:02 at 2025-05-18 00:43:31<br>
+        Longest tachycardia episode: 7 beats, 00:00:04 at 2025-05-17 19:56:47
+      </div>
+    </div>
+    <div class="stat-one">
+      <b>AF/AFL Episodes</b><br>
+      <span class="label">Total</span>0 episodes, 0 beats, duration 00:00:00<br>
+      <span class="label">Longest</span>--<br>
+      <b>Pauses (Long RR Intervals)</b><br>
+      <span class="label">Total</span>2
+    </div>
+    <div class="stat-two">
+      <div>
+        <b>Premature Ventricular Contractions (PVC)</b><br>
+        <span class="label">Isolated</span>4417<br>
+        <span class="label">Couplets</span>0<br>
+        <span class="label">VT runs</span>0<br><br>
+        <span class="label">Bigeminy</span>20<br>
+        <span class="label">Trigeminy</span>105<br>
+        <span class="label">Total</span>4417 (5.20%)
+      </div>
+      <div>
+        <b>Premature Atrial Contractions (PAC)</b><br>
+        <span class="label">Isolated</span>89<br>
+        <span class="label">Couplets</span>8<br>
+        <span class="label">AT runs</span>1<br>
+        <span class="label">Longest</span>19 beats, mean 88 bpm, 00:00:13 at 2025-05-18 03:30:10<br>
+        <span class="label">Maximum</span>19 beats, mean 88 bpm, 00:00:13 at 2025-05-18 03:30:10<br>
+        <span class="label">Bigeminy</span>0<br>
+        <span class="label">Trigeminy</span>0<br>
+        <span class="label">Total</span>124 (0.10%)
+      </div>
+    </div>
+    <div class="stat-one conclusion-box">
+      <b>Clinical Conclusions</b><br>
+      <div class="diagnosis">1. Recording time: 2025-05-17 08:31:45 to 2025-05-18 08:07:02. Sinus rhythm (overall ventricular rate 45-136 bpm, mean 60 bpm, sinus rate 37-117 bpm, mean 59 bpm). Total beats: 85131.
+
+2. Occasional PACs: 124, 0.1% of all beats. Isolated PACs: 89, bigeminy: 0 episodes, trigeminy: 0 episodes. PAC couplets: 8. Short runs of atrial tachycardia: 1 episode. Longest run: 19 atrial beats, mean atrial rate 88 bpm (at 2025-05-18 03:30:10). Fastest atrial run: 88 bpm, lasting 19 atrial beats (at 2025-05-18 03:30:10).
+
+3. Frequent unifocal PVCs: 4417, 5.2% of all beats. Isolated PVCs: 4417, bigeminy: 20 episodes, trigeminy: 105 episodes. PVC couplets: 0. Short runs of ventricular tachycardia: 0 episodes.</div>
+      <div class="sign-row"><span>Signature <span class="line"></span></span><span>Date <span class="line"></span></span></div>
+    </div>
+  </div>
+  <div style="text-align:center;font-size:12px;margin-top:8px;">Page 1</div>
+</section>
+
+<section class="page">
+  <div class="title">Hourly Statistics</div>
+  <table>
+    <thead><tr><th>Time</th><th>Beats</th><th>Minimum</th><th>Mean</th><th>Maximum</th><th>N</th><th>Af</th><th>S</th><th>V</th><th>U</th></tr></thead>
+    <tbody>
+    
+      <tr><td>05-17 08:00</td><td>1929</td><td>43</td><td>69</td><td>158</td><td>1926</td><td>0</td><td>0</td><td>0</td><td>3</td></tr>
+    
+      <tr><td>05-17 09:00</td><td>3819</td><td>37</td><td>66</td><td>158</td><td>3626</td><td>0</td><td>0</td><td>182</td><td>11</td></tr>
+    
+      <tr><td>05-17 10:00</td><td>3600</td><td>36</td><td>61</td><td>197</td><td>3513</td><td>0</td><td>0</td><td>78</td><td>9</td></tr>
+    
+      <tr><td>05-17 11:00</td><td>3435</td><td>35</td><td>59</td><td>152</td><td>3305</td><td>0</td><td>0</td><td>125</td><td>5</td></tr>
+    
+      <tr><td>05-17 12:00</td><td>3851</td><td>36</td><td>66</td><td>169</td><td>3770</td><td>0</td><td>0</td><td>60</td><td>21</td></tr>
+    
+      <tr><td>05-17 13:00</td><td>3614</td><td>33</td><td>61</td><td>164</td><td>3606</td><td>0</td><td>0</td><td>5</td><td>3</td></tr>
+    
+      <tr><td>05-17 14:00</td><td>3519</td><td>53</td><td>59</td><td>162</td><td>3512</td><td>0</td><td>0</td><td>0</td><td>7</td></tr>
+    
+      <tr><td>05-17 15:00</td><td>3502</td><td>45</td><td>59</td><td>167</td><td>3477</td><td>0</td><td>0</td><td>18</td><td>7</td></tr>
+    
+      <tr><td>05-17 16:00</td><td>3705</td><td>39</td><td>63</td><td>190</td><td>3627</td><td>0</td><td>0</td><td>70</td><td>8</td></tr>
+    
+      <tr><td>05-17 17:00</td><td>3641</td><td>38</td><td>65</td><td>194</td><td>3362</td><td>0</td><td>0</td><td>247</td><td>32</td></tr>
+    
+      <tr><td>05-17 18:00</td><td>3906</td><td>37</td><td>69</td><td>169</td><td>3564</td><td>0</td><td>6</td><td>311</td><td>25</td></tr>
+    
+      <tr><td>05-17 19:00</td><td>3842</td><td>40</td><td>65</td><td>197</td><td>3799</td><td>0</td><td>16</td><td>0</td><td>27</td></tr>
+    
+      <tr><td>05-17 20:00</td><td>3790</td><td>41</td><td>65</td><td>194</td><td>3714</td><td>0</td><td>34</td><td>29</td><td>13</td></tr>
+    
+      <tr><td>05-17 21:00</td><td>3695</td><td>19</td><td>62</td><td>197</td><td>3688</td><td>0</td><td>0</td><td>0</td><td>7</td></tr>
+    
+      <tr><td>05-17 22:00</td><td>3517</td><td>32</td><td>62</td><td>150</td><td>3245</td><td>0</td><td>0</td><td>271</td><td>1</td></tr>
+    
+      <tr><td>05-17 23:00</td><td>3327</td><td>19</td><td>56</td><td>112</td><td>3326</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+    
+      <tr><td>05-18 00:00</td><td>3321</td><td>44</td><td>56</td><td>125</td><td>3308</td><td>0</td><td>0</td><td>0</td><td>13</td></tr>
+    
+      <tr><td>05-18 01:00</td><td>3309</td><td>35</td><td>56</td><td>162</td><td>3239</td><td>0</td><td>0</td><td>57</td><td>13</td></tr>
+    
+      <tr><td>05-18 02:00</td><td>3289</td><td>33</td><td>59</td><td>143</td><td>2881</td><td>0</td><td>44</td><td>360</td><td>4</td></tr>
+    
+      <tr><td>05-18 03:00</td><td>3474</td><td>32</td><td>69</td><td>136</td><td>2426</td><td>0</td><td>22</td><td>1019</td><td>7</td></tr>
+    
+      <tr><td>05-18 04:00</td><td>3533</td><td>32</td><td>69</td><td>136</td><td>2691</td><td>0</td><td>0</td><td>839</td><td>3</td></tr>
+    
+      <tr><td>05-18 05:00</td><td>3518</td><td>35</td><td>63</td><td>162</td><td>3175</td><td>0</td><td>0</td><td>338</td><td>5</td></tr>
+    
+      <tr><td>05-18 06:00</td><td>3637</td><td>36</td><td>64</td><td>150</td><td>3337</td><td>0</td><td>0</td><td>300</td><td>0</td></tr>
+    
+      <tr><td>05-18 07:00</td><td>3929</td><td>38</td><td>68</td><td>164</td><td>3811</td><td>0</td><td>2</td><td>107</td><td>9</td></tr>
+    
+      <tr><td>05-18 08:00</td><td>429</td><td>44</td><td>61</td><td>106</td><td>428</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+    
+    </tbody>
+  </table>
+  <div class="footer"><span>Name:Case_02 Patient ID:CASE-02</span><span>Page 2</span></div>
+</section>
+
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">Representative sinus rhythm　2025-05-17 08:31:55</div>
+    <img src="assets/strips/strip_dominant_sinus_001.png" alt="strip_dominant_sinus_001">
+  </div>
+  
+  <div class="strip">
+    <div class="strip-title">Minimum heart rate　2025-05-18 04:58:27</div>
+    <img src="assets/strips/strip_hr_slowest_001.png" alt="strip_hr_slowest_001">
+  </div>
+  
+  <div class="footer"><span>Name:Case_02 Patient ID:CASE-02</span><span>strip</span></div>
+</section>
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">Maximum heart rate　2025-05-17 12:10:41</div>
+    <img src="assets/strips/strip_hr_fastest_001.png" alt="strip_hr_fastest_001">
+  </div>
+  
+  <div class="strip">
+    <div class="strip-title">Representative PACs　2025-05-17 18:45:01</div>
+    <img src="assets/strips/strip_sve_representative_001.png" alt="strip_sve_representative_001">
+  </div>
+  
+  <div class="footer"><span>Name:Case_02 Patient ID:CASE-02</span><span>strip</span></div>
+</section>
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">Longest atrial run　2025-05-18 03:30:12</div>
+    <img src="assets/strips/strip_sve_longest_run_001.png" alt="strip_sve_longest_run_001">
+  </div>
+  
+  <div class="strip">
+    <div class="strip-title">Fastest atrial run　2025-05-18 03:30:12</div>
+    <img src="assets/strips/strip_sve_fastest_run_001.png" alt="strip_sve_fastest_run_001">
+  </div>
+  
+  <div class="footer"><span>Name:Case_02 Patient ID:CASE-02</span><span>strip</span></div>
+</section>
+
+<section class="page">
+  <div class="title">ECG Strip</div>
+  
+  <div class="strip">
+    <div class="strip-title">Representative PVCs　2025-05-17 09:07:47</div>
+    <img src="assets/strips/strip_ve_representative_001.png" alt="strip_ve_representative_001">
+  </div>
+  
+  <div class="footer"><span>Name:Case_02 Patient ID:CASE-02</span><span>strip</span></div>
+</section>
+
+</body>
+</html>

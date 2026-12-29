@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 117142,
+  "prediction_count": 117218,
+  "matched_count": 117029,
+  "unmatched_truth_count": 113,
+  "unmatched_prediction_count": 189,
+  "abstained_u": 0,
+  "u_count": 0,
+  "tolerance_ms": 80.0,
+  "supported_matched": 116992,
+  "accuracy": 0.9964783916849015,
+  "per_class": {
+    "N": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": null
+    },
+    "S": {
+      "support": 0,
+      "precision": 0.0,
+      "recall": null,
+      "f1": 0.0
+    },
+    "V": {
+      "support": 407,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    },
+    "Af": {
+      "support": 116585,
+      "precision": 0.9965209809636968,
+      "recall": 0.9999571128361281,
+      "f1": 0.9982360899422876
+    }
+  },
+  "case_id": "ltafdb_12",
+  "dataset": "ltafdb",
+  "clinical_profile": "Sustained AF/AFL (24.1h)",
+  "het_stats": {
+    "nodes": 1,
+    "leaves": 1,
+    "max_depth": 0
+  }
+}

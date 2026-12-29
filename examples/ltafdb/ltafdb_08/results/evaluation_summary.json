@@ -1,0 +1,47 @@
+{
+  "schema": "holter_reader_case_metrics_v1",
+  "truth_count": 108327,
+  "prediction_count": 108200,
+  "matched_count": 107983,
+  "unmatched_truth_count": 344,
+  "unmatched_prediction_count": 217,
+  "abstained_u": 712,
+  "u_count": 876,
+  "tolerance_ms": 80.0,
+  "supported_matched": 107983,
+  "accuracy": 0.9852661993091505,
+  "per_class": {
+    "N": {
+      "support": 106460,
+      "precision": 0.9929969893599118,
+      "recall": 0.9976047341724591,
+      "f1": 0.995295528878143
+    },
+    "S": {
+      "support": 1164,
+      "precision": 0.6654545454545454,
+      "recall": 0.15721649484536082,
+      "f1": 0.2543432939541348
+    },
+    "V": {
+      "support": 136,
+      "precision": 0.09523809523809523,
+      "recall": 0.029411764705882353,
+      "f1": 0.0449438202247191
+    },
+    "Af": {
+      "support": 223,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0
+    }
+  },
+  "case_id": "ltafdb_08",
+  "dataset": "ltafdb",
+  "clinical_profile": "Multi-Phase Sinus + Ectopy (25.8h, 11 leaves)",
+  "het_stats": {
+    "nodes": 19,
+    "leaves": 11,
+    "max_depth": 3
+  }
+}
