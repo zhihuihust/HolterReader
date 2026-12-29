@@ -36,7 +36,7 @@ holter-aggregation = "holter_reader.aggregation.aggregator:main"
 holter-report = "holter_reader.reporting.pipeline:main"
 
 [tool.setuptools]
-py-modules = ["run_holter_reader", "run_preprocess", "run_ate", "run_leaf_resolution", "run_aggregation", "run_report"]
+py-modules = ["run_holter_reader"]
 
 [tool.setuptools.packages.find]
 include = ["holter_reader*"]

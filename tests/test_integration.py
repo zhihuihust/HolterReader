@@ -28,7 +28,7 @@ class HolterReaderIntegrationTests(unittest.TestCase):
 
             def fake_run(command, **_kwargs):
                 commands.append(command)
-                if Path(command[1]).name == "run_ate.py":
+                if command[1:3] == ["-m", "holter_reader.exploration.cli"]:
                     ate_dir = Path(command[command.index("--out") + 1])
                     ate_dir.mkdir(parents=True)
                     (ate_dir / "het_tree.json").write_text(json.dumps({
@@ -46,10 +46,10 @@ class HolterReaderIntegrationTests(unittest.TestCase):
             ate = commands[0]
             self.assertEqual(ate[ate.index("--thinking") + 1], "disabled")
             self.assertEqual(ate[ate.index("--temperature") + 1], "0.6")
-            self.assertIn("run_leaf_resolution.py", commands[1][1])
+            self.assertEqual(commands[1][1:3], ["-m", "holter_reader.leaf_resolution.batch"])
             self.assertIn("resolver", commands[1])
-            self.assertIn("run_aggregation.py", commands[2][1])
-            self.assertIn("run_report.py", commands[3][1])
+            self.assertEqual(commands[2][1:3], ["-m", "holter_reader.aggregation.aggregator"])
+            self.assertEqual(commands[3][1:3], ["-m", "holter_reader.reporting.pipeline"])
             self.assertIn("--aggregated-het", commands[3])
 
     def test_root_evidence_is_attached_once(self):

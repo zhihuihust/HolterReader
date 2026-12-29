@@ -43,3 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"beats={result.beat_count}", flush=True)
     print(f"valid_beats={result.valid_beat_count}", flush=True)
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

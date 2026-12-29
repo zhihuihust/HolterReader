@@ -208,12 +208,12 @@ Chinese report exports are written to `report_zh.html` and `report_zh.pdf`.
 <summary><b>Run Individual Stages & Lead Selection Details</b></summary>
 
 ```bash
-python run_preprocess.py      --recording recording.edf --out out/preprocessing
-python run_ate.py             --recording recording.edf --beats-csv out/preprocessing/preprocess_beats.csv --out out/exploration
-python run_leaf_resolution.py --het-tree out/exploration/het_tree.json --out out/leaf_resolution
-python run_aggregation.py     --het-tree out/exploration/het_tree.json --leaf-dir out/leaf_resolution --out out/aggregation
-python run_report.py          --het-tree out/exploration/het_tree.json --leaf-beats out/leaf_resolution/combined_leaf_beats.csv \
-                              --aggregated-het out/aggregation/aggregated_het.json --out out/report
+python -m holter_reader.preprocessing.cli      --recording recording.edf --out out/preprocessing
+python -m holter_reader.exploration.cli        --recording recording.edf --beats-csv out/preprocessing/preprocess_beats.csv --out out/exploration
+python -m holter_reader.leaf_resolution.batch  --het-tree out/exploration/het_tree.json --out out/leaf_resolution
+python -m holter_reader.aggregation.aggregator --het-tree out/exploration/het_tree.json --leaf-dir out/leaf_resolution --out out/aggregation
+python -m holter_reader.reporting.pipeline     --het-tree out/exploration/het_tree.json --leaf-beats out/leaf_resolution/combined_leaf_beats.csv \
+                                               --aggregated-het out/aggregation/aggregated_het.json --out out/report
 ```
 
 - **Channel mapping**: Clinical EDFs with `ECG_CH1/2/3` map `V5 → ECG_CH1`, `aVR → ECG_CH2`, `V1 → ECG_CH3`. Other 1–3 lead EDF/WFDB recordings use the first 1–3 channels in file order (duplicate names are disambiguated as `ECG_1`, `ECG_2`, etc.) and can be overridden via `--primary-lead`, `--v1-lead`, and `--avr-lead`.
@@ -292,7 +292,6 @@ python -m pytest tests -q
 ```text
 HolterReader/
 ├── run_holter_reader.py          # Unified end-to-end CLI entrypoint
-├── run_{preprocess,ate,leaf_resolution,aggregation,report}.py
 ├── holter_reader/
 │   ├── preprocessing/            # 1/2/3-lead EDF & WFDB readers, R-peak & SQI
 │   ├── workspace/                # Data Repository R and HET tree memory T

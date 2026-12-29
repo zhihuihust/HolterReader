@@ -48,3 +48,7 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(str(error))
     print(f"HET saved to {tree['outputs']['het_tree']} ({len(tree['leaf_nodes'])} confirmed leaves)")
     return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

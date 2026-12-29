@@ -13,10 +13,10 @@ import pytest
 import wfdb
 from matplotlib.figure import Figure
 
-import run_ate
 import run_holter_reader
-import run_preprocess as preprocess_cli
-import run_report
+from holter_reader.exploration import cli as run_ate
+from holter_reader.preprocessing import cli as preprocess_cli
+from holter_reader.reporting import pipeline as run_report
 from holter_reader.exploration.plots import plot_het_rr_trend
 from holter_reader.leaf_resolution.beat_tools import LeafTools, MORPH_VECTOR_SAMPLES
 from holter_reader.leaf_resolution.origin_rules import member_qrs_status, resolve_bucket_origin

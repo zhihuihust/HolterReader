@@ -9,13 +9,13 @@ import sys
 import pandas as pd
 import pytest
 
-import run_aggregation
-import run_ate
 import run_holter_reader
-import run_leaf_resolution
-import run_report
+from holter_reader.aggregation import aggregator as run_aggregation
 from holter_reader.config import resolve_api_key
 from holter_reader.exploration import ate_agent as ate
+from holter_reader.exploration import cli as run_ate
+from holter_reader.leaf_resolution import batch as run_leaf_resolution
+from holter_reader.reporting import pipeline as run_report
 from holter_reader.tools.regional_tools import RegionalTools
 from holter_reader.workspace import DataRepository, HETNode, format_ts
 from holter_reader.workspace.data import load_beats_csv

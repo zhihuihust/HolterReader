@@ -64,9 +64,17 @@ def main(argv: list[str] | None = None) -> int:
         manifest.write_text(json.dumps({"schema": "holter_reader_run_v1", "inputs": inputs,
                                         "status": status}, indent=2), encoding="utf-8")
 
+    stage_modules = {
+        "preprocess": "holter_reader.preprocessing.cli",
+        "ate": "holter_reader.exploration.cli",
+        "leaf_resolution": "holter_reader.leaf_resolution.batch",
+        "aggregation": "holter_reader.aggregation.aggregator",
+        "report": "holter_reader.reporting.pipeline",
+    }
+
     def stage(name, *options):
         save(name)
-        command = [sys.executable, str(Path(__file__).with_name(f"run_{name}.py")), *map(str, options)]
+        command = [sys.executable, "-m", stage_modules[name], *map(str, options)]
         result = subprocess.run(command, check=False)
         if result.returncode:
             save(name + "_incomplete")
